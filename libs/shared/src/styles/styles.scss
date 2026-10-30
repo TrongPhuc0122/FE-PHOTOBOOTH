@@ -1,0 +1,143 @@
+@use '@next/d-mat-component/styles';
+
+.mat-select-pill {
+  @apply h-10 border border-[var(--mat-sys-outline-variant)] hover:border-[var(--mat-sys-primary)] rounded-full *:p-2 *:px-3 placeholder:!text-sm *:text-sm
+  transition-all cursor-pointer;
+}
+
+.select-pill {
+  @apply h-10 border border-[var(--mat-sys-outline-variant)] hover:border-[var(--mat-sys-primary)] rounded-full *:p-2 *:px-3
+  transition-all cursor-pointer text-overflow-1 break-words;
+}
+
+.select-search-pill {
+  @apply h-10 border border-[var(--mat-sys-outline-variant)] hover:border-[var(--mat-sys-primary)] rounded-full p-2 ps-3 pe-8 !text-sm
+  transition-all focus-within:outline-none cursor-pointer bg-transparent text-overflow-1 break-words;
+}
+
+.datetimepicker-pill {
+  @apply h-10 border border-[var(--mat-sys-outline-variant)] hover:border-[var(--mat-sys-primary)] bg-transparent rounded-full p-2 px-3 !text-sm
+  transition-all cursor-pointer;
+}
+
+.logo-platform {
+  background-image: url('https://cdn-pos1.kiotviet.vn/saleonline/kol/1.0.57-kol-pos-client-v2-live/list-icon-posonline.cadf917f9e4c2c77a0f5.svg');
+  @apply block w-6 h-6 bg-no-repeat me-3;
+}
+
+.logo-shopee {
+  background-position: 0 -84px;
+}
+
+.logo-tiktok {
+  background-position: 0 -56px;
+}
+
+.logo-lazada {
+  background-position: 0 -112px;
+}
+
+.logo-haravan {
+  background-image: url('https://file.hstatic.net/1000001117/file/glyph_color_392e4a5c8ca94594b475d0acb31d4286.svg');
+  @apply bg-contain;
+}
+
+.logo-nhanh {
+  background-image: url('https://manual.nhanh.vn/~gitbook/image?url=https%3A%2F%2F1292325036-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-legacy-files%2Fo%2Fspaces%252F-MA_dYMD8x7Fcc8V_3YB%252Favatar-1592990965920.png%3Fgeneration%3D1592990966213461%26alt%3Dmedia&width=32&dpr=1&quality=100&sign=b514f28a&sv=2');
+  @apply bg-contain;
+}
+
+.logo-labeled-platform {
+  background-image: url('/images/platform.png');
+  @apply block w-36 bg-no-repeat me-3 bg-cover;
+}
+
+.logo-labeled-shopee {
+  height: 46px;
+  background-position: 0 -27px;
+}
+
+.logo-labeled-tiktok {
+  background-position: 0 0;
+  height: 26px;
+}
+
+.logo-labeled-lazada {
+  height: 38px;
+  background-position: 0 -73px;
+}
+
+.logo-labeled-haravan {
+  background-image: url('https://file.hstatic.net/1000001117/file/logo_color_ngang_87db7d919b5a49bd91c08ec039c38ff6.svg');
+  @apply bg-contain h-9;
+}
+
+.logo-labeled-nhanh {
+  background-image: url('https://cdn.brandfetch.io/idaJh-5peK/theme/dark/logo.svg?c=1dxbfHSJFAPEGdCLU4o5B');
+  @apply bg-contain h-9;
+}
+
+.notif-prompt {
+  --mdc-snackbar-container-color: var(--mat-sys-surface-container-high);
+  --mdc-snackbar-supporting-text-color: var(--mat-sys-on-surface);
+
+  .mdc-snackbar__label {
+    padding: 0 !important;
+  }
+
+  .mat-mdc-snackbar-surface {
+    padding-right: 0 !important;
+  }
+}
+
+@keyframes wave {
+  20% {
+    border-radius: 45% 55% 62% 38% / 53% 51% 49% 47%;
+  }
+
+  40% {
+    border-radius: 45% 55% 49% 51% / 36% 51% 49% 64%;
+  }
+
+  60% {
+    border-radius: 60% 40% 57% 43% / 47% 62% 38% 53%;
+  }
+
+  80% {
+    border-radius: 60% 40% 32% 68% / 38% 36% 64% 62%;
+  }
+}
+
+@keyframes notif-up {
+  20% {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+
+  80% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(200%);
+    opacity: 0;
+  }
+}
+
+@keyframes notif-down {
+  20% {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+
+  80% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-200%);
+    opacity: 0;
+  }
+}

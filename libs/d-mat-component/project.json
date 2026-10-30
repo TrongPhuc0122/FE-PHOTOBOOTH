@@ -1,0 +1,60 @@
+{
+  "name": "d-mat-component",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/d-mat-component/src",
+  "prefix": "lib",
+  "projectType": "library",
+  "release": {
+    "version": {
+      "currentVersionResolver": "git-tag",
+      "fallbackCurrentVersionResolver": "disk",
+      "preserveLocalDependencyProtocols": false,
+      "manifestRootsToUpdate": ["dist/{projectRoot}"]
+    }
+  },
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:package",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "options": {
+        "project": "libs/d-mat-component/ng-package.json",
+        "tsConfig": "libs/d-mat-component/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/d-mat-component/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      },
+      "defaultConfiguration": "production"
+    },
+    "build-and-schematics": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": [
+          "npx sass --load-path=./node_modules libs/d-mat-component/src/styles/styles.scss libs/d-mat-component/src/styles/styles.css",
+          "npx tailwindcss -c libs/d-mat-component/tailwind.config.js -i libs/d-mat-component/src/styles/styles.css -o libs/d-mat-component/src//styles/styles.css -m",
+          "nx build d-mat-component",
+          "npx tsc -p libs/d-mat-component/tools/schematics/tsconfig.schematics.json"
+        ]
+      }
+    },
+    "nx-release-publish": {
+      "options": {
+        "packageRoot": "dist/{projectRoot}"
+      }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
+      "options": {
+        "jestConfig": "libs/d-mat-component/jest.config.ts",
+        "tsConfig": "libs/d-mat-component/tsconfig.spec.json"
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    }
+  }
+}

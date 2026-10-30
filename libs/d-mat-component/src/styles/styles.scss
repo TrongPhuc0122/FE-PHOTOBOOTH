@@ -1,0 +1,126 @@
+@use "./styles-theme.scss";
+@use "./styles-mat-override.scss";
+@use "@danielmoncada/angular-datetime-picker/assets/style/picker.min.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+// To centerize mat-icon-button
+.mdc-icon-button.mat-mdc-icon-button {
+  line-height: 24px;
+}
+
+// To prevent mat-form-field error when going with tailwindcss
+.mdc-notched-outline__notch {
+  border-right: none;
+}
+
+.owl-dt-container {
+  background-color: var(--mat-sys-surface-bright);
+}
+
+.owl-dt-control {
+  color: var(--mat-sys-primary);
+}
+
+.owl-dt-weekday {
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.owl-dt-calendar-cell {
+  color: var(--mat-sys-on-surface) !important;
+}
+
+@for $i from 1 through 10 {
+  .text-overflow-#{$i} {
+    display: -webkit-box !important;
+    -webkit-line-clamp: #{$i} !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+}
+
+.file-extension {
+  background-image: url("/file-types.png");
+  @apply block w-[32px] h-[32px] bg-cover bg-no-repeat;
+}
+
+.file-pdf {
+  background-position: 0px -0px;
+}
+
+.file-jpg {
+  background-position: 0px -32px;
+}
+
+.file-png {
+  background-position: 0px -64px;
+}
+
+.file-ppt {
+  background-position: 0px -96px;
+}
+
+.file-xls {
+  background-position: 0px -128px;
+}
+
+.file-pptx {
+  background-position: 0px -160px;
+}
+
+.file-doc {
+  background-position: 0px -192px;
+}
+
+.file-mp4 {
+  background-position: 0px -224px;
+}
+
+.file-mp3 {
+  background-position: 0px -256px;
+}
+
+.file-gif {
+  background-position: 0px -288px;
+}
+
+.file-txt {
+  background-position: 0px -320px;
+}
+
+.file-zip {
+  background-position: 0px -352px;
+}
+
+.file-rar {
+  background-position: 0px -384px;
+}
+
+// .file-folder {
+//   background-position: 0px -416px;
+//   height: 22px;
+// }
+
+.file-unknown {
+  background-position: 0px -438px;
+}
+
+.arrow-drop-down {
+  background-image: url('/arrow_drop_down_grey600_18dp.png');
+}
+
+.flags-sprite {
+  background-image: url('/flags_sprite_2x.png');
+}

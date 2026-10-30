@@ -1,0 +1,864 @@
+{
+  "libs/d-mat-component": {
+    "root": [
+      "libs/d-mat-component/project.json",
+      "nx/core/project-json"
+    ],
+    "name": [
+      "libs/d-mat-component/project.json",
+      "nx/core/project-json"
+    ],
+    "tags": [
+      "libs/d-mat-component/package.json",
+      "nx/core/package-json"
+    ],
+    "tags.npm:public": [
+      "libs/d-mat-component/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.targetGroups": [
+      "libs/d-mat-component/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.description": [
+      "libs/d-mat-component/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js": [
+      "libs/d-mat-component/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js.packageName": [
+      "libs/d-mat-component/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js.packageExports": [
+      "libs/d-mat-component/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js.isInPackageManagerWorkspaces": [
+      "libs/d-mat-component/package.json",
+      "nx/core/package-json"
+    ],
+    "targets": [
+      "libs/d-mat-component/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.nx-release-publish": [
+      "libs/d-mat-component/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.nx-release-publish.executor": [
+      "libs/d-mat-component/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.nx-release-publish.dependsOn": [
+      "libs/d-mat-component/package.json",
+      "nx/core/package-json"
+    ],
+    "targets.nx-release-publish.options": [
+      "libs/d-mat-component/project.json",
+      "nx/core/project-json"
+    ],
+    "$schema": [
+      "libs/d-mat-component/project.json",
+      "nx/core/project-json"
+    ],
+    "sourceRoot": [
+      "libs/d-mat-component/project.json",
+      "nx/core/project-json"
+    ],
+    "prefix": [
+      "libs/d-mat-component/project.json",
+      "nx/core/project-json"
+    ],
+    "projectType": [
+      "libs/d-mat-component/project.json",
+      "nx/core/project-json"
+    ],
+    "release": [
+      "libs/d-mat-component/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build": [
+      "libs/d-mat-component/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.executor": [
+      "libs/d-mat-component/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.outputs": [
+      "libs/d-mat-component/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options": [
+      "libs/d-mat-component/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations": [
+      "libs/d-mat-component/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.defaultConfiguration": [
+      "libs/d-mat-component/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.project": [
+      "libs/d-mat-component/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.tsConfig": [
+      "libs/d-mat-component/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.production": [
+      "libs/d-mat-component/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.production.tsConfig": [
+      "libs/d-mat-component/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.development": [
+      "libs/d-mat-component/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build-and-schematics": [
+      "libs/d-mat-component/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build-and-schematics.executor": [
+      "libs/d-mat-component/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build-and-schematics.options": [
+      "libs/d-mat-component/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build-and-schematics.options.command": [
+      "libs/d-mat-component/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.nx-release-publish.options.packageRoot": [
+      "libs/d-mat-component/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test": [
+      "libs/d-mat-component/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.executor": [
+      "libs/d-mat-component/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.outputs": [
+      "libs/d-mat-component/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.options": [
+      "libs/d-mat-component/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.options.jestConfig": [
+      "libs/d-mat-component/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.options.tsConfig": [
+      "libs/d-mat-component/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.lint": [
+      "libs/d-mat-component/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.lint.executor": [
+      "libs/d-mat-component/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.cache": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.build.dependsOn": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.build.inputs": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.build.parallelism": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.test.cache": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.test.inputs": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.test.options.passWithNoTests": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.test.configurations.ci": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.test.configurations.ci.ci": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.test.configurations.ci.codeCoverage": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.test.parallelism": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.lint.cache": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.lint.inputs": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.lint.parallelism": [
+      "nx.json",
+      "nx/target-defaults"
+    ]
+  },
+  ".": {
+    "root": [
+      "project.json",
+      "nx/core/project-json"
+    ],
+    "name": [
+      "project.json",
+      "nx/core/project-json"
+    ],
+    "includedScripts": [
+      "package.json",
+      "nx/core/package-json"
+    ],
+    "tags": [
+      "package.json",
+      "nx/core/package-json"
+    ],
+    "tags.npm:private": [
+      "package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.targetGroups": [
+      "package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js": [
+      "package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js.packageName": [
+      "package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js.isInPackageManagerWorkspaces": [
+      "package.json",
+      "nx/core/package-json"
+    ],
+    "targets": [
+      "package.json",
+      "nx/core/package-json"
+    ],
+    "$schema": [
+      "project.json",
+      "nx/core/project-json"
+    ],
+    "targets.local-registry": [
+      "project.json",
+      "nx/core/project-json"
+    ],
+    "targets.local-registry.executor": [
+      "project.json",
+      "nx/core/project-json"
+    ],
+    "targets.local-registry.options": [
+      "project.json",
+      "nx/core/project-json"
+    ],
+    "targets.local-registry.options.port": [
+      "project.json",
+      "nx/core/project-json"
+    ],
+    "targets.local-registry.options.config": [
+      "project.json",
+      "nx/core/project-json"
+    ],
+    "targets.local-registry.options.storage": [
+      "project.json",
+      "nx/core/project-json"
+    ]
+  },
+  "apps/NEXT.Retail": {
+    "root": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "name": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "$schema": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "projectType": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "prefix": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "sourceRoot": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "i18n": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "tags": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.executor": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.outputs": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.defaultConfiguration": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.outputPath": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.index": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.browser": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.polyfills": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.tsConfig": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.inlineStyleLanguage": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.assets": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.styles": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.scripts": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.allowedCommonJsDependencies": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.localize": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.i18nMissingTranslation": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.production": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.production.budgets": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.production.outputHashing": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.production.fileReplacements": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.production.serviceWorker": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.development": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.development.optimization": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.development.extractLicenses": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.development.sourceMap": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.development.fileReplacements": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.vi": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.vi.localize": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.en": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.en.localize": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve.executor": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve.configurations": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve.defaultConfiguration": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve.continuous": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve.configurations.production": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve.configurations.production.buildTarget": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve.configurations.development": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve.configurations.development.buildTarget": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve.configurations.en": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve.configurations.en.buildTarget": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.extract-i18n": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.extract-i18n.executor": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.extract-i18n.options": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.extract-i18n.options.buildTarget": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.extract-i18n.options.outputPath": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.extract-i18n.options.format": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.lint": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.lint.executor": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.executor": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.outputs": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.options": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.options.jestConfig": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.options.tsConfig": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve-static": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve-static.executor": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve-static.options": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve-static.options.buildTarget": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve-static.options.staticFilePath": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve-static.options.spa": [
+      "apps/NEXT.Retail/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.cache": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.build.dependsOn": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.build.inputs": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.build.parallelism": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.lint.cache": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.lint.inputs": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.lint.parallelism": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.test.cache": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.test.inputs": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.test.options.passWithNoTests": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.test.configurations.ci": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.test.configurations.ci.ci": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.test.configurations.ci.codeCoverage": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.test.parallelism": [
+      "nx.json",
+      "nx/target-defaults"
+    ]
+  },
+  "libs/d-mat-kit": {
+    "root": [
+      "libs/d-mat-kit/project.json",
+      "nx/core/project-json"
+    ],
+    "name": [
+      "libs/d-mat-kit/project.json",
+      "nx/core/project-json"
+    ],
+    "$schema": [
+      "libs/d-mat-kit/project.json",
+      "nx/core/project-json"
+    ],
+    "sourceRoot": [
+      "libs/d-mat-kit/project.json",
+      "nx/core/project-json"
+    ],
+    "prefix": [
+      "libs/d-mat-kit/project.json",
+      "nx/core/project-json"
+    ],
+    "projectType": [
+      "libs/d-mat-kit/project.json",
+      "nx/core/project-json"
+    ],
+    "tags": [
+      "libs/d-mat-kit/project.json",
+      "nx/core/project-json"
+    ],
+    "targets": [
+      "libs/d-mat-kit/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test": [
+      "libs/d-mat-kit/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.executor": [
+      "libs/d-mat-kit/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.outputs": [
+      "libs/d-mat-kit/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.options": [
+      "libs/d-mat-kit/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.options.jestConfig": [
+      "libs/d-mat-kit/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.options.tsConfig": [
+      "libs/d-mat-kit/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.lint": [
+      "libs/d-mat-kit/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.lint.executor": [
+      "libs/d-mat-kit/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.cache": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.test.inputs": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.test.options.passWithNoTests": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.test.configurations.ci": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.test.configurations.ci.ci": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.test.configurations.ci.codeCoverage": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.test.parallelism": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.lint.cache": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.lint.inputs": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.lint.parallelism": [
+      "nx.json",
+      "nx/target-defaults"
+    ]
+  },
+  "libs/shared": {
+    "root": [
+      "libs/shared/project.json",
+      "nx/core/project-json"
+    ],
+    "name": [
+      "libs/shared/project.json",
+      "nx/core/project-json"
+    ],
+    "$schema": [
+      "libs/shared/project.json",
+      "nx/core/project-json"
+    ],
+    "sourceRoot": [
+      "libs/shared/project.json",
+      "nx/core/project-json"
+    ],
+    "prefix": [
+      "libs/shared/project.json",
+      "nx/core/project-json"
+    ],
+    "projectType": [
+      "libs/shared/project.json",
+      "nx/core/project-json"
+    ],
+    "tags": [
+      "libs/shared/project.json",
+      "nx/core/project-json"
+    ],
+    "targets": [
+      "libs/shared/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test": [
+      "libs/shared/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.executor": [
+      "libs/shared/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.outputs": [
+      "libs/shared/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.options": [
+      "libs/shared/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.options.jestConfig": [
+      "libs/shared/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.options.tsConfig": [
+      "libs/shared/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.lint": [
+      "libs/shared/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.lint.executor": [
+      "libs/shared/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.cache": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.test.inputs": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.test.options.passWithNoTests": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.test.configurations.ci": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.test.configurations.ci.ci": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.test.configurations.ci.codeCoverage": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.test.parallelism": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.lint.cache": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.lint.inputs": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.lint.parallelism": [
+      "nx.json",
+      "nx/target-defaults"
+    ]
+  }
+}

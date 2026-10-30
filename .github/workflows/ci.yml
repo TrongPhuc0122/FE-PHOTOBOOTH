@@ -1,0 +1,98 @@
+name: CI
+
+on:
+  workflow_dispatch:
+    inputs:
+      app_name:
+        description: 'The application to build'
+        required: true
+        default: 'NEXT.Retail'
+        type: choice
+        options:
+          - NEXT.Retail
+          - NEXT.WMS
+          - NEXT.Wholesale
+          - NEXT.Tax
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Set up Docker
+        run: |
+          docker --version
+
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v2
+        with:
+          username: '${{ secrets.DOCKER_USERNAME }}'
+          password: '${{ secrets.DOCKER_PASSWORD }}'
+
+      - name: Set default values for image_name and base_href based on app_name
+        id: set-values
+        run: |
+          app_name="${{ github.event.inputs.app_name }}"
+
+          if [ "$app_name" == "NEXT.Retail" ]; then
+            echo "image_name=retailclient" >> $GITHUB_ENV
+            echo "base_href=/" >> $GITHUB_ENV
+          elif [ "$app_name" == "NEXT.WMS" ]; then
+            echo "image_name=wmsclient" >> $GITHUB_ENV
+            echo "base_href=/wms/" >> $GITHUB_ENV
+          elif [ "$app_name" == "NEXT.Wholesale" ]; then
+            echo "image_name=wholesaleclient" >> $GITHUB_ENV
+            echo "base_href=/wholesale/" >> $GITHUB_ENV
+          elif [ "$app_name" == "NEXT.Tax" ]; then
+            echo "image_name=taxclient" >> $GITHUB_ENV
+            echo "base_href=/tax/" >> $GITHUB_ENV
+          fi
+
+      - name: Display chosen values
+        run: |
+          echo "App Name: ${{ github.event.inputs.app_name }}"
+          echo "Image Name: ${{ env.image_name }}"
+          echo "Base Href: ${{ env.base_href }}"
+
+      - name: Build Docker Image
+        run: |
+          docker build \
+            --build-arg APP_NAME=${{ github.event.inputs.app_name }} \
+            --build-arg BASE_HREF=${{ env.base_href }} \
+            -t "${{ secrets.DOCKER_USERNAME }}"/${{ env.image_name }} .
+
+      - name: Push Docker Image
+        run: |
+          docker push "${{ secrets.DOCKER_USERNAME }}"/${{ env.image_name }}:latest
+
+  # deploy:
+  #   needs: build-and-push
+  #   runs-on: ubuntu-latest
+
+  #   steps:
+  #     - name: Deploy to Server
+  #       uses: appleboy/ssh-action@v0.1.8
+  #       with:
+  #         host: ${{ secrets.SERVER_HOST }}
+  #         username: ${{ secrets.SERVER_USER }}
+  #         password: ${{ secrets.SERVER_PASSWORD }}
+  #         port: 22
+  #         script: |
+  #           cd published
+  #           docker pull "${{ secrets.DOCKER_USERNAME }}"/aces_client:latest
+  #           docker compose up -d
+  #         timeout: '60s'
+  #         debug: true

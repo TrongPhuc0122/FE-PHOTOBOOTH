@@ -1,0 +1,29 @@
+{
+  "name": "@duycaotu/d-mat-component",
+  "version": "0.4.1",
+  "description": "A elevated and reusable Angular Material component library",
+  "license": "MIT",
+  "author": "duycaotu",
+  "peerDependencies": {
+    "@angular/common": "^19.2.0",
+    "@angular/core": "^19.2.0",
+    "@angular/animations": "^19.2.4",
+    "@angular/material": "^19.2.7",
+    "@danielmoncada/angular-datetime-picker": "^19.1.1",
+    "date-fns": "^4.1.0",
+    "mammoth": "^1.9.0",
+    "ngx-doc-viewer": "^15.0.1",
+    "libphonenumber-js": "^1.12.6",
+    "tailwindcss": "^3.4.17"
+  },
+  "sideEffects": false,
+  "exports": {
+    "./styles.scss": {
+      "sass": "./styles/styles.scss"
+    }
+  },
+  "schematics": "./schematics/collection.json",
+  "ng-add": {
+    "save": "dependencies"
+  }
+}

@@ -1,0 +1,8 @@
+:root {
+  --d-timepicker-input-background-color: transparent;
+  --d-timepicker-input-separator-color: var(--mat-sys-on-surface-variant);
+}
+
+.d-datetimepicker.mat-calendar {
+  height: auto !important;
+}

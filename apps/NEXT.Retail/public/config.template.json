@@ -1,0 +1,5 @@
+{
+    "API_URL": "${API_URL}",
+    "APP_NAME": "${APP_NAME}",
+    "BASE_HREF": "${BASE_HREF}"
+}

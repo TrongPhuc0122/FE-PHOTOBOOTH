@@ -1,0 +1,1088 @@
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[1m[33mLocalization (`localize` option) has been disabled. The development server only supports localizing a single locale per build.[39m[22m
+[1m[33mComponent HMR has been enabled, see https://angular.dev/hmr for more info.[39m[22m
+[33m❯[39m Building...
+Browserslist: browsers data (caniuse-lite) is 10 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+[32m✔[39m Building...
+[37m[1mInitial chunk files[22m[2m | [22m[1mNames[22m        [2m | [22m [1mRaw size[22m[39m
+[37m[32mmain.js[39m[37m            [2m | [22m[2mmain[22m         [2m | [22m  [36m3.60 MB[39m[37m[2m | [22m[39m
+[37m[32mscripts.js[39m[37m         [2m | [22m[2mscripts[22m      [2m | [22m[36m821.08 kB[39m[37m[2m | [22m[39m
+[37m[32mstyles.css[39m[37m         [2m | [22m[2mstyles[22m       [2m | [22m[36m179.28 kB[39m[37m[2m | [22m[39m
+[37m[32mpolyfills.js[39m[37m       [2m | [22m[2mpolyfills[22m    [2m | [22m [36m94.16 kB[39m[37m[2m | [22m[39m
+[37m[39m
+[37m[1m [22m                  [2m | [22m[1mInitial total[22m[2m | [22m  [1m4.70 MB[22m[39m
+[37m[39m
+[37mApplication bundle generation complete. [11.916 seconds][39m
+[37m[39m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of PhototakBoothForm[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/components/phototak-booth-form.ts:29:8:[39m[22m
+[1m[33m[37m      29 │         [32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SummaryStripComponent is not used within the template of BoothTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/booth-table.ts:30:8:[39m[22m
+[1m[33m[37m      30 │         [32mSummaryStripComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of BoothTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/booth-table.ts:43:8:[39m[22m
+[1m[33m[37m      43 │         [32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ValidationMessages is not used within the template of BoothTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/booth-table.ts:44:8:[39m[22m
+[1m[33m[37m      44 │         [32mValidationMessages[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SummaryStripComponent is not used within the template of BranchTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/branch-table.ts:27:8:[39m[22m
+[1m[33m[37m      27 │         [32mSummaryStripComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of VoucherTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:39:8:[39m[22m
+[1m[33m[37m      39 │         [39m[22m[1m[33m[32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SummaryStripComponent is not used within the template of VoucherTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:40:8:[39m[22m
+[1m[33m[37m      40 │         [32mSummaryStripComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ValidationMessages is not used within the template of VoucherTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:42:8:[39m[22m
+[1m[33m[37m      42 │         [32mValidationMessages[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[37mWatch mode enabled. Watching for file changes...[39m
+[37mNOTE: Raw file sizes do not reflect development server per-request transformations.[39m
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m4200[22m/[39m
+[2m[32m  ➜[39m[22m[2m  press [22m[1mh + enter[22m[2m to show help[22m
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[37m[1mInitial chunk files[22m[2m | [22m[1mNames[22m[2m | [22m[1mRaw size[22m[39m
+[37m[32mmain.js[39m[37m            [2m | [22m[2mmain[22m [2m | [22m [36m3.60 MB[39m[37m[2m | [22m[39m
+[37m[39m
+[37mApplication bundle generation complete. [8.713 seconds][39m
+[37m[39m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of PhototakBoothForm[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/components/phototak-booth-form.ts:29:8:[39m[22m
+[1m[33m[37m      29 │         [32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SummaryStripComponent is not used within the template of BoothTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/booth-table.ts:30:8:[39m[22m
+[1m[33m[37m      30 │         [32mSummaryStripComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of BoothTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/booth-table.ts:43:8:[39m[22m
+[1m[33m[37m      43 │         [32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ValidationMessages is not used within the template of BoothTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/booth-table.ts:44:8:[39m[22m
+[1m[33m[37m      44 │         [32mValidationMessages[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SummaryStripComponent is not used within the template of BranchTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/branch-table.ts:27:8:[39m[22m
+[1m[33m[37m      27 │         [32mSummaryStripComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of VoucherTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:39:8:[39m[22m
+[1m[33m[37m      39 │         [39m[22m[37mPage reload sent to client(s).[39m
+[1m[33m[32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SummaryStripComponent is not used within the template of VoucherTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:40:8:[39m[22m
+[1m[33m[37m      40 │         [32mSummaryStripComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ValidationMessages is not used within the template of VoucherTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:42:8:[39m[22m
+[1m[33m[37m      42 │         [32mValidationMessages[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[37mApplication bundle generation failed. [2.939 seconds][39m
+[37m[39m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of PhototakBoothForm[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/components/phototak-booth-form.ts:29:8:[39m[22m
+[1m[33m[37m      29 │         [32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SummaryStripComponent is not used within the template of BoothTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/booth-table.ts:30:8:[39m[22m
+[1m[33m[37m      30 │         [32mSummaryStripComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of BoothTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/booth-table.ts:43:8:[39m[22m
+[1m[33m[37m      43 │         [32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ValidationMessages is not used within the template of BoothTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/booth-table.ts:44:8:[39m[22m
+[1m[33m[37m      44 │         [32mValidationMessages[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SummaryStripComponent is not used within the template of BranchTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/branch-table.ts:27:8:[39m[22m
+[1m[33m[37m      27 │         [32mSummaryStripComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of VoucherTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:39:8:[39m[22m
+[1m[33m[37m      39 │         [39m[22m[1m[33m[32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SummaryStripComponent is not used within the template of VoucherTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:40:8:[39m[22m
+[1m[33m[37m      40 │         [32mSummaryStripComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ValidationMessages is not used within the template of VoucherTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:42:8:[39m[22m
+[1m[33m[37m      42 │         [32mValidationMessages[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mNG9: Property 'voucher' does not exist on type 'VoucherTable'.[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:119:47:[39m[22m
+[1m[31m[37m      119 │ ...            <div>Chi nhanh: {{ [32mvoucher[37m.branchCode ?? '_' }}</div>[39m[22m
+[1m[31m          ╵                                   [32m~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mNG9: Property 'voucher' does not exist on type 'VoucherTable'.[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:120:60:[39m[22m
+[1m[31m[37m      120 │ ...>Ngày bắt đầu: {{ pars[32meDate(v[37moucher.startDate) | date : ...[39m[22m
+[1m[31m          ╵                          [32m~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mNG9: Property 'voucher' does not exist on type 'VoucherTable'.[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:121:51:[39m[22m
+[1m[31m[37m      121 │ ...     <div>Ngày kết thúc:[32m {{ vou[37mcher.endDate ? (parseDate(v...[39m[22m
+[1m[31m          ╵                            [32m~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mNG9: Property 'voucher' does not exist on type 'VoucherTable'.[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:121:80:[39m[22m
+[1m[31m[37m      121 │ ...{{ voucher.endDate ? (parseD[32mate(vou[37mcher.endDate) | date : 'dd/...[39m[22m
+[1m[31m          ╵                                [32m~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mNG9: Property 'voucher' does not exist on type 'VoucherTable'.[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:122:46:[39m[22m
+[1m[31m[37m      122 │ ...               <div>Số lượng[32m: {{ vo[37mucher.usageCount }}</div>[39m[22m
+[1m[31m          ╵                                [32m~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mNG9: Property 'voucher' does not exist on type 'VoucherTable'.[0m [1[39m[22m[1m[31mm[35m[plugin angular-compiler][0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:123:46:[39m[22m
+[1m[31m[37m      123 │ ...                <div>Giới hạn:[32m {{ vou[37mcher.usageLimit }}</div>[39m[22m
+[1m[31m          ╵                                  [32m~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mNG1: Property 'deletVoucher' does not exist on type 'VoucherTable'. Did you mean 'deleteVoucher'?[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:131:78:[39m[22m
+[1m[31m[37m      131 │ ...n class="error" (click)="[32mdeletVoucher[37m(voucher.infor.voucherId,...[39m[22m
+[1m[31m          ╵                             [32m~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mNG9: Property 'voucher' does not exist on type 'VoucherTable'.[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:131:91:[39m[22m
+[1m[31m[37m      131 │ ...rror" (click)="deletVoucher([32mvoucher[37m.infor.voucherId, $event)" ...[39m[22m
+[1m[31m          ╵                                [32m~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[37mApplication bundle generation failed. [2.125 seconds][39m
+[37m[39m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of PhototakBoothForm[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/components/phototak-booth-form.ts:29:8:[39m[22m
+[1m[33m[37m      29 │         [32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SummaryStripComponent is not used within the template of BoothTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/booth-table.ts:30:8:[39m[22m
+[1m[33m[37m      30 │         [32mSummaryStripComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of BoothTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/booth-table.ts:43:8:[39m[22m
+[1m[33m[37m      43 │         [32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ValidationMessages is not used within the template of BoothTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/booth-table.ts:44:8:[39m[22m
+[1m[33m[37m      44 │         [32mValidationMessages[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SummaryStripComponent is not used within the template of BranchTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/branch-table.ts:27:8:[39m[22m
+[1m[33m[37m      27 │         [32mSummaryStripComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of VoucherTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:39:8:[39m[22m
+[1m[33m[37m      39 │         [39m[22m[1m[33m[32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SummaryStripComponent is not used within the template of VoucherTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:40:8:[39m[22m
+[1m[33m[37m      40 │         [32mSummaryStripComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ValidationMessages is not used within the template of VoucherTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:42:8:[39m[22m
+[1m[33m[37m      42 │         [32mValidationMessages[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mNG9: Property 'booth' does not exist on type 'VoucherTable'.[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:127:82:[39m[22m
+[1m[31m[37m      127 │ ...ton (click)="openVoucherDialog([32mbooth[37m)" aria-label="Edit voucher">[39m[22m
+[1m[31m          ╵                                   [32m~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mNG1: Property 'deletVoucher' does not exist on type 'VoucherTable'. Did you mean 'deleteVoucher'?[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:131:78:[39m[22m
+[1m[31m[37m      131 │ ...n class="error" (click)="[32mdeletVoucher[37m(voucher.infor.voucherId,...[39m[22m
+[1m[31m          ╵                             [32m~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[37mApplication bundle generation failed. [1.918 seconds][39m
+[37m[39m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of PhototakBoothForm[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/components/phototak-booth-form.ts:29:8:[39m[22m
+[1m[33m[37m      29 │         [32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SummaryStripComponent is not used within the template of BoothTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/booth-table.ts:30:8:[39m[22m
+[1m[33m[37m      30 │         [32mSummaryStripComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of BoothTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/booth-table.ts:43:8:[39m[22m
+[1m[33m[37m      43 │         [32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ValidationMessages is not used within the template of BoothTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/booth-table.ts:44:8:[39m[22m
+[1m[33m[37m      44 │         [32mValidationMessages[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SummaryStripComponent is not used within the template of BranchTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/branch-table.ts:27:8:[39m[22m
+[1m[33m[37m      27 │         [32mSummaryStripComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of VoucherTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:39:8:[39m[22m
+[1m[33m[37m      39 │         [39m[22m[1m[33m[32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SummaryStripComponent is not used within the template of VoucherTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:40:8:[39m[22m
+[1m[33m[37m      40 │         [32mSummaryStripComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ValidationMessages is not used within the template of VoucherTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:42:8:[39m[22m
+[1m[33m[37m      42 │         [32mValidationMessages[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mNG1: Property 'deletVoucher' does not exist on type 'VoucherTable'. Did you mean 'deleteVoucher'?[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:131:78:[39m[22m
+[1m[31m[37m      131 │ ...n class="error" (click)="[32mdeletVoucher[37m(voucher.infor.voucherId,...[39m[22m
+[1m[31m          ╵                             [32m~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[37m[1mInitial chunk files[22m[2m | [22m[1mNames[22m        [2m | [22m [1mRaw size[22m[39m
+[37m[32mmain.js[39m[37m            [2m | [22m[2mmain[22m         [2m | [22m  [36m3.61 MB[39m[37m[2m | [22m[39m
+[37m[32mscripts.js[39m[37m         [2m | [22m[2mscripts[22m      [2m | [22m[36m821.08 kB[39m[37m[2m | [22m[39m
+[37m[32mstyles.css[39m[37m         [2m | [22m[2mstyles[22m       [2m | [22m[36m179.28 kB[39m[37m[2m | [22m[39m
+[37m[32mpolyfills.js[39m[37m       [2m | [22m[2mpolyfills[22m    [2m | [22m [36m94.16 kB[39m[37m[2m | [22m[39m
+[37m[39m
+[37m[1m [22m                  [2m | [22m[1mInitial total[22m[2m | [22m  [1m4.70 MB[22m[39m
+[37m[39m
+[37mApplication bundle generation complete. [2.165 seconds][39m
+[37m[39m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of PhototakBoothForm[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/components/phototak-booth-form.ts:29:8:[39m[22m
+[1m[33m[37m      29 │         [32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SummaryStripComponent is not used within the template of BoothTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/booth-table.ts:30:8:[39m[22m
+[1m[33m[37m      30 │         [32mSummaryStripComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of BoothTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/booth-table.ts:43:8:[39m[22m
+[1m[33m[37m      43 │         [32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ValidationMessages is not used within the template of BoothTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/booth-table.ts:44:8:[39m[22m
+[1m[33m[37m      44 │         [32mValidationMessages[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SummaryStripComponent is not used within the template of BranchTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/branch-table.ts:27:8:[39m[22m
+[1m[33m[37m      27 │         [32mSummaryStripComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of VoucherTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:39:8:[39m[22m
+[1m[33m[37m      39 │         [39m[22m[37mPage reload sent to client(s).[39m
+[1m[33m[32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SummaryStripComponent is not used within the template of VoucherTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:40:8:[39m[22m
+[1m[33m[37m      40 │         [32mSummaryStripComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ValidationMessages is not used within the template of VoucherTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:42:8:[39m[22m
+[1m[33m[37m      42 │         [32mValidationMessages[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[37mApplication bundle generation failed. [1.991 seconds][39m
+[37m[39m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of PhototakBoothForm[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/components/phototak-booth-form.ts:29:8:[39m[22m
+[1m[33m[37m      29 │         [32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SummaryStripComponent is not used within the template of BoothTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/booth-table.ts:30:8:[39m[22m
+[1m[33m[37m      30 │         [32mSummaryStripComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of BoothTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/booth-table.ts:43:8:[39m[22m
+[1m[33m[37m      43 │         [32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ValidationMessages is not used within the template of BoothTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/booth-table.ts:44:8:[39m[22m
+[1m[33m[37m      44 │         [32mValidationMessages[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SummaryStripComponent is not used within the template of BranchTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/branch-table.ts:27:8:[39m[22m
+[1m[33m[37m      27 │         [32mSummaryStripComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of VoucherTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:39:8:[39m[22m
+[1m[33m[37m      39 │         [39m[22m[1m[33m[32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SummaryStripComponent is not used within the template of VoucherTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:40:8:[39m[22m
+[1m[33m[37m      40 │         [32mSummaryStripComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ValidationMessages is not used within the template of VoucherTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:42:8:[39m[22m
+[1m[33m[37m      42 │         [32mValidationMessages[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mNG5002: Parser Error: Unexpected token > at column 22 in [Giới hạn: {{ voucher.usageLimit >> '_' }}] in C:/Users/Acer/Desktop/NEXT.CLIENT-master/apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts@122:33[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:123:33:[39m[22m
+[1m[31m[37m      123 │ ...         <div>[32mGiới hạn: {{ voucher.usageLimit >> '_[37m' }}</div>[39m[22m
+[1m[31m          ╵                  [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mNG2: Object is possibly 'undefined'.[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:123:46:[39m[22m
+[1m[31m[37m      123 │ ...         <div>Giới hạn:[32m {{ voucher.usageLimit >>[37m '_' }}</div>[39m[22m
+[1m[31m          ╵                           [32m~~~~~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mNG5002: Parser Error: Unexpected token > at column 22 in [Giới hạn: {{ voucher.usageLimit >> '_' }}] in C:/Users/Acer/Desktop/NEXT.CLIENT-master/apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts@122:33[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:127:64:[39m[22m
+[1m[31m[37m      127 │ ...d-button (click)="[32mopenVoucherDialog(voucher)[37m" aria-label="Edit...[39m[22m
+[1m[31m          ╵                      [32m~~~~~~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mNG5002: Parser Error: Unexpected token > at column 22 in [Giới hạn: {{ voucher.usageLimit >> '_' }}] in C:/Users/Acer/Desktop/NEXT.CLIENT-master/apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts@122:33[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:131:78:[39m[22m
+[1m[31m[37m      131 │ ... (click)="[32mdeleteVoucher(voucher.infor.voucherId, $event)[37m" aria...[39m[22m
+[1m[31m          ╵              [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[31mX [41;3[39m[22m[1m[31m1m[[41;97mERROR[41;31m][0m [1mNG5002: Parser Error: Unexpected token > at column 22 in [Giới hạn: {{ voucher.usageLimit >> '_' }}] in C:/Users/Acer/Desktop/NEXT.CLIENT-master/apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts@122:33[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:144:31:[39m[22m
+[1m[31m[37m      144 │             [pageSizeOptions]="[32m[10, 25, 50, 100][37m"[39m[22m
+[1m[31m          ╵                                [32m~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mNG5002: Parser Error: Unexpected token > at column 22 in [Giới hạn: {{ voucher.usageLimit >> '_' }}] in C:/Users/Acer/Desktop/NEXT.CLIENT-master/apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts@122:33[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:145:20:[39m[22m
+[1m[31m[37m      145 │             (page)="[32mfetchByPage($event)[37m"[39m[22m
+[1m[31m          ╵                     [32m~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[37m[1mInitial chunk files[22m[2m | [22m[1mNames[22m        [2m | [22m [1mRaw size[22m[39m
+[37m[32mmain.js[39m[37m            [2m | [22m[2mmain[22m         [2m | [22m  [36m3.61 MB[39m[37m[2m | [22m[39m
+[37m[32mscripts.js[39m[37m         [2m | [22m[2mscripts[22m      [2m | [22m[36m821.08 kB[39m[37m[2m | [22m[39m
+[37m[32mstyles.css[39m[37m         [2m | [22m[2mstyles[22m       [2m | [22m[36m179.28 kB[39m[37m[2m | [22m[39m
+[37m[32mpolyfills.js[39m[37m       [2m | [22m[2mpolyfills[22m    [2m | [22m [36m94.16 kB[39m[37m[2m | [22m[39m
+[37m[39m
+[37m[1m [22m                  [2m | [22m[1mInitial total[22m[2m | [22m  [1m4.70 MB[22m[39m
+[37m[39m
+[37mApplication bundle generation complete. [2.050 seconds][39m
+[37m[39m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of PhototakBoothForm[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/components/phototak-booth-form.ts:29:8:[39m[22m
+[1m[33m[37m      29 │         [32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SummaryStripComponent is not used within the template of BoothTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/booth-table.ts:30:8:[39m[22m
+[1m[33m[37m      30 │         [32mSummaryStripComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of BoothTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/booth-table.ts:43:8:[39m[22m
+[1m[33m[37m      43 │         [32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ValidationMessages is not used within the template of BoothTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/booth-table.ts:44:8:[39m[22m
+[1m[33m[37m      44 │         [32mValidationMessages[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SummaryStripComponent is not used within the template of BranchTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/branch-table.ts:27:8:[39m[22m
+[1m[33m[37m      27 │         [32mSummaryStripComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of VoucherTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:39:8:[39m[22m
+[1m[33m[37m      39 │         [39m[22m[1m[33m[32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SummaryStripComponent is not used within the template of VoucherTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:40:8:[39m[22m
+[1m[33m[37m      40 │         [32mSummaryStripComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ValidationMessages is not used within the template of VoucherTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:42:8:[39m[22m
+[1m[33m[37m      42 │         [32mValidationMessages[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[37mPage reload sent to client(s).[39m
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[37m[1mInitial chunk files[22m[2m | [22m[1mNames[22m[2m | [22m[1mRaw size[22m[39m
+[37m[32mmain.js[39m[37m            [2m | [22m[2mmain[22m [2m | [22m [36m3.61 MB[39m[37m[2m | [22m[39m
+[37m[39m
+[37mApplication bundle generation complete. [2.474 seconds][39m
+[37m[39m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of PhototakBoothForm[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/components/phototak-booth-form.ts:29:8:[39m[22m
+[1m[33m[37m      29 │         [32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SummaryStripComponent is not used within the template of BoothTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/booth-table.ts:30:8:[39m[22m
+[1m[33m[37m      30 │         [32mSummaryStripComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of BoothTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/booth-table.ts:43:8:[39m[22m
+[1m[33m[37m      43 │         [32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ValidationMessages is not used within the template of BoothTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/booth-table.ts:44:8:[39m[22m
+[1m[33m[37m      44 │         [32mValidationMessages[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SummaryStripComponent is not used within the template of BranchTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/branch-table.ts:27:8:[39m[22m
+[1m[33m[37m      27 │         [32mSummaryStripComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of VoucherTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:39:8:[39m[22m
+[1m[33m[37m      39 │         [39m[22m[1m[33m[32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SummaryStripComponent is not used within the template of VoucherTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:40:8:[39m[22m
+[1m[33m[37m      40 │         [32mSummaryStripComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ValidationMessages is not used within the template of VoucherTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:42:8:[39m[22m
+[1m[33m[37m      42 │         [32mValidationMessages[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[37mPage reload sent to client(s).[39m
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[37mApplication bundle generation failed. [2.147 seconds][39m
+[37m[39m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of PhototakBoothForm[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/components/phototak-booth-form.ts:29:8:[39m[22m
+[1m[33m[37m      29 │         [32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of PhototakVoucherForm[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/components/phototak-voucher-form.ts:27:8:[39m[22m
+[1m[33m[37m      27 │         [32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SummaryStripComponent is not used within the template of BoothTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/booth-table.ts:30:8:[39m[22m
+[1m[33m[37m      30 │         [32mSummaryStripComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of BoothTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/booth-table.ts:43:8:[39m[22m
+[1m[33m[37m      43 │         [32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ValidationMessages is not used within the template of BoothTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/booth-table.ts:44:8:[39m[22m
+[1m[33m[37m      44 │         [32mValidationMessages[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SummaryStripComponent is not used within the template of BranchTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/branch-table.ts:27:8:[39m[22m
+[1m[33m[37m      27 [39m[22m[1m[33m│         [32mSummaryStripComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of VoucherTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:39:8:[39m[22m
+[1m[33m[37m      39 │         [32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SummaryStripComponent is not used within the template of VoucherTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:40:8:[39m[22m
+[1m[33m[37m      40 │         [32mSummaryStripComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ValidationMessages is not used within the template of VoucherTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:42:8:[39m[22m
+[1m[33m[37m      42 │         [32mValidationMessages[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mNG9: Property 'submit' does not exist on type 'PhototakVoucherForm'.[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m    apps/NEXT.Retail/src/app/components/phototak-voucher-form.ts:118:25:[39m[22m
+[1m[31m[37m      118 │                 (click)="[32msubmit[37m()"[39m[22m
+[1m[31m          ╵                          [32m~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[37mApplication bundle generation failed. [2.617 seconds][39m
+[37m[39m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of PhototakBoothForm[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/components/phototak-booth-form.ts:29:8:[39m[22m
+[1m[33m[37m      29 │         [32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of PhototakVoucherForm[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/components/phototak-voucher-form.ts:27:8:[39m[22m
+[1m[33m[37m      27 │         [32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SummaryStripComponent is not used within the template of BoothTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/booth-table.ts:30:8:[39m[22m
+[1m[33m[37m      30 │         [32mSummaryStripComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of BoothTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/booth-table.ts:43:8:[39m[22m
+[1m[33m[37m      43 │         [32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ValidationMessages is not used within the template of BoothTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/booth-table.ts:44:8:[39m[22m
+[1m[33m[37m      44 │         [32mValidationMessages[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SummaryStripComponent is not used within the template of BranchTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/branch-table.ts:27:8:[39m[22m
+[1m[33m[37m      27 [39m[22m[1m[33m│         [32mSummaryStripComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of VoucherTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:39:8:[39m[22m
+[1m[33m[37m      39 │         [32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SummaryStripComponent is not used within the template of VoucherTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:40:8:[39m[22m
+[1m[33m[37m      40 │         [32mSummaryStripComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ValidationMessages is not used within the template of VoucherTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:42:8:[39m[22m
+[1m[33m[37m      42 │         [32mValidationMessages[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mNG9: Property 'submit' does not exist on type 'PhototakVoucherForm'.[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m    apps/NEXT.Retail/src/app/components/phototak-voucher-form.ts:118:25:[39m[22m
+[1m[31m[37m      118 │                 (click)="[32msubmit[37m()"[39m[22m
+[1m[31m          ╵                          [32m~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[37mApplication bundle generation failed. [2.296 seconds][39m
+[37m[39m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of PhototakBoothForm[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/components/phototak-booth-form.ts:29:8:[39m[22m
+[1m[33m[37m      29 │         [32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of PhototakVoucherForm[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/components/phototak-voucher-form.ts:27:8:[39m[22m
+[1m[33m[37m      27 │         [32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SummaryStripComponent is not used within the template of BoothTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/booth-table.ts:30:8:[39m[22m
+[1m[33m[37m      30 │         [32mSummaryStripComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of BoothTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/booth-table.ts:43:8:[39m[22m
+[1m[33m[37m      43 │         [32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ValidationMessages is not used within the template of BoothTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/booth-table.ts:44:8:[39m[22m
+[1m[33m[37m      44 │         [32mValidationMessages[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SummaryStripComponent is not used within the template of BranchTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/branch-table.ts:27:8:[39m[22m
+[1m[33m[37m      27 [39m[22m[1m[33m│         [32mSummaryStripComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of VoucherTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:39:8:[39m[22m
+[1m[33m[37m      39 │         [32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SummaryStripComponent is not used within the template of VoucherTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:40:8:[39m[22m
+[1m[33m[37m      40 │         [32mSummaryStripComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ValidationMessages is not used within the template of VoucherTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:42:8:[39m[22m
+[1m[33m[37m      42 │         [32mValidationMessages[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mNG9: Property 'submit' does not exist on type 'PhototakVoucherForm'.[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m    apps/NEXT.Retail/src/app/components/phototak-voucher-form.ts:118:25:[39m[22m
+[1m[31m[37m      118 │                 (click)="[32msubmit[37m()"[39m[22m
+[1m[31m          ╵                          [32m~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[37mApplication bundle generation failed. [2.243 seconds][39m
+[37m[39m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of PhototakBoothForm[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/components/phototak-booth-form.ts:29:8:[39m[22m
+[1m[33m[37m      29 │         [32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of PhototakVoucherForm[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/components/phototak-voucher-form.ts:27:8:[39m[22m
+[1m[33m[37m      27 │         [32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SummaryStripComponent is not used within the template of BoothTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/booth-table.ts:30:8:[39m[22m
+[1m[33m[37m      30 │         [32mSummaryStripComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of BoothTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/booth-table.ts:43:8:[39m[22m
+[1m[33m[37m      43 │         [32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ValidationMessages is not used within the template of BoothTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/booth-table.ts:44:8:[39m[22m
+[1m[33m[37m      44 │         [32mValidationMessages[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SummaryStripComponent is not used within the template of BranchTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/branch-table.ts:27:8:[39m[22m
+[1m[33m[37m      27 [39m[22m[1m[33m│         [32mSummaryStripComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of VoucherTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:39:8:[39m[22m
+[1m[33m[37m      39 │         [32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SummaryStripComponent is not used within the template of VoucherTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:40:8:[39m[22m
+[1m[33m[37m      40 │         [32mSummaryStripComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ValidationMessages is not used within the template of VoucherTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:42:8:[39m[22m
+[1m[33m[37m      42 │         [32mValidationMessages[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2345: Argument of type '{ branchCode: any; voucherCode: string; discountPercent: number; purpose: string; startDate: string; endDate: string | undefined; usageLimit: number | null; usageCount: number; creator: string; }' is not assignable to parameter of type '{ branchCode?: string | undefined; voucherCode: string; discountPercent: number; purpose: string; startDate: string; endDate?: string | undefined; usageLimit?: number | undefined; creator: string; }'.[39m[22m
+[1m[31m  Types of property 'usageLimit' are incompatible.[39m[22m
+[1m[31m    Type 'number | null' is not assignable to type 'number | undefined'.[39m[22m
+[1m[31m      Type 'null' is not assignable to type 'number | undefined'.[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m    apps/NEXT.Retail/src/app/components/phototak-voucher-form.ts:199:77:[39m[22m
+[1m[31m[37m      199 │ ...vce.updateVoucher(this.sourceValue!.infor.voucherId, [32mrequestBody[37m)[39m[22m
+[1m[31m          ╵                                                         [32m~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2345: Argument of type '{ branchCode: any; voucherCode: string; discountPercent: number; purpose: string; startDate: string; endDate: string | undefined; usageLimit: number | null; usageCount: number; creator: string; }' is not assignable to parameter of type '{ branchCode?: string | undefined; voucherCode: string; discountPercent: number; purpose: string; startDate: string; endDate?: string | undefined; usageLimit?: number | undefined; creator: string; }'.[39m[22m
+[1m[31m  Types of property 'usageLimit' are incompatible.[39m[22m
+[1m[31m    Type 'number | null' is not assignable to type 'number | undefined'.[39m[22m
+[1m[31m      Type 'null' is not assignable to type 'number | undefined'.[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m    apps/NEXT.Retail/src/app/components/phototak-voucher-form.ts:200:42:[39m[22m
+[1m[31m[37m      200 │             : this._serivce.createVoucher([32mrequestBody[37m);[39m[22m
+[1m[31m          ╵                                           [32m~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[33m❯[39m Changes detected. Rebuilding...
+[32m✔[39m Changes detected. Rebuilding...
+[37m[1mInitial chunk files[22m[2m | [22m[1mNames[22m        [2m | [22m [1mRaw size[22m[39m
+[37m[32mmain.js[39m[37m            [2m | [22m[2mmain[22m         [2m | [22m  [36m3.62 MB[39m[37m[2m | [22m[39m
+[37m[32mscripts.js[39m[37m         [2m | [22m[2mscripts[22m      [2m | [22m[36m821.08 kB[39m[37m[2m | [22m[39m
+[37m[32mstyles.css[39m[37m         [2m | [22m[2mstyles[22m       [2m | [22m[36m179.28 kB[39m[37m[2m | [22m[39m
+[37m[32mpolyfills.js[39m[37m       [2m | [22m[2mpolyfills[22m    [2m | [22m [36m94.16 kB[39m[37m[2m | [22m[39m
+[37m[39m
+[37m[1m [22m                  [2m | [22m[1mInitial total[22m[2m | [22m  [1m4.72 MB[22m[39m
+[37m[39m
+[37mApplication bundle generation complete. [2.005 seconds][39m
+[37m[39m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of PhototakBoothForm[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/components/phototak-booth-form.ts:29:8:[39m[22m
+[1m[33m[37m      29 │         [32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of PhototakVoucherForm[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/components/phototak-voucher-form.ts:27:8:[39m[22m
+[1m[33m[37m      27 │         [32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SummaryStripComponent is not used within the template of BoothTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/booth-table.ts:30:8:[39m[22m
+[1m[33m[37m      30 │         [32mSummaryStripComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of BoothTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/booth-table.ts:43:8:[39m[22m
+[1m[33m[37m      43 │         [32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ValidationMessages is not used within the template of BoothTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/booth-table.ts:44:8:[39m[22m
+[1m[33m[37m      44 │         [32mValidationMessages[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SummaryStripComponent is not used within the template of BranchTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/branch-table.ts:27:8:[39m[22m
+[1m[33m[37m      27 [39m[22m[37mPage reload sent to client(s).[39m
+[1m[33m│         [32mSummaryStripComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of VoucherTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:39:8:[39m[22m
+[1m[33m[37m      39 │         [32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SummaryStripComponent is not used within the template of VoucherTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:40:8:[39m[22m
+[1m[33m[37m      40 │         [32mSummaryStripComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ValidationMessages is not used within the template of VoucherTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:42:8:[39m[22m
+[1m[33m[37m      42 │         [32mValidationMessages[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m

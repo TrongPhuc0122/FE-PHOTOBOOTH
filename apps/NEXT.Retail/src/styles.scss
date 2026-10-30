@@ -1,0 +1,48 @@
+@use '@next.client/shared/styles' as shared;
+@use '@next.client/d-mat-kit/styles' as dMatKit;
+
+.mat-select-native {
+  @apply uppercase !w-52 *:sm:text-lg *:text-sm *:font-medium border-b border-[var(--mat-sys-outline-variant)] last:*:*:!hidden;
+}
+
+.mat-form-field-suffix-button {
+  @apply mr-2 scale-[0.7] hover:scale-75 transition;
+}
+
+.mat-option-button {
+  @apply right-0 top-[50%] !absolute -translate-y-[50%] transition me-2 scale-[0.7] hover:scale-75;
+}
+
+@keyframes notif-up {
+  20% {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+
+  80% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(200%);
+    opacity: 0;
+  }
+}
+
+@keyframes notif-down {
+  20% {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+
+  80% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-200%);
+    opacity: 0;
+  }
+}

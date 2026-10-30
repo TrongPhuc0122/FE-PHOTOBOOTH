@@ -1,0 +1,142 @@
+@use '@angular/material' as mat;
+@include mat.core();
+
+$theme: mat.define-theme(
+  (
+    color: (
+      use-system-variables: true,
+    ),
+  )
+);
+
+html {
+  color-scheme: light;
+
+  --mat-sys-primary: rgb(0 62 190);
+  --mat-sys-surface-tint: rgb(0 78 232);
+  --mat-sys-on-primary: rgb(255 255 255);
+  --mat-sys-primary-container: rgb(40 97 253);
+  --mat-sys-on-primary-container: rgb(255 255 255);
+  --mat-sys-secondary: rgb(71 90 159);
+  --mat-sys-on-secondary: rgb(255 255 255);
+  --mat-sys-secondary-container: rgb(173 189 255);
+  --mat-sys-on-secondary-container: rgb(22 44 111);
+  --mat-sys-tertiary: rgb(126 0 162);
+  --mat-sys-on-tertiary: rgb(255 255 255);
+  --mat-sys-tertiary-container: rgb(169 60 203);
+  --mat-sys-on-tertiary-container: rgb(255 255 255);
+  --mat-sys-error: rgb(186 26 26);
+  --mat-sys-on-error: rgb(255 255 255);
+  --mat-sys-error-container: rgb(255 218 214);
+  --mat-sys-on-error-container: rgb(65 0 2);
+  --mat-sys-background: rgb(250 248 255);
+  --mat-sys-on-background: rgb(25 27 36);
+  --mat-sys-surface: rgb(250 248 255);
+  --mat-sys-on-surface: rgb(25 27 36);
+  --mat-sys-surface-variant: rgb(223 225 245);
+  --mat-sys-on-surface-variant: rgb(67 70 86);
+  --mat-sys-outline: rgb(115 118 135);
+  --mat-sys-outline-variant: rgb(195 197 216);
+  --mat-sys-shadow: rgb(0 0 0);
+  --mat-sys-scrim: rgb(0 0 0);
+  --mat-sys-inverse-surface: rgb(46 48 58);
+  --mat-sys-inverse-on-surface: rgb(240 240 253);
+  --mat-sys-inverse-primary: rgb(182 196 255);
+  --mat-sys-primary-fixed: rgb(220 225 255);
+  --mat-sys-on-primary-fixed: rgb(0 21 80);
+  --mat-sys-primary-fixed-dim: rgb(182 196 255);
+  --mat-sys-on-primary-fixed-variant: rgb(0 58 178);
+  --mat-sys-secondary-fixed: rgb(220 225 255);
+  --mat-sys-on-secondary-fixed: rgb(0 21 80);
+  --mat-sys-secondary-fixed-dim: rgb(182 196 255);
+  --mat-sys-on-secondary-fixed-variant: rgb(46 66 134);
+  --mat-sys-tertiary-fixed: rgb(251 215 255);
+  --mat-sys-on-tertiary-fixed: rgb(51 0 68);
+  --mat-sys-tertiary-fixed-dim: rgb(240 176 255);
+  --mat-sys-on-tertiary-fixed-variant: rgb(119 0 153);
+  --mat-sys-surface-dim: rgb(217 217 230);
+  --mat-sys-surface-bright: rgb(250 248 255);
+  --mat-sys-surface-container-lowest: rgb(255 255 255);
+  --mat-sys-surface-container-low: rgb(243 242 255);
+  --mat-sys-surface-container: rgb(237 237 250);
+  --mat-sys-surface-container-high: rgb(231 231 244);
+  --mat-sys-surface-container-highest: rgb(225 225 238);
+  --mat-extended-color-warn-color: rgb(146 71 0);
+  --mat-extended-color-warn-on-color: rgb(255 255 255);
+  --mat-extended-color-warn-color-container: rgb(184 91 0);
+  --mat-extended-color-warn-on-color-container: rgb(255 251 255);
+  --mat-extended-color-success-color: rgb(0 109 51);
+  --mat-extended-color-success-on-color: rgb(255 255 255);
+  --mat-extended-color-success-color-container: rgb(0 137 66);
+  --mat-extended-color-success-on-color-container: rgb(255 255 255);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --mat-sys-primary: rgb(182 196 255);
+  --mat-sys-surface-tint: rgb(182 196 255);
+  --mat-sys-on-primary: rgb(0 39 127);
+  --mat-sys-primary-container: rgb(0 72 215);
+  --mat-sys-on-primary-container: rgb(255 252 255);
+  --mat-sys-secondary: rgb(182 196 255);
+  --mat-sys-on-secondary: rgb(20 43 110);
+  --mat-sys-secondary-container: rgb(36 56 123);
+  --mat-sys-on-secondary-container: rgb(196 207 255);
+  --mat-sys-tertiary: rgb(240 176 255);
+  --mat-sys-on-tertiary: rgb(84 0 109);
+  --mat-sys-tertiary-container: rgb(142 29 177);
+  --mat-sys-on-tertiary-container: rgb(255 254 255);
+  --mat-sys-error: rgb(255 180 171);
+  --mat-sys-on-error: rgb(105 0 5);
+  --mat-sys-error-container: rgb(147 0 10);
+  --mat-sys-on-error-container: rgb(255 218 214);
+  --mat-sys-background: rgb(17 19 28);
+  --mat-sys-on-background: rgb(225 225 238);
+  --mat-sys-surface: rgb(17 19 28);
+  --mat-sys-on-surface: rgb(225 225 238);
+  --mat-sys-surface-variant: rgb(67 70 86);
+  --mat-sys-on-surface-variant: rgb(195 197 216);
+  --mat-sys-outline: rgb(141 144 161);
+  --mat-sys-outline-variant: rgb(67 70 86);
+  --mat-sys-shadow: rgb(0 0 0);
+  --mat-sys-scrim: rgb(0 0 0);
+  --mat-sys-inverse-surface: rgb(225 225 238);
+  --mat-sys-inverse-on-surface: rgb(46 48 58);
+  --mat-sys-inverse-primary: rgb(0 78 232);
+  --mat-sys-primary-fixed: rgb(220 225 255);
+  --mat-sys-on-primary-fixed: rgb(0 21 80);
+  --mat-sys-primary-fixed-dim: rgb(182 196 255);
+  --mat-sys-on-primary-fixed-variant: rgb(0 58 178);
+  --mat-sys-secondary-fixed: rgb(220 225 255);
+  --mat-sys-on-secondary-fixed: rgb(0 21 80);
+  --mat-sys-secondary-fixed-dim: rgb(182 196 255);
+  --mat-sys-on-secondary-fixed-variant: rgb(46 66 134);
+  --mat-sys-tertiary-fixed: rgb(251 215 255);
+  --mat-sys-on-tertiary-fixed: rgb(51 0 68);
+  --mat-sys-tertiary-fixed-dim: rgb(240 176 255);
+  --mat-sys-on-tertiary-fixed-variant: rgb(119 0 153);
+  --mat-sys-surface-dim: rgb(17 19 28);
+  --mat-sys-surface-bright: rgb(55 57 66);
+  --mat-sys-surface-container-lowest: rgb(12 14 22);
+  --mat-sys-surface-container-low: rgb(25 27 36);
+  --mat-sys-surface-container: rgb(29 31 40);
+  --mat-sys-surface-container-high: rgb(40 41 51);
+  --mat-sys-surface-container-highest: rgb(50 52 62);
+  --mat-extended-color-warn-color: rgb(255 183 135);
+  --mat-extended-color-warn-on-color: rgb(80 36 0);
+  --mat-extended-color-warn-color-container: rgb(220 117 33);
+  --mat-extended-color-warn-on-color-container: rgb(15 4 0);
+  --mat-extended-color-success-color: rgb(110 221 139);
+  --mat-extended-color-success-on-color: rgb(0 57 24);
+  --mat-extended-color-success-color-container: rgb(0 137 66);
+  --mat-extended-color-success-on-color-container: rgb(255 255 255);
+}
+
+html {
+  body {
+    background-color: var(--mat-sys-surface);
+  }
+
+  @include mat.all-component-themes($theme);
+}

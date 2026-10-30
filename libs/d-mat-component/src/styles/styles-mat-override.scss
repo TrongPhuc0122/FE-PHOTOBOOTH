@@ -1,0 +1,188 @@
+@use '@angular/material' as mat;
+@include mat.core();
+
+@include mat.tabs-overrides(
+  (
+    active-indicator-color: var(--mat-sys-primary),
+  )
+);
+
+@include mat.table-overrides(
+  (
+    row-item-outline-color: rgba(195, 197, 216, 0.3),
+  )
+);
+
+.mdc-text-field--no-label .mat-mdc-form-field-infix {
+  padding-top: var(
+    --mat-form-field-filled-with-label-container-padding-top
+  ) !important;
+  padding-bottom: var(
+    --mat-form-field-filled-with-label-container-padding-bottom,
+    8px
+  ) !important;
+
+  @include mat.form-field-overrides(
+    (
+      container-height: '40px',
+      filled-with-label-container-padding-bottom: 5px,
+      filled-with-label-container-padding-top: 11px,
+    )
+  );
+}
+
+@include mat.form-field-overrides(
+  (
+    container-height: '45px',
+    filled-with-label-container-padding-bottom: 5px,
+    filled-with-label-container-padding-top: 20px,
+    container-vertical-padding: 0px,
+    filled-container-color: transparent,
+    hover-state-layer-opacity: 0,
+    filled-focus-active-indicator-color: var(--mat-sys-primary),
+    filled-label-text-size: 14px,
+    container-text-size: 14px,
+  )
+);
+
+@include mat.select-overrides(
+  (
+    trigger-text-size: 14px,
+  )
+);
+
+.modal-transparent {
+  max-width: none !important;
+
+  .mat-mdc-dialog-title,
+  mat-dialog-actions {
+    display: none;
+  }
+
+  &:has(.d-doc-viewer) .mat-mdc-dialog-content,
+  .mat-mdc-dialog-surface {
+    max-height: none;
+    overflow: visible;
+  }
+
+  @include mat.dialog-overrides(
+    (
+      container-color: transparent,
+      content-padding: 0,
+      with-actions-content-padding: 0,
+      actions-padding: 0,
+      container-shape: 16px,
+    )
+  );
+}
+
+.error {
+  @include mat.button-overrides(
+    (
+      text-label-text-color: var(--mat-sys-error),
+      text-state-layer-color: var(--mat-sys-on-error-container),
+      text-hover-state-layer-opacity: 0.11,
+      text-ripple-color: #93000a32,
+
+      filled-container-color: var(--mat-sys-error),
+      filled-state-layer-color: var(--mat-sys-on-error-container),
+      filled-hover-state-layer-opacity: 0.11,
+      filled-ripple-color: rgba(#fff, 0.2),
+      outlined-label-text-color: var(--mat-sys-error),
+      outlined-ripple-color: rgba(#fff, 0.2),
+      outlined-state-layer-color: var(--mat-sys-on-error-container),
+    )
+  );
+}
+
+.warn {
+  @include mat.button-overrides(
+    (
+      text-label-text-color: var(--mat-extended-color-warn-color),
+      text-state-layer-color: var(--mat-extended-color-warn-color-container),
+      text-hover-state-layer-opacity: 0.1,
+      text-ripple-color: #ffdcc7b0,
+
+      filled-container-color: var(--mat-extended-color-warn-color),
+      filled-state-layer-color: var(--mat-extended-color-warn-color-container),
+      filled-hover-state-layer-opacity: 0.1,
+      filled-ripple-color: rgba(#fff, 0.2),
+      outlined-label-text-color: var(--mat-extended-color-warn-color),
+      outlined-ripple-color: rgba(#fff, 0.2),
+      outlined-state-layer-color: var(--mat-extended-color-warn-color-container),
+    )
+  );
+}
+
+.success {
+  @include mat.button-overrides(
+    (
+      text-label-text-color: var(--mat-extended-color-success-color),
+      text-state-layer-color: var(--mat-extended-color-success-color-container),
+      text-hover-state-layer-opacity: 0.1,
+      text-ripple-color: #d0fccebb,
+
+      filled-container-color: var(--mat-extended-color-success-color),
+      filled-state-layer-color:
+        var(--mat-extended-color-success-color-container),
+      filled-hover-state-layer-opacity: 0.1,
+      filled-ripple-color: rgba(#fff, 0.2),
+      outlined-label-text-color: var(--mat-extended-color-success-color),
+      outlined-ripple-color: rgba(#fff, 0.2),
+      outlined-state-layer-color:
+        var(--mat-extended-color-success-color-container),
+    )
+  );
+}
+
+.mat-mdc-menu-panel {
+  max-width: none !important;
+}
+
+.scrollbar-none,
+.mat-mdc-autocomplete-panel {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.mat-mdc-option.d-select-search-input {
+  pointer-events: auto !important;
+  position: sticky !important;
+  top: -0.5rem;
+  margin-top: -0.5rem;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  z-index: 10;
+  background-color: var(--mat-sys-surface-container) !important;
+
+  &:before {
+    background-color: inherit !important;
+    opacity: inherit !important;
+  }
+
+  span {
+    opacity: 1 !important;
+    width: 100%;
+  }
+
+  mat-pseudo-checkbox {
+    display: none !important;
+  }
+}
+
+.file-upload-progress {
+  --mdc-snackbar-container-color: var(--mat-sys-surface-container-high);
+  --mdc-snackbar-supporting-text-color: var(--mat-sys-on-surface);
+
+  .mdc-snackbar__label {
+    padding: 0 !important;
+  }
+
+  .mat-mdc-snackbar-surface {
+    padding-right: 0 !important;
+  }
+}

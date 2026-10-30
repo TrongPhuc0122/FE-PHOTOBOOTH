@@ -1,0 +1,1 @@
+export type NumberRangeValue = number | undefined | null;

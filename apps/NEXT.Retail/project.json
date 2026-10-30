@@ -1,0 +1,135 @@
+{
+  "name": "NEXT.Retail",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "",
+  "sourceRoot": "apps/NEXT.Retail/src",
+  "i18n": {
+    "sourceLocale": "vi",
+    "locales": {
+      "en": {
+        "translation": "apps/NEXT.Retail/src/locales/messages.en.xlf"
+      }
+    }
+  },
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@angular-devkit/build-angular:application",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/apps/NEXT.Retail",
+        "index": "apps/NEXT.Retail/src/index.html",
+        "browser": "apps/NEXT.Retail/src/main.ts",
+        "polyfills": ["zone.js", "@angular/localize/init"],
+        "tsConfig": "apps/NEXT.Retail/tsconfig.app.json",
+        "inlineStyleLanguage": "scss",
+        "assets": [
+          {
+            "glob": "**/*",
+            "input": "apps/NEXT.Retail/public"
+          },
+          {
+            "glob": "**/*",
+            "input": "libs/d-mat-component/public",
+            "output": "./"
+          },
+          "apps/NEXT.Retail/src/manifest.json"
+        ],
+        "styles": [
+          "@angular/material/prebuilt-themes/azure-blue.css",
+          "apps/NEXT.Retail/src/styles.scss"
+        ],
+        "scripts": ["node_modules/mammoth/mammoth.browser.min.js"],
+        "allowedCommonJsDependencies": ["file-saver", "xlsx-js-style", "exceljs"],
+        "localize": true,
+        "i18nMissingTranslation": "warning"
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "8MB",
+              "maximumError": "8MB"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "15kB",
+              "maximumError": "15kB"
+            }
+          ],
+          "outputHashing": "all",
+          "fileReplacements": [
+            {
+              "replace": "apps/NEXT.Retail/src/environments/environment.development.ts",
+              "with": "apps/NEXT.Retail/src/environments/environment.ts"
+            }
+          ],
+          "serviceWorker": "apps/NEXT.Retail/ngsw-config.json"
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true,
+          "fileReplacements": [
+            {
+              "replace": "apps/NEXT.Retail/src/environments/environment.ts",
+              "with": "apps/NEXT.Retail/src/environments/environment.development.ts"
+            }
+          ]
+        },
+        "vi": {
+          "localize": ["vi"]
+        },
+        "en": {
+          "localize": ["en"]
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "serve": {
+      "executor": "@angular-devkit/build-angular:dev-server",
+      "configurations": {
+        "production": {
+          "buildTarget": "NEXT.Retail:build:production"
+        },
+        "development": {
+          "buildTarget": "NEXT.Retail:build:development"
+        },
+        "en": {
+          "buildTarget": "NEXT.Retail:build:en"
+        }
+      },
+      "defaultConfiguration": "development",
+      "continuous": true
+    },
+    "extract-i18n": {
+      "executor": "@angular-devkit/build-angular:extract-i18n",
+      "options": {
+        "buildTarget": "NEXT.Retail:build",
+        "outputPath": "apps/NEXT.Retail/src/locales",
+        "format": "xlf2"
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
+      "options": {
+        "jestConfig": "apps/NEXT.Retail/jest.config.ts",
+        "tsConfig": "apps/NEXT.Retail/tsconfig.spec.json"
+      }
+    },
+    "serve-static": {
+      "executor": "@nx/web:file-server",
+      "options": {
+        "buildTarget": "NEXT.Retail:build",
+        "staticFilePath": "dist/apps/NEXT.Retail/browser",
+        "spa": true
+      }
+    }
+  }
+}

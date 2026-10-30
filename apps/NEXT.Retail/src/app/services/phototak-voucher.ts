@@ -1,0 +1,53 @@
+import { Injectable } from "@angular/core";
+import { PhototakPagingService } from "./phototak-paging.service";
+import { Voucher } from "../models/phototak/voucher";
+import { ParamKey } from "../models/shared/param-key";
+import { PHOTOTAK_API_URL } from "../utils/phototak-constant";
+import { HttpContext } from "@angular/common/http";
+import { Observable } from "rxjs";
+
+@Injectable({
+    providedIn: 'root',
+})
+export class PhototakVoucherService extends PhototakPagingService<Voucher, ParamKey> {
+    constructor(){
+        super(`${PHOTOTAK_API_URL}/api/Vouchers`);
+    }
+
+    createVoucher(
+        body: {
+            branchCode?: string;
+            voucherCode: string;
+            discountPercent: number;
+            purpose: string;
+            startDate: string;
+            endDate?: string;
+            usageLimit?: number;
+            creator: string;
+        },
+        context?: HttpContext
+    ): Observable<Voucher>{
+        return this.http.post<Voucher>(this.fetchUrl, body, { context });
+    }
+
+    deleteVoucher(id: number, context?: HttpContext): Observable<Voucher>{
+        return this.http.delete<Voucher>(`${this.fetchUrl}/${id}`, { context });
+    }
+
+    updateVoucher(
+            id: number,
+            body: {
+                branchCode?: string;
+                voucherCode: string;
+                discountPercent: number;
+                purpose: string;
+                startDate: string;
+                endDate?: string;
+                usageLimit?: number;
+                creator: string;
+            },
+            context?: HttpContext
+        ): Observable<Voucher>{
+            return this.http.put<Voucher>(`${this.fetchUrl}/${id}`, body, { context });
+    }
+}

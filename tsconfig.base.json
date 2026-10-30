@@ -1,0 +1,31 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "rootDir": ".",
+    "sourceMap": true,
+    "declaration": false,
+    "moduleResolution": "node",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "es2015",
+    "module": "esnext",
+    "lib": ["es2020", "dom"],
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@next.client/d-mat-kit": ["libs/d-mat-kit/src/index.ts"],
+      "@next.client/d-mat-kit/styles": [
+        "libs/d-mat-kit/src/styles/styles.scss"
+      ],
+      "@next.client/shared": ["libs/shared/src/index.ts"],
+      "@next.client/shared/styles": ["libs/shared/src/styles/styles.scss"],
+      "@next/d-mat-component": ["libs/d-mat-component/src/index.ts"],
+      "@next/d-mat-component/styles": [
+        "libs/d-mat-component/src/styles/styles.scss"
+      ]
+    }
+  },
+  "exclude": ["node_modules", "tmp"]
+}

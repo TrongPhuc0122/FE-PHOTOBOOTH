@@ -1,0 +1,1 @@
+export const PHOTOTAK_API_URL = 'http://localhost:5092';

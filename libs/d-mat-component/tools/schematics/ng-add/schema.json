@@ -1,0 +1,58 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema",
+    "$id": "d-mat-component-ng-add",
+    "title": "d-mat-component ng-add schematic",
+    "type": "object",
+    "properties": {
+      "project": {
+        "type": "string",
+        "description": "d-mat-component",
+        "$default": {
+          "$source": "d-mat-component"
+        }
+      },
+      "installDateFns": {
+        "type": "boolean",
+        "description": "date-fns supports resolving Date type values",
+        "default": false,
+        "x-prompt": "Do you want to install date-fns?"
+      },
+      "installMammoth": {
+        "type": "boolean",
+        "description": "mammoth supports previewing .docx file",
+        "default": false,
+        "x-prompt": "Do you want to install mammoth for document previewing?"
+      },
+      "installNgxDocViewer": {
+        "type": "boolean",
+        "description": "ngx-doc-viewer supports previewing files",
+        "default": false,
+        "x-prompt": "Do you want to install ngx-doc-viewer?"
+      },
+      "installLibphonenumber": {
+        "type": "boolean",
+        "description": "libphonenumber-js supports validating phone number value",
+        "default": false,
+        "x-prompt": "Do you want to install libphonenumber-js for phone number formatting?"
+      },
+      "installDatetimePicker": {
+        "type": "boolean",
+        "description": "@danielmoncada/angular-datetime-picker is as the datetime-picker component in the library",
+        "default": false,
+        "x-prompt": "Do you want to install the angular-datetime-picker component?"
+      },
+      "installXlsxResolver": {
+        "type": "boolean",
+        "description": "xlsx-js-style is used for export and import excel files service",
+        "default": false,
+        "x-prompt": "Do you want to install the xlsx-js-style package?"
+      },
+      "installFileSaver": {
+        "type": "boolean",
+        "description": "file-saver is used for export and import excel files service",
+        "default": false,
+        "x-prompt": "Do you want to install the file-saver package?"
+      }
+    },
+    "required": []
+  }
