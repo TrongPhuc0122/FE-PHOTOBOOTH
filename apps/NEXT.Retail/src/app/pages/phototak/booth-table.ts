@@ -27,12 +27,16 @@ import { MatMenuModule } from "@angular/material/menu";
 import { MatTabsModule } from "@angular/material/tabs";
 import { BoothErrorTab } from "./booth-error-tab";
 import { BoothInvoicesTab } from "./booth-invoices";
+import { BoothSettingTab } from "./booth-setting-tab";
+import { BoothSettingHistoryTab } from "./booth-setting-history-tab";
 
 @Component({
     selector: 'booth',
     imports: [
         BoothErrorTab,
         BoothInvoicesTab,
+        BoothSettingTab,
+        BoothSettingHistoryTab,
         TableSearchBarComponent,
         SummaryStripComponent,
         CommonModule,
@@ -294,6 +298,20 @@ import { BoothInvoicesTab } from "./booth-invoices";
                                 <booth-invoices-tab
                                     [boothId]="booth.infor.boothId"
                                 ></booth-invoices-tab>
+                            </mat-tab>
+                            <mat-tab label="Cấu hình">
+                                <ng-template matTabContent>
+                                    <booth-setting-tab
+                                        [boothId]="booth.infor.boothId"
+                                    ></booth-setting-tab>
+                                </ng-template>
+                            </mat-tab>
+                            <mat-tab label="Lịch sử cấu hình">
+                                <ng-template matTabContent>
+                                    <booth-setting-history-tab
+                                        [boothId]="booth.infor.boothId"
+                                    ></booth-setting-history-tab>
+                                </ng-template>
                             </mat-tab>
                         </mat-tab-group>
                     </article>
