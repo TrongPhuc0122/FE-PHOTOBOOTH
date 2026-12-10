@@ -12,13 +12,7 @@ const setPreferredLocale = (service: LocaleService, localeId: string) => {
   if (environment.production) {
     const preferredLocale = service.getLocale();
     if (localeId !== preferredLocale) {
-      const currentPath =
-        window.location.pathname +
-        window.location.search +
-        window.location.hash;
-      const currentUri = currentPath.replace(/^\/(vi|en)/, '');
-
-      window.location.href = `/${preferredLocale}${currentUri}`;
+      window.location.href = service.getLocalizedUrl(localeId, preferredLocale);
     }
   }
 };

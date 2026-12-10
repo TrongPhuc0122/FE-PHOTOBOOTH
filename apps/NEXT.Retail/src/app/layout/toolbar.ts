@@ -101,14 +101,14 @@ export class Toolbar {
   protected readonly user = this._authService.user;
 
   switchLocale(): void {
-    const currentPath =
-      window.location.pathname + window.location.search + window.location.hash;
     const newLocale = this.localeId === 'vi' ? 'en' : 'vi';
-    const currentUri = currentPath.replace(/^\/(vi|en)/, '');
 
     this._localeService.setLocale(newLocale);
 
-    window.location.href = `/${newLocale}${currentUri}`;
+    window.location.href = this._localeService.getLocalizedUrl(
+      this.localeId,
+      newLocale
+    );
   }
 
   openLeftSidenav(): void {
