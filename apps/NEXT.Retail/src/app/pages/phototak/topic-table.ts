@@ -1,7 +1,6 @@
 import { AfterViewInit, Component, computed, DestroyRef, inject, signal, viewChild } from "@angular/core";
 import { PhototakTopicService } from "../../services/phototak-topic.service";
 import { MatDialog, MatDialogModule } from "@angular/material/dialog";
-import { SelectOptions } from "../../utils/select-options";
 import { MatPaginator, MatPaginatorModule, PageEvent } from "@angular/material/paginator";
 import { LayoutType, TableColumnTogglerComponent, TableSearchBarComponent } from "@next.client/shared";
 import { MatTableDataSource } from "@angular/material/table";
@@ -195,7 +194,6 @@ export class TopicTable implements AfterViewInit{
     private readonly _topicService = inject(PhototakTopicService);
     private readonly _destroyRef = inject(DestroyRef);
     readonly _dialog = inject(MatDialog);
-    readonly selectOptions = inject(SelectOptions);
     private readonly _matPaginator = viewChild.required(MatPaginator);
 
     // object 

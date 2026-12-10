@@ -15,7 +15,6 @@ import { SelectSearchComponent, ValidationMessages } from "@next/d-mat-component
 import { LayoutType, TableColumnTogglerComponent, TableSearchBarComponent } from "@next.client/shared";
 import { SummaryStripComponent } from "../../components/summery";
 import { PhototakFrameService } from "../../services/phototak-frame.service";
-import { SelectOptions } from "../../utils/select-options";
 import { MatTableDataSource } from "@angular/material/table";
 import { Frame } from "../../models/phototak/frame";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
@@ -234,7 +233,6 @@ export class FrameTable implements AfterViewInit{
     private readonly _frameService = inject(PhototakFrameService);
     private readonly _destroyRef = inject(DestroyRef);
     readonly _dialog = inject(MatDialog);
-    readonly selectOptions = inject(SelectOptions);
     private readonly _matPaginator = viewChild.required(MatPaginator);
 
     // object

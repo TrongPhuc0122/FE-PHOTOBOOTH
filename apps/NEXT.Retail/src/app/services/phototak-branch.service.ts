@@ -2,11 +2,10 @@ import { HttpClient, HttpContext } from "@angular/common/http";
 import { inject, Injectable } from "@angular/core";
 import { PageResult, PagingService_v2, Status } from "@next.client/shared";
 import { Observable } from "rxjs";
-import { environment } from "../../environments/environment.development";
 import { SKIP_LOADING } from "@next/d-mat-component";
 import { ParamKey } from "../models/shared/param-key";
 import { BranchOptionDto, PhototakBranch } from "../models/company/phototak-branch";
-import { PHOTOTAK_API_URL } from "../utils/phototak-constant";
+import { environment } from '../../environments/environment.development';
 import { PhototakPagingService } from "./phototak-paging.service";
 
 @Injectable({
@@ -14,7 +13,7 @@ import { PhototakPagingService } from "./phototak-paging.service";
 })
 export class PhototakBranchService extends PhototakPagingService<PhototakBranch, ParamKey> {
     constructor() {
-        super(`${PHOTOTAK_API_URL}/api/Branches`);
+        super(`${environment.apiUrl}/api/Branches`);
     }
     fetchOptions(context?: HttpContext): Observable<BranchOptionDto[]> {
         return this.http.get<BranchOptionDto[]>(`${this.fetchUrl}/options`, { context });

@@ -1,7 +1,7 @@
 export const environment = {
   production: false,
-  appName: 'NEXT Retail',
-  apiUrl: 'https://vas.nhgorganization.com/server/retail',
-  // apiUrl: 'http://192.168.100.155:5058',
-  // apiUrl: 'http://localhost:5092',
+  appName: 'Photobooth',
+  // Backend Photobooth (photobooth-backend-main). Ở bản production giá trị này
+  // bị ghi đè bởi API_URL trong public/config.json lúc khởi động.
+  apiUrl: 'http://localhost:5092',
 };

@@ -1,13 +1,11 @@
 import { Injectable } from "@angular/core";
 import { Booth, BoothError, BoothOptionsDto } from "../models/phototak/booth";
 import { ParamKey } from "../models/shared/param-key";
-import { PHOTOTAK_API_URL } from "../utils/phototak-constant";
+import { environment } from '../../environments/environment.development';
 import { HttpContext, HttpParams } from "@angular/common/http";
 import { map, Observable } from "rxjs";
 import { PhototakPagingService } from "./phototak-paging.service";
 import { PageResult } from "@next.client/shared";
-import { SettingHistory } from "../models/phototak/setting.-history";
-import { BoothSetting } from "../models/phototak/booth-setting";
 
 @Injectable({
     providedIn: 'root',
@@ -15,7 +13,7 @@ import { BoothSetting } from "../models/phototak/booth-setting";
 export class PhototakBoothService extends PhototakPagingService<Booth, ParamKey> {
 
     constructor(){
-        super(`${PHOTOTAK_API_URL}/api/Booths`);
+        super(`${environment.apiUrl}/api/Booths`);
     }
 
     //#region BOOTH
@@ -104,76 +102,9 @@ export class PhototakBoothService extends PhototakPagingService<Booth, ParamKey>
     }
     // #endregion
 
-    // #region BoothSetting
-    getSetting(boothId: string, context?: HttpContext): Observable<BoothSetting> {
-        return this.http.get<BoothSetting>(`${this.fetchUrl}/${boothId}/setting`, { context });
+    /** PUT /api/Booths/error/fix?boothId=&cause= — đánh dấu lỗi đã xử lý (backend tìm lỗi theo cause). */
+    fixError(boothId: string, cause: string, context?: HttpContext): Observable<unknown> {
+        const params = new HttpParams().set('boothId', boothId).set('cause', cause);
+        return this.http.put(`${this.fetchUrl}/error/fix`, null, { params, context });
     }
-
-    reportSetting(
-        boothId: string,
-        body: {
-            camera: {
-                ae: string; iso: string; tv: string; av: string; exposure: string;
-                wb: string; metering: string; quality: string; flash: string;
-                afMode: string; pictureStyle: string; driveMode: string;
-            };
-            printer: {
-                colorCorrection: boolean; autoRotate: boolean; borderless: boolean;
-                halfCut: boolean; printerDriverName: string;
-            };
-            system: {
-                default: { language: string; country: string; runMode: string; server: string; serverAddress: string; };
-                timer: {
-                    previewSeconds: number; selectScreenSeconds: number; selectPhotoSeconds: number;
-                    paymentWaitSeconds: number; errorScreenSeconds: number; selectFilterSeconds: number;
-                    paymentMethodSeconds: number; unitPricePaymentSeconds: number; selectVoucherSeconds: number;
-                    printWaitSeconds: number;
-                };
-                capture: {
-                    totalShots: number; autoCaptureCountdown: number; shotsFor4Cut: number;
-                    shotsFor8Cut: number; maxThumbnails: number; evfGcIntervalSeconds: number; evfOffMs: number;
-                };
-                audio: {
-                    voiceGuide: boolean; backgroundMusic: boolean; volume: number; printBackgroundMusic: boolean;
-                };
-            };
-            calledAt: string;
-        },
-        context?: HttpContext
-    ): Observable<void> {
-        return this.http.post<void>(`${this.fetchUrl}/${boothId}/setting`, body, { context });
-    }
-
-    getSettingHistory(
-        boothId: string,
-        parameters: {
-            index?: number;
-            pageSize?: number;
-            sortBy?: string;
-            sortDirection?: string;
-            search?: string;
-        },
-        context?: HttpContext
-    ): Observable<PageResult<SettingHistory>> {
-        let params = new HttpParams();
-
-        Object.entries(parameters).forEach(([key, value]) => {
-            if (value !== undefined && value !== null) {
-                params = params.set(key, value);
-            }
-        });
-
-        return this.http
-            .get<any>(`${this.fetchUrl}/${boothId}/setting-history`, { params, context })
-            .pipe(
-                map((raw) => ({
-                    data: raw.items,
-                    index: raw.index,
-                    pageSize: raw.pageSize,
-                    totalCount: raw.totalCount,
-                    totalPages: raw.totalPages,
-                }))
-            );
-    }
-    // #endregion
 }

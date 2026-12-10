@@ -1,5 +1,5 @@
 {
-    "API_URL": "https://vas.nhgorganization.com/server/retail",
-    "APP_NAME": "Staging - NEXT ERP",
+    "API_URL": "http://localhost:5092",
+    "APP_NAME": "Photobooth",
     "BASE_HREF": "/"
 }

@@ -23,14 +23,11 @@ import { HttpContext } from '@angular/common/http';
 import {
   ENABLE_ALERT,
   ERROR_MESSAGE,
-  StorageService,
   SUCCESS_MESSAGE,
 } from '@next.client/shared';
-import { AuthUser } from '../models/auth/auth-user';
 import { DNotification, DNotificationType } from '@next.client/d-mat-kit';
 import { AccountDetail } from '../models/account/account';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { AUTHENTICATED_USER_KEY } from '../utils/constants';
 
 @Component({
   selector: 'user-form',
@@ -252,7 +249,6 @@ import { AUTHENTICATED_USER_KEY } from '../utils/constants';
 export class UserForm {
   private _service = inject(AuthService);
   private _notification = inject(DNotification);
-  private _storage = inject(StorageService);
 
   //#region Form Controls
   profileFormGroup = new FormGroup({
@@ -327,7 +323,7 @@ export class UserForm {
       )
       .subscribe((_) =>
         this._service
-          .refreshUser(this._storage.getItem<AuthUser>(AUTHENTICATED_USER_KEY)!)
+          .refreshUser()
           .subscribe()
       );
   }
@@ -409,7 +405,7 @@ export class UserForm {
       fullName: account.fullName,
 
       email: account.email || null,
-      twoFactorEnabled: account.twoFactorEnabled,
+      twoFactorEnabled: account.twoFactorEnabled ?? false,
     });
 
     this.isEmailConfirmed.set(account.emailConfirmed);

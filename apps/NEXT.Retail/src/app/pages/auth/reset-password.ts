@@ -155,8 +155,8 @@ export class ResetPassword {
         this.confirmationPasswordControl.updateValueAndValidity()
       );
 
-    const userName = this._route.snapshot.paramMap.get('userName')!;
-    const token = this._route.snapshot.paramMap.get('token')!;
+    const userName = this._route.snapshot.queryParamMap.get('userName')!;
+    const token = this._route.snapshot.queryParamMap.get('token')!;
 
     this.userNameControl.setValue(userName);
     this.tokenControl.setValue(token);

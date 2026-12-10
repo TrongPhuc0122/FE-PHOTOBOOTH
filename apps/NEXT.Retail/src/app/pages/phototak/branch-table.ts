@@ -23,12 +23,14 @@ import { MatMenuModule } from "@angular/material/menu";
 import { MatCheckboxModule } from "@angular/material/checkbox";
 import { BoothsInBranchTable } from "../../components/phototak-booths-in-branch-form";
 import { MatTabsModule } from "@angular/material/tabs";
+import { ServerDatePipe } from '../../utils/server-date';
 import { ActivatedRoute } from "@angular/router";
 
 @Component({
     selector: 'branch',
     imports: [
-        BoothsInBranchTable,
+        ServerDatePipe,
+BoothsInBranchTable,
         TableSearchBarComponent,
         SummaryStripComponent,
         CommonModule,
@@ -209,7 +211,7 @@ import { ActivatedRoute } from "@angular/router";
                                                     Ngày tạo:
                                                 </span>
                                                 <span class="font-medium">
-                                                    {{ branch.createAt ? (branch.createAt | date:'dd/MM/yyyy') : '-' }}
+                                                    {{ branch.createAt | serverDate: 'dd/MM/yyyy' }}
                                                 </span>
                                             </div>
                                         </div>

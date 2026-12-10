@@ -10,6 +10,8 @@ import {
 import { ActivatedRoute, Router } from '@angular/router';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import {
+  catchError,
+  EMPTY,
   filter,
   finalize,
   interval,
@@ -133,41 +135,33 @@ export class LoginOtp {
 
   ngOnInit(): void {
     this.status.set('pending');
-    const returnUrl = this._route.snapshot.queryParams['returnUrl'];
+    const returnUrl = this._route.snapshot.queryParams['returnUrl'] || '/dashboard';
 
     this.otpControl.valueChanges
       .pipe(
         takeUntil(this.destroy$),
-        filter(
-          (_) =>
-            this.otpControl.valid &&
-            !!returnUrl &&
-            !!this.tokenProvider &&
-            !!this.userName
-        ),
+        filter((_) => this.otpControl.valid && !!this.userName),
         switchMap((value) =>
-          this._service.login2FA(
-            this.userName,
-            value!,
-            this.tokenProvider,
-            new HttpContext().set(
-              ERROR_MESSAGE,
-              $localize`:@@otp.message.error:Đăng nhập thất bại`
+          this._service
+            .login2FA(
+              this.userName,
+              `${value}`,
+              new HttpContext().set(
+                ERROR_MESSAGE,
+                $localize`:@@otp.message.error:Đăng nhập thất bại`
+              )
             )
-          )
+            // Sai OTP không được làm chết luồng: người dùng phải nhập lại được
+            .pipe(catchError(() => EMPTY))
         )
       )
-      .subscribe(() => returnUrl && this._router.navigate(returnUrl));
+      .subscribe(() => this._router.navigateByUrl(returnUrl));
   }
 
   resendOtp() {
     this.status.set('resend');
     this._service
-      .resendLoginOtp(
-        this.userName,
-        this.isTwoFactorEnabled,
-        this.tokenProvider
-      )
+      .resendLoginOtp(this.userName)
       .pipe(finalize(() => this.status.set('resent')))
       .subscribe();
   }

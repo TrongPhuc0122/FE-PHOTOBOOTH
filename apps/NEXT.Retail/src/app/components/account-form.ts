@@ -1,354 +1,162 @@
-import { Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { HttpContext, HttpErrorResponse } from '@angular/common/http';
 import {
-  AbstractControl,
   FormControl,
   FormGroup,
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
-import {
-  SelectSearchComponent,
-  SKIP_LOADING,
-  ValidationMessages,
-} from '@next/d-mat-component';
-import { confirmationPasswordValidator } from '../utils/validators';
-import { AccountService } from '../services/account.service';
-import { HttpContext } from '@angular/common/http';
-import { SelectionModel } from '@angular/cdk/collections';
-import { Role } from '../models/account/account';
 import { MatButtonModule } from '@angular/material/button';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
-import { MatChipsModule } from '@angular/material/chips';
-import { SelectOptions } from '../utils/select-options';
-import { ENABLE_ALERT, IOption } from '@next.client/shared';
-import { Branch } from '../models/company/branch';
-import { DNotification, DNotificationType } from '@next.client/d-mat-kit';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ENABLE_ERROR_ALERT } from '@next.client/shared';
+import { ValidationMessages } from '@next/d-mat-component';
+import { AccountService } from '../services/account.service';
+import { Account, KNOWN_ROLES } from '../models/account/account';
 
+/** Dialog tạo tài khoản mới (POST /api/Accounts). Backend chưa hỗ trợ sửa tài khoản. */
 @Component({
   selector: 'account-form',
   imports: [
+    ReactiveFormsModule,
+    MatButtonModule,
+    MatCheckboxModule,
     MatDialogModule,
     MatFormFieldModule,
-    MatInputModule,
-    ReactiveFormsModule,
-    ValidationMessages,
     MatIconModule,
-    SelectSearchComponent,
-    MatButtonModule,
-    MatChipsModule,
+    MatInputModule,
+    ValidationMessages,
   ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <h2
-      mat-dialog-title
-      class="!text-xl !font-medium !text-[var(--mat-sys-primary)]"
-      i18n="@@account.button.add"
-    >
-      Tạo tài khoản
-    </h2>
+    <h2 mat-dialog-title>Thêm tài khoản</h2>
 
-    <mat-dialog-content>
-      <form
-        class="flex flex-col gap-2"
-        autocomplete="off"
-        [formGroup]="formGroup"
-      >
-        <mat-form-field>
-          <mat-label i18n="@@account.label.fullName">Tên hiển thị</mat-label>
-          <input formControlName="fullName" matInput />
-          <mat-error
-            d-validation-messages
-            i18n-label="@@account.label.fullName"
-            label="Tên hiển thị"
-          ></mat-error>
-        </mat-form-field>
+    <form mat-dialog-content [formGroup]="form" (ngSubmit)="submit()" class="flex flex-col gap-1 !pt-2">
+      <mat-form-field>
+        <mat-label>Tên đăng nhập</mat-label>
+        <input matInput formControlName="userName" autocomplete="off" />
+        <mat-error d-validation-messages label="Tên đăng nhập"></mat-error>
+      </mat-form-field>
 
-        <mat-form-field>
-          <mat-label i18n="@@account.label.username">Tên tài khoản</mat-label>
-          <input formControlName="username" matInput />
-          <mat-error
-            d-validation-messages
-            i18n-label="@@account.label.username"
-            label="Tên tài khoản"
-          ></mat-error>
-        </mat-form-field>
+      <mat-form-field>
+        <mat-label>Họ và tên</mat-label>
+        <input matInput formControlName="fullName" autocomplete="off" />
+        <mat-error d-validation-messages label="Họ và tên"></mat-error>
+      </mat-form-field>
 
-        <mat-form-field>
-          <mat-label>Email</mat-label>
-          <input formControlName="email" matInput />
-          <mat-error d-validation-messages label="Email"></mat-error>
-        </mat-form-field>
+      <mat-form-field>
+        <mat-label>Email</mat-label>
+        <input matInput type="email" formControlName="email" autocomplete="off" />
+        <mat-error d-validation-messages label="Email"></mat-error>
+      </mat-form-field>
 
-        <mat-form-field>
-          <mat-label i18n="@@shared.label.password">Mật khẩu</mat-label>
-          <input
-            formControlName="password"
-            matInput
-            [type]="pwVisible() ? 'text' : 'password'"
-          />
-          <button
-            aria-describedby="Toggle password visible"
-            class="me-2 transition opacity-0"
-            [class.opacity-100]="passwordControl.value"
-            mat-icon-button
-            matSuffix
-            (click)="pwVisible.set(!pwVisible())"
-            type="button"
+      <mat-form-field>
+        <mat-label>Mật khẩu</mat-label>
+        <input
+          matInput
+          [type]="passwordVisible() ? 'text' : 'password'"
+          formControlName="password"
+          autocomplete="new-password"
+        />
+        <button
+          mat-icon-button
+          matSuffix
+          type="button"
+          (click)="passwordVisible.set(!passwordVisible())"
+          [attr.aria-label]="passwordVisible() ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'"
+        >
+          <mat-icon>{{ passwordVisible() ? 'visibility' : 'visibility_off' }}</mat-icon>
+        </button>
+        <mat-hint>Ít nhất 6 ký tự, gồm chữ hoa, chữ thường, số và ký tự đặc biệt</mat-hint>
+        <mat-error d-validation-messages label="Mật khẩu"></mat-error>
+      </mat-form-field>
+
+      <fieldset class="mt-3 rounded-lg border border-[var(--mat-sys-outline-variant)] px-3 pb-2">
+        <legend class="px-1 text-sm text-[var(--mat-sys-on-surface-variant)]">Vai trò</legend>
+        @for (role of roles; track role.id) {
+          <mat-checkbox
+            [checked]="selectedRoleIds().includes(role.id)"
+            (change)="toggleRole(role.id, $event.checked)"
           >
-            <mat-icon>
-              {{ pwVisible() ? 'visibility' : 'visibility_off' }}
-            </mat-icon>
-          </button>
-          <mat-error
-            d-validation-messages
-            i18n-label="@@shared.label.password"
-            label="Mật khẩu"
-          ></mat-error>
-        </mat-form-field>
-
-        <mat-form-field>
-          <mat-label i18n="@@shared.label.confirmationPassword"
-            >Mật khẩu xác nhận</mat-label
-          >
-          <input
-            formControlName="confirmationPassword"
-            matInput
-            [type]="confirmPwVisible() ? 'text' : 'password'"
-          />
-          <button
-            aria-describedby="Toggle password visible"
-            class="me-2 transition opacity-0"
-            [class.opacity-100]="confirmationPasswordControl.value"
-            mat-icon-button
-            matSuffix
-            (click)="confirmPwVisible.set(!confirmPwVisible())"
-            type="button"
-          >
-            <mat-icon>
-              {{ confirmPwVisible() ? 'visibility' : 'visibility_off' }}
-            </mat-icon>
-          </button>
-          <mat-error
-            d-validation-messages
-            i18n-label="@@shared.label.confirmationPassword"
-            label="Mật khẩu xác nhận"
-          ></mat-error>
-        </mat-form-field>
-
-        <mat-form-field>
-          <mat-label i18n="@@shared.label.roles">Vai trò</mat-label>
-          <d-select-search
-            #rolesSelectSearch
-            [options]="rolesOptions()"
-            filterKey="text"
-            validatorKey="value"
-            (selectionChange)="
-              rolesSelection.select($event!.ref); rolesSelectSearch.value = null
-            "
-            class="w-full"
-          ></d-select-search>
-
-          <mat-chip-set aria-label="Branch selection">
-            @for (role of rolesSelection.selected; track role.id) {
-            <mat-chip
-              class="!h-7 !ms-0 !me-1"
-              [removable]="true"
-              (removed)="rolesSelection.deselect(role)"
-            >
-              {{ role.name }}
-              <button matChipRemove [attr.aria-label]="'Remove ' + role.name">
-                <mat-icon>cancel</mat-icon>
-              </button>
-            </mat-chip>
+            {{ role.name }}
+            @if (role.description) {
+              <span class="text-xs text-[var(--mat-sys-on-surface-variant)]"> · {{ role.description }}</span>
             }
-          </mat-chip-set>
-        </mat-form-field>
+          </mat-checkbox>
+        }
+      </fieldset>
 
-        <mat-form-field>
-          <mat-label i18n="@@account.label.branches"
-            >Chi nhánh truy cập</mat-label
-          >
-          <d-select-search
-            #branchesSelectSearch
-            [formControl]="branchOptionControl"
-            [options]="selectOptions.branch"
-            filterKey="text"
-            validatorKey="value"
-            (selectionChange)="
-              branchesSelection.select($event!.ref);
-              branchesSelectSearch.value = null
-            "
-            class="w-full"
-          ></d-select-search>
+      @if (errorMessage()) {
+        <p class="m-0 mt-3 text-sm text-[var(--mat-sys-error)]">{{ errorMessage() }}</p>
+      }
+    </form>
 
-          <mat-chip-set aria-label="Branch selection">
-            @for (branch of branchesSelection.selected; track branch.id) {
-            <mat-chip
-              class="!h-7 !ms-0 !me-1"
-              [removable]="true"
-              (removed)="branchesSelection.deselect(branch)"
-            >
-              {{ branch.name }}
-              <button matChipRemove [attr.aria-label]="'Remove ' + branch.name">
-                <mat-icon>cancel</mat-icon>
-              </button>
-            </mat-chip>
-            }
-          </mat-chip-set>
-
-          <mat-error
-            d-validation-messages
-            i18n-label="@@account.label.branches"
-            label="Chi nhánh truy cập"
-          ></mat-error>
-        </mat-form-field>
-      </form>
-    </mat-dialog-content>
-
-    <mat-dialog-actions>
-      <!--prettier-ignore-->
-      <button mat-button mat-dialog-close i18n="@@shared.label.close">Đóng</button>
-
-      <button
-        mat-button
-        cdkFocusInitial
-        aria-describedby="Submit button"
-        (click)="submit()"
-        class="success"
-      >
-        <mat-icon>save</mat-icon>
-        <span i18n="@@button.submit">Lưu</span>
+    <div mat-dialog-actions align="end">
+      <button mat-button type="button" mat-dialog-close>Hủy</button>
+      <button mat-flat-button type="button" (click)="submit()" [disabled]="saving()">
+        {{ saving() ? 'Đang lưu…' : 'Tạo tài khoản' }}
       </button>
-    </mat-dialog-actions>
+    </div>
   `,
 })
 export class AccountForm {
-  private _matDialogRef = inject(MatDialogRef);
-  private _service = inject(AccountService);
-  private _notification = inject(DNotification);
-  readonly selectOptions = inject(SelectOptions);
+  private readonly _service = inject(AccountService);
+  private readonly _dialogRef = inject(MatDialogRef<AccountForm, Account | undefined>);
 
-  rolesSelection = new SelectionModel<Role>(
-    true,
-    [],
-    true,
-    (a, b) => a.id === b.id
-  );
+  readonly roles = KNOWN_ROLES;
+  readonly selectedRoleIds = signal<string[]>([]);
+  readonly passwordVisible = signal(false);
+  readonly saving = signal(false);
+  readonly errorMessage = signal<string | null>(null);
 
-  branchesSelection = new SelectionModel<Branch>(
-    true,
-    [],
-    true,
-    (a, b) => a.id === b.id
-  );
-
-  //#region Form Controls
-  passwordControl = new FormControl('', {
-    validators: [
-      Validators.required,
-      Validators.minLength(8),
-      Validators.pattern(/^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[$@$!%*?&])/),
-    ],
-    nonNullable: true,
-  });
-  confirmationPasswordControl = new FormControl('', {
-    validators: [
-      Validators.required,
-      confirmationPasswordValidator(this.passwordControl),
-    ],
-    nonNullable: true,
-  });
-  branchOptionControl = new FormControl<IOption | null>(
-    null,
-    (control: AbstractControl): { [key: string]: any } | null => {
-      const array = this.branchesSelection.selected;
-
-      return array.length ? null : { emptyArray: true };
-    }
-  );
-
-  formGroup = new FormGroup({
-    fullName: new FormControl('', {
-      validators: [Validators.required, Validators.maxLength(50)],
+  readonly form = new FormGroup({
+    userName: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
+    fullName: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
+    email: new FormControl('', { nonNullable: true, validators: [Validators.email] }),
+    password: new FormControl('', {
       nonNullable: true,
+      validators: [Validators.required, Validators.minLength(6)],
     }),
-    username: new FormControl('', {
-      validators: [Validators.required],
-      nonNullable: true,
-    }),
-    email: new FormControl('', {
-      validators: [Validators.email, Validators.maxLength(50)],
-      nonNullable: true,
-    }),
-    password: this.passwordControl,
-    confirmationPassword: this.confirmationPasswordControl,
   });
-  //#endregion
 
-  pwVisible = signal(false);
-
-  confirmPwVisible = signal(false);
-
-  rolesOptions = signal<IOption[]>([]);
-
-  constructor() {
-    this.configureReactiveForm();
-
-    this.fetchRoleOptions();
+  toggleRole(id: string, checked: boolean): void {
+    this.selectedRoleIds.update((ids) =>
+      checked ? [...new Set([...ids, id])] : ids.filter((x) => x !== id)
+    );
   }
 
   submit(): void {
-    this.formGroup.updateValueAndValidity();
+    if (this.saving()) return;
+    if (this.form.invalid) return this.form.markAllAsTouched();
 
-    const isRolesSelected = this.rolesSelection.hasValue();
-
-    if (this.formGroup.invalid || !isRolesSelected) {
-      this.formGroup.markAllAsTouched();
-
-      if (!isRolesSelected) {
-        this._notification.toast({
-          type: DNotificationType.Error,
-          message: $localize`:@@account.message.roles:Cần chọn ít nhất một vai trò cho tài khoản`,
-        });
-      }
-
-      return;
-    }
+    const value = this.form.getRawValue();
+    this.saving.set(true);
+    this.errorMessage.set(null);
 
     this._service
       .create(
         {
-          ...this.formGroup.getRawValue(),
-          branchIds: this.branchesSelection.selected.map((branch) => branch.id),
-          groupIds: this.rolesSelection.selected.map((group) => group.id),
+          userName: value.userName.trim(),
+          fullName: value.fullName.trim(),
+          email: value.email.trim() || null,
+          password: value.password,
+          roleIds: this.selectedRoleIds(),
         },
-        new HttpContext().set(ENABLE_ALERT, true)
+        new HttpContext().set(ENABLE_ERROR_ALERT, false)
       )
-      .subscribe((response) => this._matDialogRef.close(response));
-  }
-
-  private configureReactiveForm(): void {
-    this.passwordControl.valueChanges
-      .pipe(takeUntilDestroyed())
-      .subscribe(() =>
-        this.confirmationPasswordControl.updateValueAndValidity()
-      );
-  }
-
-  private fetchRoleOptions(): void {
-    this._service
-      .fetchGroups(new HttpContext().set(SKIP_LOADING, true))
-      .subscribe((response) => {
-        this.rolesOptions.set(
-          response.map((group) => ({
-            text: group.name,
-            value: group.id,
-            ref: group,
-          }))
-        );
+      .subscribe({
+        next: (account) => this._dialogRef.close(account),
+        error: (error: HttpErrorResponse) => {
+          this.saving.set(false);
+          this.errorMessage.set(
+            error.status === 403
+              ? 'Tài khoản của bạn không có quyền tạo tài khoản.'
+              : error.error?.message || 'Không tạo được tài khoản.'
+          );
+        },
       });
   }
 }

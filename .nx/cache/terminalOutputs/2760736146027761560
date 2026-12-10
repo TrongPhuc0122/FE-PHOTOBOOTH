@@ -1,0 +1,233 @@
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[33m❯[39m Building...
+Browserslist: browsers data (caniuse-lite) is 14 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[32m✔[39m Building...
+[37m[1mInitial chunk files[22m[2m | [22m[1mNames[22m        [2m | [22m [1mRaw size[22m[39m
+[37m[32mmain.js[39m[37m            [2m | [22m[2mmain[22m         [2m | [22m [36m11.10 MB[39m[37m[2m | [22m[39m
+[37m[32mchunk-C2E5LNA6.js[39m[37m  [2m | [22m[2m-[22m            [2m | [22m[36m901.74 kB[39m[37m[2m | [22m[39m
+[37m[32mscripts.js[39m[37m         [2m | [22m[2mscripts[22m      [2m | [22m[36m821.08 kB[39m[37m[2m | [22m[39m
+[37m[32mstyles.css[39m[37m         [2m | [22m[2mstyles[22m       [2m | [22m[36m151.93 kB[39m[37m[2m | [22m[39m
+[37m[32mpolyfills.js[39m[37m       [2m | [22m[2mpolyfills[22m    [2m | [22m [36m92.70 kB[39m[37m[2m | [22m[39m
+[37m[39m
+[37m[1m [22m                  [2m | [22m[1mInitial total[22m[2m | [22m [1m13.07 MB[22m[39m
+[37m[39m
+[37m[1mLazy chunk files[22m   [2m | [22m[1mNames[22m        [2m | [22m [1mRaw size[22m[39m
+[37m[32mchunk-2OUXGMJJ.js[39m[37m  [2m | [22m[2mbrowser[22m      [2m | [22m[36m148.11 kB[39m[37m[2m | [22m[39m
+[37m[39m
+[37mApplication bundle generation complete. [27.898 seconds][39m
+[37m[39m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of PhototakBoothForm[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/components/phototak-booth-form.ts:28:8:[39m[22m
+[1m[33m[37m      28 │         [32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of PhototakFrameForm[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/components/phototak-frame-form.ts:32:8:[39m[22m
+[1m[33m[37m      32 │         [32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of PhototakTopicForm[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/components/phototak-topic-form.ts:30:8:[39m[22m
+[1m[33m[37m      30 │         [32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of PhototakVoucherForm[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/components/phototak-voucher-form.ts:26:8:[39m[22m
+[1m[33m[37m      26 │         [32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SummaryStripComponent is not used within the template of BoothTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/booth-table.ts:36:8:[39m[22m
+[1m[33m[37m      36 │         [32mSummaryStripComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of BoothTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/booth-[39m[22m[1m[33mtable.ts:52:8:[39m[22m
+[1m[33m[37m      52 │         [32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ValidationMessages is not used within the template of BoothTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/booth-table.ts:54:8:[39m[22m
+[1m[33m[37m      54 │         [32mValidationMessages[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SummaryStripComponent is not used within the template of BranchTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/branch-table.ts:35:8:[39m[22m
+[1m[33m[37m      35 │         [32mSummaryStripComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of FrameTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/frame-table.ts:43:8:[39m[22m
+[1m[33m[37m      43 │         [32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SummaryStripComponent is not used within the template of FrameTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/frame-table.ts:44:8:[39m[22m
+[1m[33m[37m      44 │         [32mSummaryStripComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ValidationMessages is not used within the template of FrameTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/frame-table.ts:47:8:[39m[22m
+[1m[33m[37m      47 │         [32mValidationMessages[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mNG8102: The left side of this nullish coalescing operation does not include 'null' or 'undefined' in its type, th[39m[22m[1m[33merefore the '??' operator can be safely removed.[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/invoice-detail.ts:22:15:[39m[22m
+[1m[33m[37m      22 │             {{ [32minvoice.infor.invoiceCode ?? '-'[37m }}[39m[22m
+[1m[33m         ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mNG8102: The left side of this nullish coalescing operation does not include 'null' or 'undefined' in its type, therefore the '??' operator can be safely removed.[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/invoice-detail.ts:47:27:[39m[22m
+[1m[33m[37m      47 │                         {{ [32minvoice.infor.invoiceCode ?? '-'[37m }}[39m[22m
+[1m[33m         ╵                            [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mNG8102: The left side of this nullish coalescing operation does not include 'null' or 'undefined' in its type, therefore the '??' operator can be safely removed.[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/invoice-detail.ts:56:27:[39m[22m
+[1m[33m[37m      56 │                         {{ [32minvoice.infor.branchCode ?? '-'[37m }}[39m[22m
+[1m[33m         ╵                            [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mNG8102: The left side of this nullish coalescing operation does not include 'null' or 'undefined' in its type, therefore the '??' operator can be safely removed.[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/invoice-detail.ts:65:27:[39m[22m
+[1m[33m[37m      65 │                         {{ [32minvoice.infor.boothName ?? '-'[37m }}[39m[22m
+[1m[33m         ╵                            [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mNG8102: The left side of this nullish coalescing operation does not include 'null' or 'undefined' in its type, therefore the '??' operator can be safely removed.[[39m[22m[1m[33m0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/invoice-detail.ts:115:27:[39m[22m
+[1m[33m[37m      115 │                         {{ [32minvoice.createAt ?? '-'[37m }}[39m[22m
+[1m[33m          ╵                            [32m~~~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of PhototakInvoiceTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/invoice-table.ts:49:8:[39m[22m
+[1m[33m[37m      49 │         [32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SummaryStripComponent is not used within the template of PhototakInvoiceTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/invoice-table.ts:50:8:[39m[22m
+[1m[33m[37m      50 │         [32mSummaryStripComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ValidationMessages is not used within the template of PhototakInvoiceTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/invoice-table.ts:53:8:[39m[22m
+[1m[33m[37m      53 │         [32mValidationMessages[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of TopicTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/topic-table.ts:46:8:[39m[22m
+[1m[33m[37m      46 │         [32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SummaryStripComponent is not used within the template of TopicTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/topic-table.ts:47:8:[39m[22m
+[1m[33m[37m      47 │         [32mSummaryStripComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~[39m[22m[1m[33m~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ValidationMessages is not used within the template of TopicTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/topic-table.ts:50:8:[39m[22m
+[1m[33m[37m      50 │         [32mValidationMessages[37m[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SelectSearchComponent is not used within the template of VoucherTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:46:8:[39m[22m
+[1m[33m[37m      46 │         [32mSelectSearchComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SummaryStripComponent is not used within the template of VoucherTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:47:8:[39m[22m
+[1m[33m[37m      47 │         [32mSummaryStripComponent[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ValidationMessages is not used within the template of VoucherTable[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m    apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts:50:8:[39m[22m
+[1m[33m[37m      50 │         [32mValidationMessages[37m,[39m[22m
+[1m[33m         ╵         [32m~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mNo translation found for "nav.label.branch" ("Chi nhánh").[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mNo translation found for "nav.label.booth" ("Booth").[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mNo translation found for "nav.label.voucher" ("Voucher").[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mNo translation found for "nav.label.invoice" ("Invoice").[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mNo translation found for "nav.label.phototakDashboard" ("Trang chủ").[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30m[39m[22m[1m[33mWARNING[43;33m][0m [1mNo translation found for "shared.label.setting" ("Setting").[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mNo translation found for "nav.label.topic" ("Topic").[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mNo translation found for "nav.label.frame" ("Frame").[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mNo translation found for "nav.label.setting" ("Setting").[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mNo translation found for "nav.label.settingHistory" ("Lịch sử cấu hình").[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mNo translation found for "nav.label.payment" ("Thanh toán").[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[37mOutput location: C:\Users\Acer\Desktop\NEXT.CLIENT-master\dist\apps\NEXT.Retail[39m
+[37m[39m

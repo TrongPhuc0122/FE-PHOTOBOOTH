@@ -2,7 +2,7 @@ import { Injectable } from "@angular/core";
 import { PhototakPagingService } from "./phototak-paging.service";
 import { ParamKey } from "../models/shared/param-key";
 import { Frame, FrameOptions } from "../models/phototak/frame";
-import { PHOTOTAK_API_URL } from "../utils/phototak-constant";
+import { environment } from '../../environments/environment.development';
 import { HttpContext, HttpParams } from "@angular/common/http";
 import { map, Observable } from "rxjs";
 import { PageResult } from "@next.client/shared";
@@ -13,7 +13,7 @@ import { PageResult } from "@next.client/shared";
 export class PhototakFrameService extends PhototakPagingService<Frame, ParamKey>{
 
     constructor(){
-        super(`${PHOTOTAK_API_URL}/api/Frames`);
+        super(`${environment.apiUrl}/api/Frames`);
     }
 
     fetchOptions(context?: HttpContext): Observable<FrameOptions[]>{

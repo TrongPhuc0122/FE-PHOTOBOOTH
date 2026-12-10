@@ -4,15 +4,9 @@ import { ForgotPassword } from './pages/auth/forgot-password';
 import { EmailConfirm } from './pages/auth/email-confirm';
 import { LoginOtp } from './pages/auth/login-otp';
 import { loginOtpGuard } from './guards/login-otp.guard';
-import { authorizationGuard } from './guards/authorization.guard';
 import { unauthenticatedGuard } from '@next.client/shared';
 import { NotFound } from './pages/home/not-found';
 import { AccountTable } from './pages/account/account-table';
-import {
-  accountListResolver,
-  rolesListResolver,
-} from './resolvers/account.resolver';
-import { RoleTable } from './pages/account/role-table';
 import { authenticationGuard } from './guards/authentication.guard';
 import { ResetPassword } from './pages/auth/reset-password';
 import { resetPasswordGuard } from './guards/reset-password.guard';
@@ -25,6 +19,8 @@ import { FrameTable } from './pages/phototak/frame-table';
 import { PhototakInvoiceTable } from './pages/phototak/invoice-table';
 import { DashboardTable } from './pages/phototak/dashboard-table';
 import { SettingTable } from './pages/phototak/setting-table';
+import { PaymentTable } from './pages/phototak/payment-table';
+import { SettingHistoryTable } from './pages/phototak/setting-history-table';
 
 export const appRoutes: Route[] = [
   {
@@ -65,44 +61,33 @@ export const appRoutes: Route[] = [
   {
     path: 'account',
     runGuardsAndResolvers: 'always',
-    canActivateChild: [authorizationGuard, authenticationGuard],
+    canActivateChild: [authenticationGuard],
     children: [
-      {
-        path: 'list',
-        component: AccountTable,
-        data: {
-          title: navItems[0]!.children![0]!.label,
-          authOptions: {
-            permissions: ['SettingAccount'],
-          },
-        },
-        resolve: { response: accountListResolver },
-      },
-      {
-        path: 'roles-permissions',
-        component: RoleTable,
-        data: {
-          title: navItems[0]!.children![1]!.label,
-          authOptions: {
-            permissions: ['SettingAccount'],
-          },
-        },
-        resolve: { response: rolesListResolver },
-      },
+      { path: '', pathMatch: 'full', redirectTo: 'list' },
+      { path: 'list', component: AccountTable, data: { title: navItems[0]!.children![0]!.label } },
     ],
   },
-    // ===== PHOTOBOOTH =====
-  { path: 'branch', component: BranchTable, data: { title: navItems[1]!.label } },
-  { path: 'booth', component: BoothTable, data: { title: navItems[2]!.label } },
-  { path: 'voucher', component: VoucherTable, data: { title: navItems[3]!.label } },
-  { path: 'invoice', component: PhototakInvoiceTable, data: { title: navItems[4]!.label } },
-  { path: 'dashboard', component: DashboardTable, data: { title: navItems[5]!.label } },
+  // ===== PHOTOBOOTH (phải đăng nhập) =====
   {
-    path: 'setting',
+    path: '',
+    runGuardsAndResolvers: 'always',
+    canActivateChild: [authenticationGuard],
     children: [
-      { path: 'topic', component: TopicTable, data: { title: navItems[6]!.children![0]!.label } },
-      { path: 'frame', component: FrameTable, data: { title: navItems[6]!.children![1]!.label } },
-      { path: 'setting', component: SettingTable, data: { title: navItems[6]!.children![2]!.label } },
+      { path: 'branch', component: BranchTable, data: { title: navItems[1]!.label } },
+      { path: 'booth', component: BoothTable, data: { title: navItems[2]!.label } },
+      { path: 'voucher', component: VoucherTable, data: { title: navItems[3]!.label } },
+      { path: 'invoice', component: PhototakInvoiceTable, data: { title: navItems[4]!.label } },
+      { path: 'dashboard', component: DashboardTable, data: { title: navItems[5]!.label } },
+      { path: 'payment', component: PaymentTable, data: { title: navItems[7]!.label } },
+      {
+        path: 'setting',
+        children: [
+          { path: 'topic', component: TopicTable, data: { title: navItems[6]!.children![0]!.label } },
+          { path: 'frame', component: FrameTable, data: { title: navItems[6]!.children![1]!.label } },
+          { path: 'setting', component: SettingTable, data: { title: navItems[6]!.children![2]!.label } },
+          { path: 'history', component: SettingHistoryTable, data: { title: navItems[6]!.children![3]!.label } },
+        ],
+      },
     ],
   },
   { path: 'not-found', component: NotFound },

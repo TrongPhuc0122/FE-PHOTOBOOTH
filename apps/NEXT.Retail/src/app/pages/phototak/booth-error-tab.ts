@@ -6,12 +6,22 @@ import { MatPaginator, MatPaginatorModule, PageEvent } from "@angular/material/p
 import { MatSort, MatSortModule, Sort } from "@angular/material/sort";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { DColumn, DTableModule } from "@next.client/d-mat-kit";
+import { ServerDatePipe } from '../../utils/server-date';
 import { CommonModule } from "@angular/common";
+import { HttpContext, HttpErrorResponse } from "@angular/common/http";
+import { MatButtonModule } from "@angular/material/button";
+import { MatIconModule } from "@angular/material/icon";
+import { MatTooltipModule } from "@angular/material/tooltip";
+import { ENABLE_ALERT, ENABLE_ERROR_ALERT } from "@next.client/shared";
 
 @Component({
     selector: 'booth-error-tab',
     imports: [
+        ServerDatePipe,
         CommonModule,
+        MatButtonModule,
+        MatIconModule,
+        MatTooltipModule,
         DTableModule,
         MatPaginatorModule,
         MatSortModule,
@@ -55,8 +65,22 @@ import { CommonModule } from "@angular/common";
                 </span>
             </ng-container>
 
+            <ng-container *dCellDef="'actions'; let error">
+                @if (!error.isFixed) {
+                    <button
+                        mat-icon-button
+                        class="!text-green-700"
+                        matTooltip="Đánh dấu đã xử lý"
+                        [disabled]="fixingId() === error.errorId"
+                        (click)="fix(error)"
+                    >
+                        <mat-icon>task_alt</mat-icon>
+                    </button>
+                }
+            </ng-container>
+
             <ng-container *dCellDef="'createAt'; let error">
-                {{ error.createAt ? (error.createAt | date:'dd/MM/yyyy HH:mm') : '-' }}
+                {{ error.createAt | serverDate }}
             </ng-container>
         </d-table>
 
@@ -78,6 +102,7 @@ export class BoothErrorTab implements AfterViewInit{
     dataSource = new MatTableDataSource<BoothError>([]);
     readonly totalCount = signal(0);
     readonly pageIndex = signal(0);
+    readonly fixingId = signal<number | null>(null);
     private _currentSortBy?: string;
     private _currentSortDirection?: string;
 
@@ -88,6 +113,7 @@ export class BoothErrorTab implements AfterViewInit{
         { name: 'resolvedBy', header: 'Người xử lý', dataAccessor: (row) => row.resolvedBy ?? '-' },
         { name: 'isFixed', header: 'Trạng thái', dataAccessor: (row) => row.isFixed ? 'Đã xử lý' : 'Chưa xử lý' },
         { name: 'createAt', header: 'Thời gian', dataAccessor: (row) => row.createAt ?? '-' },
+        { name: 'actions', header: '' },
     ];
 
     ngAfterViewInit(): void {
@@ -120,6 +146,22 @@ export class BoothErrorTab implements AfterViewInit{
                     this._matPaginator().pageSize = result.pageSize;
                 },
                 error: (err) => console.error('Error loading errors', err),
+            });
+    }
+
+    /** PUT /api/Booths/error/fix — backend xác định lỗi theo nguyên nhân (cause). */
+    fix(error: BoothError): void {
+        if (!confirm(`Đánh dấu lỗi "${error.cause}" là đã xử lý?`)) return;
+        this.fixingId.set(error.errorId);
+        this._service
+            .fixError(this.boothId, error.cause, new HttpContext().set(ENABLE_ALERT, true).set(ENABLE_ERROR_ALERT, true))
+            .pipe(takeUntilDestroyed(this._destroyRef))
+            .subscribe({
+                next: () => {
+                    this.fixingId.set(null);
+                    this.loadErrors(this._matPaginator().pageIndex, this._matPaginator().pageSize);
+                },
+                error: (_: HttpErrorResponse) => this.fixingId.set(null),
             });
     }
 

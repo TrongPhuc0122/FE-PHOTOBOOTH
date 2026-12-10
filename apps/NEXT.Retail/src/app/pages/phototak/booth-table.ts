@@ -20,23 +20,18 @@ import { MatInputModule } from "@angular/material/input";
 import { MatDialogModule, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ValidationMessages, SelectSearchComponent } from '@next/d-mat-component';
-import { SelectOptions } from "../../utils/select-options";
 import { MatSelectModule } from "@angular/material/select";
 import { MatCheckboxModule } from "@angular/material/checkbox";
 import { MatMenuModule } from "@angular/material/menu";
 import { MatTabsModule } from "@angular/material/tabs";
 import { BoothErrorTab } from "./booth-error-tab";
 import { BoothInvoicesTab } from "./booth-invoices";
-import { BoothSettingTab } from "./booth-setting-tab";
-import { BoothSettingHistoryTab } from "./booth-setting-history-tab";
 
 @Component({
     selector: 'booth',
     imports: [
         BoothErrorTab,
         BoothInvoicesTab,
-        BoothSettingTab,
-        BoothSettingHistoryTab,
         TableSearchBarComponent,
         SummaryStripComponent,
         CommonModule,
@@ -299,20 +294,6 @@ import { BoothSettingHistoryTab } from "./booth-setting-history-tab";
                                     [boothId]="booth.infor.boothId"
                                 ></booth-invoices-tab>
                             </mat-tab>
-                            <mat-tab label="Cấu hình">
-                                <ng-template matTabContent>
-                                    <booth-setting-tab
-                                        [boothId]="booth.infor.boothId"
-                                    ></booth-setting-tab>
-                                </ng-template>
-                            </mat-tab>
-                            <mat-tab label="Lịch sử cấu hình">
-                                <ng-template matTabContent>
-                                    <booth-setting-history-tab
-                                        [boothId]="booth.infor.boothId"
-                                    ></booth-setting-history-tab>
-                                </ng-template>
-                            </mat-tab>
                         </mat-tab-group>
                     </article>
                 </ng-container>
@@ -337,7 +318,6 @@ export class BoothTable implements AfterViewInit{
     private readonly _boothService = inject(PhototakBoothService);
     private readonly _destroyRef = inject(DestroyRef);
     readonly _dialog = inject(MatDialog);
-    readonly selectOption = inject(SelectOptions);
     private readonly _matPaginator = viewChild.required(MatPaginator);
     
     // object

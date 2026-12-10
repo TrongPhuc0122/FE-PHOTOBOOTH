@@ -1,7 +1,7 @@
 import { Injectable } from "@angular/core";
 import { PhototakPagingService } from "./phototak-paging.service";
 import { ParamKey } from "../models/shared/param-key";
-import { PHOTOTAK_API_URL } from "../utils/phototak-constant";
+import { environment } from '../../environments/environment.development';
 import { HttpContext, HttpParams } from "@angular/common/http";
 import { map, Observable } from "rxjs";
 import { DetailInvoice } from "../models/phototak/invoice-detail";
@@ -13,7 +13,7 @@ import { PageResult } from "@next.client/shared";
 })
 export class PhototakInvoiceService extends PhototakPagingService<PhototakInvoice, ParamKey>{
     constructor(){
-        super(`${PHOTOTAK_API_URL}/api/Invoices`);
+        super(`${environment.apiUrl}/api/Invoices`);
     }
 
     getDetailById(id: number, context?: HttpContext): Observable<DetailInvoice> {

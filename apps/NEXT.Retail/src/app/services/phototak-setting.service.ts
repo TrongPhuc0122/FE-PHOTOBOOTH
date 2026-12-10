@@ -1,14 +1,14 @@
 import { Injectable } from "@angular/core";
 import { HttpClient, HttpContext } from "@angular/common/http";
 import { Observable } from "rxjs";
-import { PHOTOTAK_API_URL } from "../utils/phototak-constant";
-import { Setting } from "../models/phototak/setting";
+import { environment } from '../../environments/environment.development';
+import { Setting, SettingRecord } from "../models/phototak/setting";
 
 @Injectable({
     providedIn: 'root'
 })
 export class PhototakSettingService {
-    private fetchUrl = `${PHOTOTAK_API_URL}/api/Setting`;
+    private fetchUrl = `${environment.apiUrl}/api/Setting`;
 
     constructor(private http: HttpClient) {}
 
@@ -44,5 +44,15 @@ export class PhototakSettingService {
         context?: HttpContext
     ): Observable<Setting> {
         return this.http.post<Setting>(this.fetchUrl, body, { context });
+    }
+
+    /** GET /api/Setting — mọi bản cấu hình đã tạo (không phân trang). */
+    getAll(context?: HttpContext): Observable<SettingRecord[]> {
+        return this.http.get<SettingRecord[]>(this.fetchUrl, { context });
+    }
+
+    /** GET /api/Setting/{id}. */
+    getById(id: number, context?: HttpContext): Observable<SettingRecord> {
+        return this.http.get<SettingRecord>(`${this.fetchUrl}/${id}`, { context });
     }
 }

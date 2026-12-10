@@ -1,7 +1,6 @@
 import { AfterViewInit, Component, DestroyRef, inject, signal, viewChild, computed } from "@angular/core";
 import { PhototakVoucherService } from "../../services/phototak-voucher";
 import { MatDialog, MatDialogModule } from "@angular/material/dialog";
-import { SelectOptions } from "../../utils/select-options";
 import { MatPaginator, MatPaginatorModule, PageEvent } from "@angular/material/paginator";
 import { TableColumnTogglerComponent, TableSearchBarComponent, usedStatus } from "@next.client/shared";
 import { MatTableDataSource } from "@angular/material/table";
@@ -286,7 +285,6 @@ export class VoucherTable implements AfterViewInit{
     private readonly _voucherService = inject(PhototakVoucherService);
     private readonly _destroyRef = inject(DestroyRef);
     readonly _dialog = inject(MatDialog);
-    readonly selectOptions = inject(SelectOptions);
     private readonly _matPaginator = viewChild.required(MatPaginator);
     private readonly _router = inject(Router);
 

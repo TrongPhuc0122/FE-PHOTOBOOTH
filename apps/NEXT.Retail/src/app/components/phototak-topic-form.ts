@@ -10,7 +10,6 @@ import { MatSelectModule } from "@angular/material/select";
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from "@angular/forms";
 import { SelectSearchComponent, ValidationMessages } from "@next/d-mat-component";
 //
-import { SelectOptions } from "../utils/select-options";
 import { PhototakBranchService } from "../services/phototak-branch.service";
 import { IOption, LayoutType } from "@next.client/shared";
 import { Topic } from "../models/phototak/topic";
@@ -110,7 +109,6 @@ import { PhototakFrameService } from "../services/phototak-frame.service";
 export class PhototakTopicForm {
     private _service = inject(PhototakTopicService);
     private _matDialogRef = inject(MatDialogRef<PhototakTopicForm>);
-    readonly selectOptions = inject(SelectOptions);
     private _branchService = inject(PhototakBranchService);
     readonly branchOptions = signal<IOption[]>([]);
     readonly sourceValue: Topic | null;

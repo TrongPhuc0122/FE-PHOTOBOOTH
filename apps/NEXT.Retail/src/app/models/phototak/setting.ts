@@ -28,6 +28,16 @@ export type Printer = {
   printerDriverName: string;
 };
 
+/** SettingDto (GET /api/Setting). Ngày dạng "dd/MM/yyyy HH:mm:ss". */
+export type SettingRecord = {
+  settingId: number;
+  camera: Camera;
+  printer: Printer;
+  system: System;
+  updateAt: string;
+  settingTime: string;
+};
+
 export type System = {
   default: Default;
   timer: Timer;

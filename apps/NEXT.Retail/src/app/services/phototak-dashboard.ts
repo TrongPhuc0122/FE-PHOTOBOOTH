@@ -1,5 +1,5 @@
 import { inject, Injectable } from "@angular/core";
-import { PHOTOTAK_API_URL } from "../utils/phototak-constant";
+import { environment } from '../../environments/environment.development';
 import { HttpClient, HttpContext, HttpParams } from "@angular/common/http";
 import { DashBoardQuery, PaymentMethod } from "@next.client/shared";
 import { BoothRevenue, CustomRevenue, DailyRevenuePoint, Dashboard, MonthlyRevenue, PaymentMethodRevenue, TodayRevenue } from "../models/phototak/dashboard";
@@ -10,7 +10,7 @@ import { Observable, throwError } from "rxjs";
 })
 export class PhototakDashboardService {
     private readonly http = inject(HttpClient);
-    private readonly fetchUrl = `${PHOTOTAK_API_URL}/api/Dashboard`;
+    private readonly fetchUrl = `${environment.apiUrl}/api/Dashboard`;
 
     getToday(context?: HttpContext) : Observable<TodayRevenue>{
         return this.http.get<TodayRevenue>(`${this.fetchUrl}/today`,{ context });

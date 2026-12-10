@@ -1,146 +1,54 @@
-import { Injectable } from '@angular/core';
-import { Account, GroupRole, Role } from '../models/account/account';
-import { environment } from '../../environments/environment.development';
-import { HttpContext } from '@angular/common/http';
+import { HttpClient, HttpContext, HttpParams } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
 import { map, Observable } from 'rxjs';
-import { PagingService_v2 } from '@next.client/shared';
-import { ParamKey } from '../models/shared/param-key';
+import { PageResult } from '@next.client/shared';
+import { environment } from '../../environments/environment.development';
+import { Account, CreateAccount } from '../models/account/account';
 
-@Injectable({
-  providedIn: 'root',
-})
-export class AccountService extends PagingService_v2<Account, ParamKey> {
-  constructor() {
-    super(`${environment.apiUrl}/api/Account/GetAccounts`);
+export type ListQuery = {
+  index: number;
+  pageSize: number;
+  search?: string;
+  sortBy?: string;
+  sortDirection?: string;
+};
+
+/** Chuyển PagedResult của backend ({ items, ... }) sang PageResult ({ data, ... }) của FE. */
+export const toPageResult = <T>(raw: any): PageResult<T> => ({
+  data: raw?.items ?? [],
+  index: raw?.index ?? 0,
+  pageSize: raw?.pageSize ?? 0,
+  totalCount: raw?.totalCount ?? 0,
+  totalPages: raw?.totalPages ?? 0,
+});
+
+export const toHttpParams = (query: Record<string, unknown>): HttpParams =>
+  Object.entries(query).reduce(
+    (params, [key, value]) =>
+      value === undefined || value === null || value === '' ? params : params.set(key, String(value)),
+    new HttpParams()
+  );
+
+/** Quản lý tài khoản: /api/Accounts (cần quyền user.read / user.write / user.delete ở backend). */
+@Injectable({ providedIn: 'root' })
+export class AccountService {
+  private readonly _http = inject(HttpClient);
+
+  private get url() {
+    return `${environment.apiUrl}/api/Accounts`;
   }
 
-  create(
-    body: {
-      username: string;
-      fullName: string;
-      email: string;
-      password: string;
-      groupIds: string[];
-      branchIds: number[];
-    },
-    context?: HttpContext
-  ): Observable<Account> {
-    const _body = {
-      userName: body.username,
-      fullName: body.fullName,
-      email: body.email,
-      password: body.password,
-      groups: body.groupIds,
-      branchIds: body.branchIds,
-    };
+  list(query: ListQuery, context?: HttpContext): Observable<PageResult<Account>> {
+    return this._http
+      .get<any>(this.url, { params: toHttpParams(query), context })
+      .pipe(map((raw) => toPageResult<Account>(raw)));
+  }
 
-    return this.http.post<Account>(
-      `${environment.apiUrl}/api/Account/AddAccount`,
-      _body,
-      { context }
-    );
+  create(body: CreateAccount, context?: HttpContext): Observable<Account> {
+    return this._http.post<Account>(this.url, body, { context });
   }
 
   delete(id: string, context?: HttpContext): Observable<unknown> {
-    return this.http.delete<unknown>(
-      `${environment.apiUrl}/api/Account/DeleteAccount`,
-      { params: { id }, context }
-    );
+    return this._http.delete(`${this.url}/${encodeURIComponent(id)}`, { context });
   }
-
-  updateAccessibleBranches(
-    id: string,
-    body: {
-      branchIds: number[];
-    },
-    context?: HttpContext
-  ): Observable<unknown> {
-    return this.http.put<unknown>(
-      `${environment.apiUrl}/api/Account/UpdateBranches`,
-      { userId: id, ...body },
-      { context }
-    );
-  }
-
-  //#region Group & Roles
-  fetchGroups(context?: HttpContext): Observable<GroupRole[]> {
-    return this.http.get<GroupRole[]>(
-      `${environment.apiUrl}/api/Account/GetGroups`,
-      { context }
-    );
-  }
-
-  fetchRoles(context?: HttpContext): Observable<Role[]> {
-    return this.http.get<Role[]>(`${environment.apiUrl}/api/Account/GetRoles`, {
-      context,
-    });
-  }
-
-  fetchGroupById(
-    id: string,
-    args: Record<string, string | boolean | number> = {},
-    context?: HttpContext
-  ): Observable<{
-    applicationGroup: GroupRole;
-    roles: Role[];
-    userIds?: string[];
-  }> {
-    return this.http
-      .get<any>(`${environment.apiUrl}/api/Account/GetGroup`, {
-        params: { groupId: id, ...args },
-        context,
-      })
-      .pipe(
-        map(({ applicationGroup, roles, users }) => ({
-          applicationGroup,
-          roles,
-          userIds: users,
-        }))
-      );
-  }
-
-  updateGroup(
-    id: string,
-    body: {
-      name: string;
-      description: string | null;
-      roleIds: string[];
-      userIds?: string[];
-    },
-    context?: HttpContext
-  ): Observable<unknown> {
-    return this.http.put<unknown>(
-      `${environment.apiUrl}/api/Account/UpdateGroup`,
-      { ...body, id },
-      { context }
-    );
-  }
-
-  createGroup(
-    body: {
-      name: string;
-      description: string | null;
-      roleIds: string[];
-      userIds?: string[];
-    },
-    context?: HttpContext
-  ): Observable<{
-    applicationGroup: GroupRole;
-    roles: Role[];
-    users?: string[];
-  }> {
-    return this.http.post<{
-      applicationGroup: GroupRole;
-      roles: Role[];
-      users?: string[];
-    }>(`${environment.apiUrl}/api/Account/AddGroup`, body, { context });
-  }
-
-  deleteGroup(id: string, context?: HttpContext): Observable<unknown> {
-    return this.http.get<unknown>(
-      `${environment.apiUrl}/api/Account/DeleteGroup`,
-      { params: { id }, context }
-    );
-  }
-  //#endregion
 }

@@ -1,0 +1,27 @@
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[34mBuilding Angular Package[39m
+[37m[39m
+[37m------------------------------------------------------------------------------[39m
+[37mBuilding entry point '@duycaotu/d-mat-component'[39m
+[37m------------------------------------------------------------------------------[39m
+- Compiling with Angular sources in Ivy full compilation mode.
+Browserslist: browsers data (caniuse-lite) is 14 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+[32m✔[39m Compiling with Angular sources in Ivy full compilation mode.
+- Writing FESM bundles
+[32m✔[39m Writing FESM bundles
+- Copying assets
+[32m✔[39m Copying assets
+- Writing package manifest
+[32m✔[39m Writing package manifest
+[32m✔[39m Built @duycaotu/d-mat-component
+[32m[39m
+[32m------------------------------------------------------------------------------[39m
+[32mBuilt Angular Package[39m
+[32m - from: C:/Users/Acer/Desktop/NEXT.CLIENT-master/libs/d-mat-component[39m
+[32m - to:   C:/Users/Acer/Desktop/NEXT.CLIENT-master/dist/libs/d-mat-component[39m
+[32m------------------------------------------------------------------------------[39m
+[37m[37m[39m[37m[39m
+[37m[37mBuild at: [1m2026-12-09T08:18:44.579Z[22m - Time: [1m3556[22mms[39m[37m[39m
+[37m[37m[39m[37m[39m

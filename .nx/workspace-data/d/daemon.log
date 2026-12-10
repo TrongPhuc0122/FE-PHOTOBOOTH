@@ -12308,3 +12308,1274 @@
 [NX v21.1.2 Daemon Server] - 2026-10-30T09:02:11.489Z - Closed a connection. Number of open connections: 0
 [NX v21.1.2 Daemon Server] - 2026-10-30T09:02:11.490Z - [WATCHER]: Stopping the watcher for C:\Users\Acer\Desktop\NEXT.CLIENT-master (outputs)
 [NX v21.1.2 Daemon Server] - 2026-10-30T09:02:11.492Z - Server stopped because: "Stopping the daemon the set of ignored files changed (native)"
+[NX v21.1.2 Daemon Server] - 2026-11-14T08:26:21.929Z - Started listening on: \\.\pipe\nx\C:\Users\Acer\AppData\Local\Temp\8ce2be0802a49bef7a53\d.sock
+[NX v21.1.2 Daemon Server] - 2026-11-14T08:26:21.940Z - [WATCHER]: Subscribed to changes within: C:\Users\Acer\Desktop\NEXT.CLIENT-master (native)
+[NX v21.1.2 Daemon Server] - 2026-11-14T08:26:21.944Z - Established a connection. Number of open connections: 1
+[NX v21.1.2 Daemon Server] - 2026-11-14T08:26:21.944Z - Established a connection. Number of open connections: 2
+[NX v21.1.2 Daemon Server] - 2026-11-14T08:26:21.945Z - Closed a connection. Number of open connections: 1
+[NX v21.1.2 Daemon Server] - 2026-11-14T08:26:21.947Z - [REQUEST]: Client Request for Project Graph Received
+[NX v21.1.2 Daemon Server] - 2026-11-14T08:26:21.970Z - Time taken for 'loadSpecifiedNxPlugins' 2.3111999999999853ms
+[NX v21.1.2 Daemon Server] - 2026-11-14T08:26:22.238Z - Time taken for 'Load Nx Plugin: C:\Users\Acer\Desktop\NEXT.CLIENT-master\node_modules\nx\src\plugins\project-json\build-nodes\project-json' 287.99960000000004ms
+[NX v21.1.2 Daemon Server] - 2026-11-14T08:26:22.248Z - Time taken for 'Load Nx Plugin: C:\Users\Acer\Desktop\NEXT.CLIENT-master\node_modules\nx\src\plugins\package-json' 298.6635ms
+[NX v21.1.2 Daemon Server] - 2026-11-14T08:26:22.276Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2026-11-14T08:26:22.276Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2026-11-14T08:26:22.276Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2026-11-14T08:26:22.282Z - Time taken for 'loadDefaultNxPlugins' 327.34ms
+[NX v21.1.2 Daemon Server] - 2026-11-14T08:26:22.388Z - Time taken for 'build-project-configs' 92.1807ms
+[NX v21.1.2 Daemon Server] - 2026-11-14T08:26:22.425Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2026-11-14T08:26:22.426Z - [REQUEST]: Responding to the client. project-graph
+[NX v21.1.2 Daemon Server] - 2026-11-14T08:26:22.427Z - Time taken for 'total for creating and serializing project graph' 479.0508ms
+[NX v21.1.2 Daemon Server] - 2026-11-14T08:26:22.428Z - Done responding to the client project-graph
+[NX v21.1.2 Daemon Server] - 2026-11-14T08:26:22.428Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 479. Response time: 2.
+[NX v21.1.2 Daemon Server] - 2026-11-14T08:26:22.436Z - [REQUEST]: Responding to the client. handleRunPreTasksExecution
+[NX v21.1.2 Daemon Server] - 2026-11-14T08:26:22.436Z - Time taken for 'preTasksExecution' 0.9113999999999578ms
+[NX v21.1.2 Daemon Server] - 2026-11-14T08:26:22.437Z - Done responding to the client handleRunPreTasksExecution
+[NX v21.1.2 Daemon Server] - 2026-11-14T08:26:22.437Z - Handled PRE_TASKS_EXECUTION. Handling time: 1. Response time: 1.
+[NX v21.1.2 Daemon Server] - 2026-11-14T08:26:22.584Z - [REQUEST]: Responding to the client. handleHashTasks
+[NX v21.1.2 Daemon Server] - 2026-11-14T08:26:22.585Z - Done responding to the client handleHashTasks
+[NX v21.1.2 Daemon Server] - 2026-11-14T08:26:22.585Z - Handled HASH_TASKS. Handling time: 18. Response time: 1.
+[NX v21.1.2 Daemon Server] - 2026-11-14T08:26:26.261Z - [REQUEST]: Responding to the client. handleGetEstimatedTaskTimings
+[NX v21.1.2 Daemon Server] - 2026-11-14T08:26:26.262Z - Done responding to the client handleGetEstimatedTaskTimings
+[NX v21.1.2 Daemon Server] - 2026-11-14T08:26:26.262Z - Handled GET_ESTIMATED_TASK_TIMINGS. Handling time: 2. Response time: 1.
+[NX v21.1.2 Daemon Server] - 2026-11-14T08:26:27.915Z - Established a connection. Number of open connections: 2
+[NX v21.1.2 Daemon Server] - 2026-11-14T08:26:27.916Z - Closed a connection. Number of open connections: 1
+[NX v21.1.2 Daemon Server] - 2026-11-14T08:26:27.917Z - Established a connection. Number of open connections: 2
+[NX v21.1.2 Daemon Server] - 2026-11-14T08:26:27.919Z - [REQUEST]: Client Request for Project Graph Received
+[NX v21.1.2 Daemon Server] - 2026-11-14T08:26:27.920Z - [REQUEST]: Responding to the client. project-graph
+[NX v21.1.2 Daemon Server] - 2026-11-14T08:26:27.920Z - Time taken for 'total for creating and serializing project graph' 0.8931000000002314ms
+[NX v21.1.2 Daemon Server] - 2026-11-14T08:26:27.922Z - Done responding to the client project-graph
+[NX v21.1.2 Daemon Server] - 2026-11-14T08:26:27.922Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 1. Response time: 2.
+[NX v21.1.2 Daemon Server] - 2026-11-14T08:26:38.634Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-11-14T08:34:50.954Z - Closed a connection. Number of open connections: 1
+[NX v21.1.2 Daemon Server] - 2026-11-14T08:34:51.012Z - Closed a connection. Number of open connections: 0
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:25:43.141Z - Started listening on: \\.\pipe\nx\C:\Users\Acer\AppData\Local\Temp\8ce2be0802a49bef7a53\d.sock
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:25:43.156Z - [WATCHER]: Subscribed to changes within: C:\Users\Acer\Desktop\NEXT.CLIENT-master (native)
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:25:43.159Z - Established a connection. Number of open connections: 1
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:25:43.160Z - Established a connection. Number of open connections: 2
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:25:43.161Z - Closed a connection. Number of open connections: 1
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:25:43.163Z - [REQUEST]: Client Request for Project Graph Received
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:25:43.190Z - Time taken for 'loadSpecifiedNxPlugins' 2.745399999999961ms
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:25:43.509Z - Time taken for 'Load Nx Plugin: C:\Users\Acer\Desktop\NEXT.CLIENT-master\node_modules\nx\src\plugins\project-json\build-nodes\project-json' 342.34409999999997ms
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:25:43.520Z - Time taken for 'Load Nx Plugin: C:\Users\Acer\Desktop\NEXT.CLIENT-master\node_modules\nx\src\plugins\package-json' 353.90240000000006ms
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:25:43.554Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:25:43.554Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:25:43.554Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:25:43.561Z - Time taken for 'loadDefaultNxPlugins' 387.7723ms
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:25:43.688Z - Time taken for 'build-project-configs' 110.73500000000001ms
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:25:43.722Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:25:43.723Z - [REQUEST]: Responding to the client. project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:25:43.724Z - Time taken for 'total for creating and serializing project graph' 559.7945ms
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:25:43.726Z - Done responding to the client project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:25:43.726Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 560. Response time: 3.
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:25:43.736Z - [REQUEST]: Responding to the client. handleRunPreTasksExecution
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:25:43.736Z - Time taken for 'preTasksExecution' 1.2726000000000113ms
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:25:43.737Z - Done responding to the client handleRunPreTasksExecution
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:25:43.737Z - Handled PRE_TASKS_EXECUTION. Handling time: 2. Response time: 1.
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:25:43.919Z - [REQUEST]: Responding to the client. handleHashTasks
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:25:43.920Z - Done responding to the client handleHashTasks
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:25:43.920Z - Handled HASH_TASKS. Handling time: 23. Response time: 1.
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:27:15.777Z - Closed a connection. Number of open connections: 0
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:27:36.520Z - Established a connection. Number of open connections: 1
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:27:36.521Z - Closed a connection. Number of open connections: 0
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:27:36.522Z - Established a connection. Number of open connections: 1
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:27:36.529Z - [REQUEST]: Client Request for Project Graph Received
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:27:36.530Z - [REQUEST]: Responding to the client. project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:27:36.533Z - Time taken for 'total for creating and serializing project graph' 1.8739000000059605ms
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:27:36.536Z - Done responding to the client project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:27:36.536Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 2. Response time: 6.
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:27:36.546Z - [REQUEST]: Responding to the client. handleRunPreTasksExecution
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:27:36.547Z - Time taken for 'preTasksExecution' 1.3103999999875668ms
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:27:36.548Z - Done responding to the client handleRunPreTasksExecution
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:27:36.548Z - Handled PRE_TASKS_EXECUTION. Handling time: 1. Response time: 2.
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:27:36.653Z - [REQUEST]: Responding to the client. handleHashTasks
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:27:36.655Z - Done responding to the client handleHashTasks
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:27:36.655Z - Handled HASH_TASKS. Handling time: 51. Response time: 2.
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:27:39.964Z - [REQUEST]: Responding to the client. handleGetEstimatedTaskTimings
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:27:39.966Z - Done responding to the client handleGetEstimatedTaskTimings
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:27:39.967Z - Handled GET_ESTIMATED_TASK_TIMINGS. Handling time: 20. Response time: 3.
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:27:43.032Z - Established a connection. Number of open connections: 2
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:27:43.034Z - Closed a connection. Number of open connections: 1
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:27:43.035Z - Established a connection. Number of open connections: 2
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:27:43.041Z - [REQUEST]: Client Request for Project Graph Received
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:27:43.042Z - [REQUEST]: Responding to the client. project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:27:43.045Z - Time taken for 'total for creating and serializing project graph' 1.1261999999987893ms
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:27:43.048Z - Done responding to the client project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:27:43.048Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 2. Response time: 6.
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:27:56.777Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:31:20.290Z - Closed a connection. Number of open connections: 1
+[NX v21.1.2 Daemon Server] - 2026-12-07T02:31:20.447Z - Closed a connection. Number of open connections: 0
+[NX v21.1.2 Daemon Server] - 2026-12-07T09:38:29.583Z - Started listening on: \\.\pipe\nx\C:\Users\Acer\AppData\Local\Temp\8ce2be0802a49bef7a53\d.sock
+[NX v21.1.2 Daemon Server] - 2026-12-07T09:38:29.597Z - [WATCHER]: Subscribed to changes within: C:\Users\Acer\Desktop\NEXT.CLIENT-master (native)
+[NX v21.1.2 Daemon Server] - 2026-12-07T09:38:29.599Z - Established a connection. Number of open connections: 1
+[NX v21.1.2 Daemon Server] - 2026-12-07T09:38:29.601Z - Closed a connection. Number of open connections: 0
+[NX v21.1.2 Daemon Server] - 2026-12-07T09:38:29.602Z - Established a connection. Number of open connections: 1
+[NX v21.1.2 Daemon Server] - 2026-12-07T09:38:29.604Z - [REQUEST]: Client Request for Project Graph Received
+[NX v21.1.2 Daemon Server] - 2026-12-07T09:38:29.623Z - Time taken for 'loadSpecifiedNxPlugins' 2.5351ms
+[NX v21.1.2 Daemon Server] - 2026-12-07T09:38:29.891Z - Time taken for 'Load Nx Plugin: C:\Users\Acer\Desktop\NEXT.CLIENT-master\node_modules\nx\src\plugins\project-json\build-nodes\project-json' 284.08419999999995ms
+[NX v21.1.2 Daemon Server] - 2026-12-07T09:38:29.909Z - Time taken for 'Load Nx Plugin: C:\Users\Acer\Desktop\NEXT.CLIENT-master\node_modules\nx\src\plugins\package-json' 302.86420000000004ms
+[NX v21.1.2 Daemon Server] - 2026-12-07T09:38:29.937Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2026-12-07T09:38:29.937Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2026-12-07T09:38:29.937Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2026-12-07T09:38:29.943Z - Time taken for 'loadDefaultNxPlugins' 329.7057ms
+[NX v21.1.2 Daemon Server] - 2026-12-07T09:38:30.050Z - Time taken for 'build-project-configs' 92.87049999999999ms
+[NX v21.1.2 Daemon Server] - 2026-12-07T09:38:30.080Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-07T09:38:30.082Z - [REQUEST]: Responding to the client. project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-07T09:38:30.083Z - Time taken for 'total for creating and serializing project graph' 477.9066ms
+[NX v21.1.2 Daemon Server] - 2026-12-07T09:38:30.084Z - Done responding to the client project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-07T09:38:30.084Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 478. Response time: 2.
+[NX v21.1.2 Daemon Server] - 2026-12-07T09:38:30.100Z - [REQUEST]: Responding to the client. handleRunPreTasksExecution
+[NX v21.1.2 Daemon Server] - 2026-12-07T09:38:30.100Z - Time taken for 'preTasksExecution' 1.1066999999999325ms
+[NX v21.1.2 Daemon Server] - 2026-12-07T09:38:30.101Z - Done responding to the client handleRunPreTasksExecution
+[NX v21.1.2 Daemon Server] - 2026-12-07T09:38:30.101Z - Handled PRE_TASKS_EXECUTION. Handling time: 1. Response time: 1.
+[NX v21.1.2 Daemon Server] - 2026-12-07T09:38:30.272Z - [REQUEST]: Responding to the client. handleHashTasks
+[NX v21.1.2 Daemon Server] - 2026-12-07T09:38:30.273Z - Done responding to the client handleHashTasks
+[NX v21.1.2 Daemon Server] - 2026-12-07T09:38:30.273Z - Handled HASH_TASKS. Handling time: 22. Response time: 1.
+[NX v21.1.2 Daemon Server] - 2026-12-07T09:38:31.769Z - [REQUEST]: Responding to the client. handleGetEstimatedTaskTimings
+[NX v21.1.2 Daemon Server] - 2026-12-07T09:38:31.770Z - Done responding to the client handleGetEstimatedTaskTimings
+[NX v21.1.2 Daemon Server] - 2026-12-07T09:38:31.770Z - Handled GET_ESTIMATED_TASK_TIMINGS. Handling time: 3. Response time: 1.
+[NX v21.1.2 Daemon Server] - 2026-12-07T09:38:33.579Z - Established a connection. Number of open connections: 2
+[NX v21.1.2 Daemon Server] - 2026-12-07T09:38:33.580Z - Closed a connection. Number of open connections: 1
+[NX v21.1.2 Daemon Server] - 2026-12-07T09:38:33.581Z - Established a connection. Number of open connections: 2
+[NX v21.1.2 Daemon Server] - 2026-12-07T09:38:33.788Z - [REQUEST]: Client Request for Project Graph Received
+[NX v21.1.2 Daemon Server] - 2026-12-07T09:38:33.789Z - [REQUEST]: Responding to the client. project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-07T09:38:33.789Z - Time taken for 'total for creating and serializing project graph' 0.9041999999999462ms
+[NX v21.1.2 Daemon Server] - 2026-12-07T09:38:33.791Z - Done responding to the client project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-07T09:38:33.791Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 1. Response time: 2.
+[NX v21.1.2 Daemon Server] - 2026-12-07T09:38:44.759Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-07T10:03:47.037Z - Closed a connection. Number of open connections: 1
+[NX v21.1.2 Daemon Server] - 2026-12-07T10:03:47.040Z - Closed a connection. Number of open connections: 0
+[NX v21.1.2 Daemon Server] - 2026-12-07T12:38:33.614Z - [WATCHER]: Stopping the watcher for C:\Users\Acer\Desktop\NEXT.CLIENT-master (sources)
+[NX v21.1.2 Daemon Server] - 2026-12-07T12:38:33.618Z - [WATCHER]: Stopping the watcher for C:\Users\Acer\Desktop\NEXT.CLIENT-master (outputs)
+[NX v21.1.2 Daemon Server] - 2026-12-07T12:38:33.635Z - Server stopped because: "10800000ms of inactivity"
+[NX v21.1.2 Daemon Server] - 2026-12-09T01:45:55.322Z - Started listening on: \\.\pipe\nx\C:\Users\Acer\AppData\Local\Temp\8ce2be0802a49bef7a53\d.sock
+[NX v21.1.2 Daemon Server] - 2026-12-09T01:45:55.334Z - [WATCHER]: Subscribed to changes within: C:\Users\Acer\Desktop\NEXT.CLIENT-master (native)
+[NX v21.1.2 Daemon Server] - 2026-12-09T01:45:55.336Z - Established a connection. Number of open connections: 1
+[NX v21.1.2 Daemon Server] - 2026-12-09T01:45:55.336Z - Established a connection. Number of open connections: 2
+[NX v21.1.2 Daemon Server] - 2026-12-09T01:45:55.338Z - Closed a connection. Number of open connections: 1
+[NX v21.1.2 Daemon Server] - 2026-12-09T01:45:55.340Z - [REQUEST]: Client Request for Project Graph Received
+[NX v21.1.2 Daemon Server] - 2026-12-09T01:45:55.357Z - Time taken for 'loadSpecifiedNxPlugins' 2.3396999999999935ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T01:45:55.644Z - Time taken for 'Load Nx Plugin: C:\Users\Acer\Desktop\NEXT.CLIENT-master\node_modules\nx\src\plugins\project-json\build-nodes\project-json' 301.79350000000005ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T01:45:55.648Z - Time taken for 'Load Nx Plugin: C:\Users\Acer\Desktop\NEXT.CLIENT-master\node_modules\nx\src\plugins\package-json' 306.6223ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T01:45:55.689Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2026-12-09T01:45:55.689Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2026-12-09T01:45:55.689Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2026-12-09T01:45:55.696Z - Time taken for 'loadDefaultNxPlugins' 346.29630000000003ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T01:45:55.812Z - Time taken for 'build-project-configs' 98.63749999999993ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T01:45:55.845Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T01:45:55.847Z - [REQUEST]: Responding to the client. project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-09T01:45:55.848Z - Time taken for 'total for creating and serializing project graph' 506.968ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T01:45:55.849Z - Done responding to the client project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-09T01:45:55.849Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 507. Response time: 2.
+[NX v21.1.2 Daemon Server] - 2026-12-09T01:45:55.857Z - [REQUEST]: Responding to the client. handleRunPreTasksExecution
+[NX v21.1.2 Daemon Server] - 2026-12-09T01:45:55.857Z - Time taken for 'preTasksExecution' 1.317199999999957ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T01:45:55.858Z - Done responding to the client handleRunPreTasksExecution
+[NX v21.1.2 Daemon Server] - 2026-12-09T01:45:55.858Z - Handled PRE_TASKS_EXECUTION. Handling time: 2. Response time: 1.
+[NX v21.1.2 Daemon Server] - 2026-12-09T01:45:56.018Z - [REQUEST]: Responding to the client. handleHashTasks
+[NX v21.1.2 Daemon Server] - 2026-12-09T01:45:56.019Z - Done responding to the client handleHashTasks
+[NX v21.1.2 Daemon Server] - 2026-12-09T01:45:56.019Z - Handled HASH_TASKS. Handling time: 21. Response time: 1.
+[NX v21.1.2 Daemon Server] - 2026-12-09T01:46:03.253Z - [REQUEST]: Responding to the client. handleGetEstimatedTaskTimings
+[NX v21.1.2 Daemon Server] - 2026-12-09T01:46:03.254Z - Done responding to the client handleGetEstimatedTaskTimings
+[NX v21.1.2 Daemon Server] - 2026-12-09T01:46:03.254Z - Handled GET_ESTIMATED_TASK_TIMINGS. Handling time: 3. Response time: 1.
+[NX v21.1.2 Daemon Server] - 2026-12-09T01:46:04.921Z - Established a connection. Number of open connections: 2
+[NX v21.1.2 Daemon Server] - 2026-12-09T01:46:04.921Z - Established a connection. Number of open connections: 3
+[NX v21.1.2 Daemon Server] - 2026-12-09T01:46:04.922Z - Closed a connection. Number of open connections: 2
+[NX v21.1.2 Daemon Server] - 2026-12-09T01:46:04.923Z - [REQUEST]: Client Request for Project Graph Received
+[NX v21.1.2 Daemon Server] - 2026-12-09T01:46:04.924Z - [REQUEST]: Responding to the client. project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-09T01:46:04.925Z - Time taken for 'total for creating and serializing project graph' 0.5041000000001077ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T01:46:04.926Z - Done responding to the client project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-09T01:46:04.926Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 1. Response time: 2.
+[NX v21.1.2 Daemon Server] - 2026-12-09T01:46:16.186Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T01:47:54.798Z - Closed a connection. Number of open connections: 1
+[NX v21.1.2 Daemon Server] - 2026-12-09T01:47:54.888Z - Closed a connection. Number of open connections: 0
+[NX v21.1.2 Daemon Server] - 2026-12-09T03:29:21.494Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T03:29:21.535Z - [WATCHER]: 0 file(s) created or restored, 5 file(s) modified, 0 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T03:29:21.542Z - [WATCHER]: Stopping the watcher for C:\Users\Acer\Desktop\NEXT.CLIENT-master (sources)
+[NX v21.1.2 Daemon Server] - 2026-12-09T03:29:21.544Z - [WATCHER]: Stopping the watcher for C:\Users\Acer\Desktop\NEXT.CLIENT-master (outputs)
+[NX v21.1.2 Daemon Server] - 2026-12-09T03:29:21.555Z - Server stopped because: "Stopping the daemon the set of ignored files changed (native)"
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:52:44.686Z - Started listening on: \\.\pipe\nx\C:\Users\Acer\AppData\Local\Temp\8ce2be0802a49bef7a53\d.sock
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:52:44.691Z - [WATCHER]: Subscribed to changes within: C:\Users\Acer\Desktop\NEXT.CLIENT-master (native)
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:52:44.694Z - Established a connection. Number of open connections: 1
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:52:44.695Z - Established a connection. Number of open connections: 2
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:52:44.696Z - Closed a connection. Number of open connections: 1
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:52:44.698Z - [REQUEST]: Client Request for Project Graph Received
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:52:44.719Z - Time taken for 'loadSpecifiedNxPlugins' 1.9194999999999993ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:52:44.899Z - Time taken for 'Load Nx Plugin: C:\Users\Acer\Desktop\NEXT.CLIENT-master\node_modules\nx\src\plugins\package-json' 198.5966ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:52:44.914Z - Time taken for 'Load Nx Plugin: C:\Users\Acer\Desktop\NEXT.CLIENT-master\node_modules\nx\src\plugins\project-json\build-nodes\project-json' 213.0803ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:52:44.947Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:52:44.947Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:52:44.947Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:52:44.954Z - Time taken for 'loadDefaultNxPlugins' 247.3999ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:52:45.016Z - Time taken for 'build-project-configs' 49.329800000000034ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:52:45.062Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:52:45.063Z - [REQUEST]: Responding to the client. project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:52:45.064Z - Time taken for 'total for creating and serializing project graph' 364.96979999999996ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:52:45.065Z - Done responding to the client project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:52:45.065Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 365. Response time: 2.
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:52:45.073Z - [REQUEST]: Responding to the client. handleRunPreTasksExecution
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:52:45.073Z - Time taken for 'preTasksExecution' 0.5926000000000613ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:52:45.073Z - Done responding to the client handleRunPreTasksExecution
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:52:45.073Z - Handled PRE_TASKS_EXECUTION. Handling time: 1. Response time: 0.
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:52:45.145Z - [REQUEST]: Responding to the client. handleHashTasks
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:52:45.145Z - Done responding to the client handleHashTasks
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:52:45.146Z - Handled HASH_TASKS. Handling time: 26. Response time: 1.
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:52:46.038Z - [REQUEST]: Responding to the client. handleGetEstimatedTaskTimings
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:52:46.038Z - Done responding to the client handleGetEstimatedTaskTimings
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:52:46.038Z - Handled GET_ESTIMATED_TASK_TIMINGS. Handling time: 3. Response time: 0.
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:52:47.847Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:52:51.375Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:52:51.425Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:52:51.476Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:52:51.530Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:52:51.582Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:52:51.636Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:52:51.693Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:52:51.755Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:52:51.818Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:52:52.154Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:52:52.239Z - [REQUEST]: Responding to the client. recordOutputsHash
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:52:52.239Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:52:52.239Z - Done responding to the client recordOutputsHash
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:52:52.239Z - Handled RECORD_OUTPUTS_HASH. Handling time: 8. Response time: 0.
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:52:53.346Z - Established a connection. Number of open connections: 2
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:52:53.347Z - Closed a connection. Number of open connections: 1
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:52:53.347Z - Established a connection. Number of open connections: 2
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:52:53.349Z - [REQUEST]: Client Request for Project Graph Received
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:52:53.349Z - [REQUEST]: Responding to the client. project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:52:53.350Z - Time taken for 'total for creating and serializing project graph' 0.3110000000015134ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:52:53.351Z - Done responding to the client project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:52:53.351Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 2.
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:53:00.596Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:53:03.776Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:53:05.694Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:53:06.427Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:53:07.358Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:53:07.947Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:53:08.179Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:53:08.241Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:53:08.427Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:53:08.581Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:53:08.672Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:53:08.764Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:53:08.889Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:53:09.438Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:53:09.506Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:53:09.610Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:53:09.779Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:53:09.917Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:53:10.039Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:53:10.132Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:53:10.286Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:53:10.392Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:53:10.492Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:53:10.643Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:53:10.785Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:53:10.862Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:53:10.960Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:53:11.776Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:53:12.598Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:53:13.302Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:53:22.146Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:53:24.224Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:53:31.297Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:53:31.724Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:53:31.781Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:53:31.831Z - Closed a connection. Number of open connections: 1
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:53:31.874Z - [REQUEST]: Responding to the client. recordOutputsHash
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:53:31.875Z - Done responding to the client recordOutputsHash
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:53:31.875Z - Handled RECORD_OUTPUTS_HASH. Handling time: 9. Response time: 1.
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:53:31.884Z - [REQUEST]: Responding to the client. handleRunPostTasksExecution
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:53:31.884Z - Time taken for 'postTasksExecution' 0.34860000000480795ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:53:31.884Z - Done responding to the client handleRunPostTasksExecution
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:53:31.884Z - Handled POST_TASKS_EXECUTION. Handling time: 1. Response time: 0.
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:53:31.889Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:53:31.890Z - Closed a connection. Number of open connections: 0
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:24.970Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:24.972Z - [WATCHER]: 1 file(s) created or restored, 1 file(s) modified, 1 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:25.039Z - [WATCHER]: 2 file(s) created or restored, 0 file(s) modified, 2 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:25.040Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:25.087Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:25.087Z - [REQUEST]: apps/NEXT.Retail/src/app/pages/phototak/booth-setting-view.ts,apps/NEXT.Retail/src/app/pages/phototak/booth-setting-tab.ts,apps/NEXT.Retail/src/app/pages/phototak/booth-setting-history-tab.ts
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:25.087Z - [REQUEST]: apps/NEXT.Retail/src/app/pages/phototak/booth-setting-view.ts.tmp.19912.8baf2196c42c,apps/NEXT.Retail/src/app/pages/phototak/booth-setting-history-tab.ts.tmp.19912.8b52859aa156,apps/NEXT.Retail/src/app/pages/phototak/booth-setting-tab.ts.tmp.19912.0399285b2bdb
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:25.089Z - Time taken for 'hash changed files from watcher' 1.0947000000014668ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:25.117Z - Time taken for 'build-project-configs' 22.457399999999325ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:25.165Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:25.166Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:25.166Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:25.166Z - Time taken for 'total execution time for createProjectGraph()' 39.848299999997835ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:35.728Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:35.730Z - [WATCHER]: 1 file(s) created or restored, 1 file(s) modified, 1 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:35.782Z - [WATCHER]: 1 file(s) created or restored, 0 file(s) modified, 1 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:35.783Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:35.845Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:35.845Z - [REQUEST]: apps/NEXT.Retail/src/app/pages/phototak/booth-table.ts
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:35.845Z - [REQUEST]: apps/NEXT.Retail/src/app/pages/phototak/booth-table.ts.tmp.19912.ccca52dd8bef,apps/NEXT.Retail/src/app/pages/phototak/booth-table.ts.tmp.19912.d51e157bcf9e
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:35.847Z - Time taken for 'hash changed files from watcher' 0.4803000000101747ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:35.866Z - Time taken for 'build-project-configs' 15.503700000001118ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:35.911Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:35.911Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:35.911Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:35.911Z - Time taken for 'total execution time for createProjectGraph()' 35.741399999998976ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:37.531Z - Established a connection. Number of open connections: 1
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:37.532Z - Closed a connection. Number of open connections: 0
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:37.532Z - Established a connection. Number of open connections: 1
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:37.536Z - [REQUEST]: Client Request for Project Graph Received
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:37.536Z - [REQUEST]: Responding to the client. project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:37.537Z - Time taken for 'total for creating and serializing project graph' 0.332700000013574ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:37.538Z - Done responding to the client project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:37.539Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 3.
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:37.545Z - [REQUEST]: Responding to the client. handleRunPreTasksExecution
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:37.545Z - Time taken for 'preTasksExecution' 0.23720000000321306ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:37.546Z - Done responding to the client handleRunPreTasksExecution
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:37.546Z - Handled PRE_TASKS_EXECUTION. Handling time: 0. Response time: 1.
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:37.604Z - [REQUEST]: Responding to the client. handleHashTasks
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:37.605Z - Done responding to the client handleHashTasks
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:37.605Z - Handled HASH_TASKS. Handling time: 21. Response time: 1.
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:37.815Z - [REQUEST]: Responding to the client. handleGetEstimatedTaskTimings
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:37.815Z - Done responding to the client handleGetEstimatedTaskTimings
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:37.815Z - Handled GET_ESTIMATED_TASK_TIMINGS. Handling time: 0. Response time: 0.
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:38.751Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:39.026Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:41.895Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:41.949Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:42.004Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:42.058Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:42.112Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:42.173Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:42.226Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:42.283Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:42.348Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:42.397Z - [REQUEST]: Responding to the client. recordOutputsHash
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:42.397Z - Done responding to the client recordOutputsHash
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:42.397Z - Handled RECORD_OUTPUTS_HASH. Handling time: 7. Response time: 0.
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:42.408Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:43.443Z - Established a connection. Number of open connections: 2
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:43.444Z - Closed a connection. Number of open connections: 1
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:43.444Z - Established a connection. Number of open connections: 2
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:43.446Z - [REQUEST]: Client Request for Project Graph Received
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:43.446Z - [REQUEST]: Responding to the client. project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:43.447Z - Time taken for 'total for creating and serializing project graph' 0.24369999999180436ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:43.448Z - Done responding to the client project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:43.449Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 3.
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:54:49.766Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:55:01.084Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:55:09.356Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:55:09.703Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:55:09.737Z - Closed a connection. Number of open connections: 1
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:55:09.755Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:55:09.771Z - [REQUEST]: Responding to the client. recordOutputsHash
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:55:09.772Z - Done responding to the client recordOutputsHash
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:55:09.772Z - Handled RECORD_OUTPUTS_HASH. Handling time: 9. Response time: 1.
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:55:09.780Z - [REQUEST]: Responding to the client. handleRunPostTasksExecution
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:55:09.780Z - Time taken for 'postTasksExecution' 0.2848000000230968ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:55:09.780Z - Done responding to the client handleRunPostTasksExecution
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:55:09.780Z - Handled POST_TASKS_EXECUTION. Handling time: 1. Response time: 0.
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:55:09.786Z - Closed a connection. Number of open connections: 0
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:57:11.499Z - Established a connection. Number of open connections: 1
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:57:11.500Z - Closed a connection. Number of open connections: 0
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:57:11.500Z - Established a connection. Number of open connections: 1
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:57:11.504Z - [REQUEST]: Client Request for Project Graph Received
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:57:11.504Z - [REQUEST]: Responding to the client. project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:57:11.505Z - Time taken for 'total for creating and serializing project graph' 0.3396000000066124ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:57:11.506Z - Done responding to the client project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:57:11.506Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 2.
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:57:11.513Z - [REQUEST]: Responding to the client. handleRunPreTasksExecution
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:57:11.513Z - Time taken for 'preTasksExecution' 0.1927999999606982ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:57:11.513Z - Done responding to the client handleRunPreTasksExecution
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:57:11.513Z - Handled PRE_TASKS_EXECUTION. Handling time: 1. Response time: 0.
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:57:11.564Z - [REQUEST]: Responding to the client. handleHashTasks
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:57:11.565Z - Done responding to the client handleHashTasks
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:57:11.565Z - Handled HASH_TASKS. Handling time: 23. Response time: 1.
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:57:11.872Z - [REQUEST]: Responding to the client. handleGetEstimatedTaskTimings
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:57:11.872Z - Done responding to the client handleGetEstimatedTaskTimings
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:57:11.872Z - Handled GET_ESTIMATED_TASK_TIMINGS. Handling time: 1. Response time: 0.
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:57:12.706Z - Established a connection. Number of open connections: 2
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:57:12.708Z - Closed a connection. Number of open connections: 1
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:57:12.709Z - Established a connection. Number of open connections: 2
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:57:12.714Z - [REQUEST]: Client Request for Project Graph Received
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:57:12.714Z - [REQUEST]: Responding to the client. project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:57:12.715Z - Time taken for 'total for creating and serializing project graph' 0.46929999999701977ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:57:12.717Z - Done responding to the client project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:57:12.717Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 3.
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:57:19.120Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:57:20.636Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:57:20.687Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:57:27.849Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:57:27.951Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:57:28.034Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:57:28.065Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:57:28.174Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:57:28.246Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:57:28.317Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:57:28.399Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T07:57:28.451Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:11.436Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:11.440Z - [WATCHER]: 1 file(s) created or restored, 1 file(s) modified, 1 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:11.502Z - [WATCHER]: 2 file(s) created or restored, 0 file(s) modified, 2 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:11.502Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:11.543Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:11.543Z - [REQUEST]: apps/NEXT.Retail/src/app/components/phototak-booths-in-branch-form.ts,apps/NEXT.Retail/src/app/services/phototak-branch.service.ts,apps/NEXT.Retail/src/app/services/phototak-booth.service.ts
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:11.543Z - [REQUEST]: apps/NEXT.Retail/src/app/components/sedSBoZ4D,apps/NEXT.Retail/src/app/services/sed9GO644,apps/NEXT.Retail/src/app/services/sedhZ9FGV
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:11.548Z - Time taken for 'hash changed files from watcher' 1.394800000009127ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:11.564Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:11.566Z - [WATCHER]: 1 file(s) created or restored, 0 file(s) modified, 1 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:11.601Z - Time taken for 'build-project-configs' 38.23640000005253ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:11.631Z - [WATCHER]: 1 file(s) created or restored, 1 file(s) modified, 1 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:11.633Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:11.705Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:11.707Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:11.707Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:11.707Z - Time taken for 'total execution time for createProjectGraph()' 95.58240000007208ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:11.709Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:11.709Z - [REQUEST]: apps/NEXT.Retail/src/app/services/phototak-frame.service.ts,apps/NEXT.Retail/src/app/services/sediqAB84
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:11.709Z - [REQUEST]: apps/NEXT.Retail/src/app/services/sed9h33qm
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:11.714Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:11.717Z - [WATCHER]: 1 file(s) created or restored, 1 file(s) modified, 1 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:11.718Z - Time taken for 'hash changed files from watcher' 0.9705000000540167ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:11.750Z - Time taken for 'build-project-configs' 29.153199999942444ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:11.755Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:11.758Z - [WATCHER]: 2 file(s) created or restored, 0 file(s) modified, 2 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:11.814Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:11.814Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:11.814Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:11.814Z - Time taken for 'total execution time for createProjectGraph()' 54.755400000023656ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:11.820Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:11.820Z - [REQUEST]: apps/NEXT.Retail/src/app/services/phototak-topic.service.ts,apps/NEXT.Retail/src/app/services/phototak-setting.service.ts
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:11.820Z - [REQUEST]: apps/NEXT.Retail/src/app/services/sedZ25KXm,apps/NEXT.Retail/src/app/services/sedNYpqrm
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:11.834Z - Time taken for 'hash changed files from watcher' 1.5886000000173226ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:11.835Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:11.837Z - [WATCHER]: 1 file(s) created or restored, 0 file(s) modified, 1 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:11.866Z - Time taken for 'build-project-configs' 33.14279999991413ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:11.931Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:11.931Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:11.932Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:11.932Z - Time taken for 'total execution time for createProjectGraph()' 49.97640000004321ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:11.933Z - [WATCHER]: apps/NEXT.Retail/src/app/utils/phototak-constant.ts was deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:11.933Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:11.948Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:11.949Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:11.949Z - [REQUEST]: apps/NEXT.Retail/src/app/utils/phototak-constant.ts
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:11.952Z - Time taken for 'hash changed files from watcher' 0.5566000000108033ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:12.000Z - Time taken for 'build-project-configs' 35.38000000000466ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:12.016Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:12.018Z - [WATCHER]: 0 file(s) created or restored, 2 file(s) modified, 0 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:12.058Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:12.059Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:12.059Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:12.059Z - Time taken for 'total execution time for createProjectGraph()' 47.50709999992978ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:12.231Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:12.231Z - [REQUEST]: apps/NEXT.Retail/src/environments/environment.ts,apps/NEXT.Retail/src/environments/environment.development.ts
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:12.231Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:12.238Z - Time taken for 'hash changed files from watcher' 1.3233000000473112ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:12.290Z - Time taken for 'build-project-configs' 45.69750000000931ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:12.364Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:12.364Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:12.364Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:12.365Z - Time taken for 'total execution time for createProjectGraph()' 58.991999999969266ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:16.789Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:16.791Z - [WATCHER]: 1 file(s) created or restored, 1 file(s) modified, 1 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:16.895Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:16.896Z - [REQUEST]: apps/NEXT.Retail/src/app/services/phototak-branch.service.ts,apps/NEXT.Retail/public/config.json
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:16.896Z - [REQUEST]: apps/NEXT.Retail/src/app/services/sedvn1fDg
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:16.899Z - Time taken for 'hash changed files from watcher' 0.9309000000357628ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:16.938Z - Time taken for 'build-project-configs' 28.181600000010803ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:16.998Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:16.999Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:16.999Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:16.999Z - Time taken for 'total execution time for createProjectGraph()' 49.78139999997802ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:17.035Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:19.616Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:29.180Z - [WATCHER]: 1 file(s) created or restored, 0 file(s) modified, 1 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:29.180Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:29.284Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:29.284Z - [REQUEST]: apps/NEXT.Retail/src/app/models/auth/auth-user.ts
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:29.284Z - [REQUEST]: apps/NEXT.Retail/src/app/models/auth/auth-user.ts.tmp.19912.6436bc445123
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:29.286Z - Time taken for 'hash changed files from watcher' 0.5439999999944121ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:29.304Z - Time taken for 'build-project-configs' 13.906899999943562ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:29.334Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:29.335Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:29.335Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:29.335Z - Time taken for 'total execution time for createProjectGraph()' 24.217200000071898ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:29.359Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:29.360Z - [WATCHER]: apps/NEXT.Retail/src/app/models/auth/login-otp-response.ts was deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:29.563Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:29.563Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:29.563Z - [REQUEST]: apps/NEXT.Retail/src/app/models/auth/login-otp-response.ts
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:29.569Z - Time taken for 'hash changed files from watcher' 0.9655999999959022ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:29.590Z - Time taken for 'build-project-configs' 17.226299999980256ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:29.620Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:29.620Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:29.620Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:29.620Z - Time taken for 'total execution time for createProjectGraph()' 23.007300000055693ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:02:31.686Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:01.375Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:01.376Z - [WATCHER]: 1 file(s) created or restored, 0 file(s) modified, 1 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:01.480Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:01.480Z - [REQUEST]: apps/NEXT.Retail/src/app/services/auth.service.ts
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:01.480Z - [REQUEST]: apps/NEXT.Retail/src/app/services/auth.service.ts.tmp.19912.260ba56b0a98
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:01.485Z - Time taken for 'hash changed files from watcher' 1.3460999999660999ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:01.508Z - Time taken for 'build-project-configs' 19.473899999982677ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:01.543Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:01.543Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:01.543Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:01.543Z - Time taken for 'total execution time for createProjectGraph()' 28.365600000019185ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:03.408Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:10.255Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:10.256Z - [WATCHER]: 1 file(s) created or restored, 0 file(s) modified, 1 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:10.341Z - [WATCHER]: 1 file(s) created or restored, 0 file(s) modified, 1 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:10.341Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:10.360Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:10.360Z - [REQUEST]: apps/NEXT.Retail/src/app/interceptors/authorize.interceptor.ts,libs/shared/src/lib/interceptors/response.interceptor.ts
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:10.360Z - [REQUEST]: apps/NEXT.Retail/src/app/interceptors/authorize.interceptor.ts.tmp.19912.bfe1eeb47798,libs/shared/src/lib/interceptors/response.interceptor.ts.tmp.19912.1d90c1bfd259
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:10.362Z - Time taken for 'hash changed files from watcher' 0.7471000000368804ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:10.380Z - Time taken for 'build-project-configs' 14.525699999998324ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:10.413Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:10.414Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:10.414Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:10.414Z - Time taken for 'total execution time for createProjectGraph()' 25.477100000018254ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:13.157Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:22.507Z - [WATCHER]: 1 file(s) created or restored, 0 file(s) modified, 1 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:22.507Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:22.580Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:22.582Z - [WATCHER]: 1 file(s) created or restored, 1 file(s) modified, 1 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:22.610Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:22.610Z - [REQUEST]: apps/NEXT.Retail/src/app/guards/authentication.guard.ts,apps/NEXT.Retail/src/app/app.routes.ts,apps/NEXT.Retail/src/app/app.routes.ts.tmp.19912.92a6450b72d1
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:22.610Z - [REQUEST]: apps/NEXT.Retail/src/app/guards/authentication.guard.ts.tmp.19912.940d4ab84c98,apps/NEXT.Retail/src/app/app.routes.ts.tmp.19912.919bab7a39cd
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:22.612Z - Time taken for 'hash changed files from watcher' 0.7415000000037253ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:22.630Z - Time taken for 'build-project-configs' 13.82999999995809ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:22.637Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:22.639Z - [WATCHER]: 1 file(s) created or restored, 0 file(s) modified, 1 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:22.673Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:22.673Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:22.673Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:22.673Z - Time taken for 'total execution time for createProjectGraph()' 32.52049999998417ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:22.742Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:22.742Z - [REQUEST]: apps/NEXT.Retail/src/app/app.routes.ts
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:22.742Z - [REQUEST]: apps/NEXT.Retail/src/app/app.routes.ts.tmp.19912.92a6450b72d1
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:22.745Z - Time taken for 'hash changed files from watcher' 0.6450999999651685ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:22.762Z - Time taken for 'build-project-configs' 13.11940000008326ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:22.789Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:22.789Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:22.790Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:22.790Z - Time taken for 'total execution time for createProjectGraph()' 20.82869999995455ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:24.324Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:33.209Z - [WATCHER]: 1 file(s) created or restored, 0 file(s) modified, 1 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:33.209Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:33.311Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:33.311Z - [REQUEST]: apps/NEXT.Retail/src/app/pages/auth/login.ts
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:33.311Z - [REQUEST]: apps/NEXT.Retail/src/app/pages/auth/login.ts.tmp.19912.9c0e415e30c7
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:33.313Z - Time taken for 'hash changed files from watcher' 0.45390000008046627ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:33.332Z - Time taken for 'build-project-configs' 15.015299999970011ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:33.370Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:33.370Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:33.370Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:33.370Z - Time taken for 'total execution time for createProjectGraph()' 28.756099999998696ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:34.895Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:35.957Z - [WATCHER]: 1 file(s) created or restored, 0 file(s) modified, 1 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:35.957Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:36.062Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:36.062Z - [REQUEST]: apps/NEXT.Retail/src/app/pages/auth/login.ts
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:36.062Z - [REQUEST]: apps/NEXT.Retail/src/app/pages/auth/sedBCSwDM
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:36.065Z - Time taken for 'hash changed files from watcher' 0.5201000000815839ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:36.084Z - Time taken for 'build-project-configs' 16.308699999935925ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:36.120Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:36.120Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:36.120Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:36.120Z - Time taken for 'total execution time for createProjectGraph()' 26.70220000005793ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:37.651Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:46.617Z - [WATCHER]: 1 file(s) created or restored, 1 file(s) modified, 1 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:46.618Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:46.674Z - [WATCHER]: 1 file(s) created or restored, 0 file(s) modified, 1 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:46.674Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:46.720Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:46.721Z - [REQUEST]: apps/NEXT.Retail/src/app/pages/auth/login-otp.ts
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:46.721Z - [REQUEST]: apps/NEXT.Retail/src/app/pages/auth/login-otp.ts.tmp.19912.78897b5ebc02,apps/NEXT.Retail/src/app/pages/auth/login-otp.ts.tmp.19912.b3c9ceaee993
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:46.722Z - Time taken for 'hash changed files from watcher' 0.4760000000242144ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:46.738Z - Time taken for 'build-project-configs' 12.524700000067241ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:46.770Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:46.771Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:46.771Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:46.771Z - Time taken for 'total execution time for createProjectGraph()' 24.611800000071526ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:46.917Z - [WATCHER]: 1 file(s) created or restored, 0 file(s) modified, 1 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:46.918Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:46.999Z - [WATCHER]: 1 file(s) created or restored, 0 file(s) modified, 1 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:46.999Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:47.019Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:47.020Z - [REQUEST]: apps/NEXT.Retail/src/app/pages/auth/reset-password.ts,apps/NEXT.Retail/src/app/components/user-form.ts
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:47.020Z - [REQUEST]: apps/NEXT.Retail/src/app/pages/auth/sedcCGrN5,apps/NEXT.Retail/src/app/components/sedFbGrwA
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:47.022Z - Time taken for 'hash changed files from watcher' 0.6641000000527129ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:47.044Z - Time taken for 'build-project-configs' 16.804600000032224ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:47.086Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:47.086Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:47.086Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:47.086Z - Time taken for 'total execution time for createProjectGraph()' 34.4098000000231ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:48.431Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:50.004Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:50.103Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:50.104Z - [WATCHER]: 1 file(s) created or restored, 0 file(s) modified, 1 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:50.209Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:50.209Z - [REQUEST]: apps/NEXT.Retail/src/app/components/user-form.ts
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:50.209Z - [REQUEST]: apps/NEXT.Retail/src/app/components/sedPImlsT
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:50.214Z - Time taken for 'hash changed files from watcher' 1.2949999999254942ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:50.250Z - Time taken for 'build-project-configs' 29.746500000008382ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:50.287Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:50.288Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:50.288Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:50.288Z - Time taken for 'total execution time for createProjectGraph()' 34.11029999994207ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:51.770Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:55.506Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:55.507Z - [WATCHER]: apps/NEXT.Retail/src/app/layout/toolbar.ts was modified
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:55.708Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:55.708Z - [REQUEST]: apps/NEXT.Retail/src/app/layout/toolbar.ts
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:55.708Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:55.710Z - Time taken for 'hash changed files from watcher' 0.500800000037998ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:55.731Z - Time taken for 'build-project-configs' 16.909400000004098ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:55.918Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:55.918Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:55.918Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:55.918Z - Time taken for 'total execution time for createProjectGraph()' 179.62129999999888ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:03:57.139Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:10.921Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:10.922Z - [WATCHER]: 1 file(s) created or restored, 1 file(s) modified, 1 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:10.977Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:10.978Z - [WATCHER]: 1 file(s) created or restored, 0 file(s) modified, 1 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:11.026Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:11.026Z - [REQUEST]: apps/NEXT.Retail/src/app/layout/toolbar.ts
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:11.026Z - [REQUEST]: apps/NEXT.Retail/src/app/layout/toolbar.ts.tmp.19912.9d63e0b4f693,apps/NEXT.Retail/src/app/layout/toolbar.ts.tmp.19912.e44d46387815
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:11.028Z - Time taken for 'hash changed files from watcher' 0.4950000001117587ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:11.048Z - Time taken for 'build-project-configs' 16.609200000064448ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:11.085Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:11.085Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:11.085Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:11.085Z - Time taken for 'total execution time for createProjectGraph()' 29.375300000072457ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:12.556Z - Established a connection. Number of open connections: 3
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:12.556Z - Closed a connection. Number of open connections: 2
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:12.557Z - Established a connection. Number of open connections: 3
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:12.560Z - [REQUEST]: Client Request for Project Graph Received
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:12.561Z - [REQUEST]: Responding to the client. project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:12.562Z - Time taken for 'total for creating and serializing project graph' 0.5470000000204891ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:12.563Z - Done responding to the client project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:12.563Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 1. Response time: 2.
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:12.570Z - [REQUEST]: Responding to the client. handleRunPreTasksExecution
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:12.570Z - Time taken for 'preTasksExecution' 0.225499999942258ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:12.570Z - Done responding to the client handleRunPreTasksExecution
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:12.570Z - Handled PRE_TASKS_EXECUTION. Handling time: 0. Response time: 0.
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:12.635Z - [REQUEST]: Responding to the client. handleHashTasks
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:12.636Z - Done responding to the client handleHashTasks
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:12.636Z - Handled HASH_TASKS. Handling time: 25. Response time: 1.
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:12.862Z - [REQUEST]: Responding to the client. handleGetEstimatedTaskTimings
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:12.862Z - Done responding to the client handleGetEstimatedTaskTimings
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:12.862Z - Handled GET_ESTIMATED_TASK_TIMINGS. Handling time: 1. Response time: 0.
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:12.921Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:13.789Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:14.060Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:16.784Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:16.839Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:16.893Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:16.956Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:17.011Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:17.064Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:17.116Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:17.178Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:17.228Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:17.277Z - [REQUEST]: Responding to the client. recordOutputsHash
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:17.278Z - Done responding to the client recordOutputsHash
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:17.278Z - Handled RECORD_OUTPUTS_HASH. Handling time: 7. Response time: 1.
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:17.282Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:18.198Z - Established a connection. Number of open connections: 4
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:18.198Z - Closed a connection. Number of open connections: 3
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:18.199Z - Established a connection. Number of open connections: 4
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:18.201Z - [REQUEST]: Client Request for Project Graph Received
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:18.201Z - [REQUEST]: Responding to the client. project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:18.202Z - Time taken for 'total for creating and serializing project graph' 0.24280000000726432ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:18.203Z - Done responding to the client project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:18.203Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 2.
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:24.471Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:28.324Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:36.436Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:38.574Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:45.678Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:46.095Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:46.144Z - Closed a connection. Number of open connections: 3
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:46.146Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:46.185Z - [REQUEST]: Responding to the client. recordOutputsHash
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:46.185Z - Done responding to the client recordOutputsHash
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:46.185Z - Handled RECORD_OUTPUTS_HASH. Handling time: 9. Response time: 0.
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:46.195Z - [REQUEST]: Responding to the client. handleRunPostTasksExecution
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:46.196Z - Time taken for 'postTasksExecution' 0.25789999996777624ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:46.196Z - Done responding to the client handleRunPostTasksExecution
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:46.196Z - Handled POST_TASKS_EXECUTION. Handling time: 0. Response time: 1.
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:46.203Z - Closed a connection. Number of open connections: 2
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:46.207Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:56.311Z - [WATCHER]: 1 file(s) created or restored, 0 file(s) modified, 1 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:56.311Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:56.416Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:56.416Z - [REQUEST]: .claude/launch.json
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:56.416Z - [REQUEST]: .claude/launch.json.tmp.19912.e5ee17f601cb
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:56.423Z - Time taken for 'hash changed files from watcher' 1.0063000000081956ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:56.446Z - Time taken for 'build-project-configs' 23.853299999958836ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:56.477Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:56.478Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:56.478Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:04:56.478Z - Time taken for 'total execution time for createProjectGraph()' 23.273899999912828ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:01.892Z - Established a connection. Number of open connections: 3
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:01.892Z - Closed a connection. Number of open connections: 2
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:01.893Z - Established a connection. Number of open connections: 3
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:01.897Z - [REQUEST]: Client Request for Project Graph Received
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:01.897Z - [REQUEST]: Responding to the client. project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:01.898Z - Time taken for 'total for creating and serializing project graph' 0.30429999995976686ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:01.900Z - Done responding to the client project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:01.900Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 3.
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:01.906Z - [REQUEST]: Responding to the client. handleRunPreTasksExecution
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:01.906Z - Time taken for 'preTasksExecution' 0.2011999998940155ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:01.906Z - Done responding to the client handleRunPreTasksExecution
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:01.906Z - Handled PRE_TASKS_EXECUTION. Handling time: 0. Response time: 0.
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:01.956Z - [REQUEST]: Responding to the client. handleHashTasks
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:01.957Z - Done responding to the client handleHashTasks
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:01.957Z - Handled HASH_TASKS. Handling time: 18. Response time: 1.
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:02.281Z - [REQUEST]: Responding to the client. handleGetEstimatedTaskTimings
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:02.282Z - Done responding to the client handleGetEstimatedTaskTimings
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:02.282Z - Handled GET_ESTIMATED_TASK_TIMINGS. Handling time: 0. Response time: 1.
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:03.235Z - Established a connection. Number of open connections: 4
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:03.235Z - Closed a connection. Number of open connections: 3
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:03.236Z - Established a connection. Number of open connections: 4
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:03.238Z - [REQUEST]: Client Request for Project Graph Received
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:03.238Z - [REQUEST]: Responding to the client. project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:03.239Z - Time taken for 'total for creating and serializing project graph' 0.28879999998025596ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:03.240Z - Done responding to the client project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:03.240Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 2.
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:09.553Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:15.865Z - Closed a connection. Number of open connections: 3
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:15.866Z - Closed a connection. Number of open connections: 2
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:26.794Z - Closed a connection. Number of open connections: 1
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:26.798Z - Closed a connection. Number of open connections: 0
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:44.496Z - Established a connection. Number of open connections: 1
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:44.496Z - Closed a connection. Number of open connections: 0
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:44.497Z - Established a connection. Number of open connections: 1
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:44.499Z - [REQUEST]: Client Request for Project Graph Received
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:44.500Z - [REQUEST]: Responding to the client. project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:44.501Z - Time taken for 'total for creating and serializing project graph' 0.3038999999407679ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:44.502Z - Done responding to the client project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:44.502Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 1. Response time: 2.
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:44.509Z - [REQUEST]: Responding to the client. handleRunPreTasksExecution
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:44.509Z - Time taken for 'preTasksExecution' 0.21369999996386468ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:44.509Z - Done responding to the client handleRunPreTasksExecution
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:44.509Z - Handled PRE_TASKS_EXECUTION. Handling time: 0. Response time: 0.
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:44.549Z - [REQUEST]: Responding to the client. handleHashTasks
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:44.549Z - Done responding to the client handleHashTasks
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:44.549Z - Handled HASH_TASKS. Handling time: 13. Response time: 0.
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:44.997Z - [REQUEST]: Responding to the client. handleGetEstimatedTaskTimings
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:44.998Z - Done responding to the client handleGetEstimatedTaskTimings
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:44.998Z - Handled GET_ESTIMATED_TASK_TIMINGS. Handling time: 1. Response time: 1.
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:46.024Z - Established a connection. Number of open connections: 2
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:46.025Z - Closed a connection. Number of open connections: 1
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:46.026Z - Established a connection. Number of open connections: 2
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:46.027Z - [REQUEST]: Client Request for Project Graph Received
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:46.028Z - [REQUEST]: Responding to the client. project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:46.029Z - Time taken for 'total for creating and serializing project graph' 0.333600000012666ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:46.030Z - Done responding to the client project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:46.030Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 1. Response time: 2.
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:05:52.783Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:07:01.082Z - Established a connection. Number of open connections: 3
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:07:01.082Z - Closed a connection. Number of open connections: 2
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:07:01.083Z - Established a connection. Number of open connections: 3
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:07:01.086Z - [REQUEST]: Client Request for Project Graph Received
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:07:01.087Z - [REQUEST]: Responding to the client. project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:07:01.088Z - Time taken for 'total for creating and serializing project graph' 0.6959999999962747ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:07:01.089Z - Done responding to the client project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:07:01.089Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 1. Response time: 2.
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:07:01.096Z - [REQUEST]: Responding to the client. handleRunPreTasksExecution
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:07:01.096Z - Time taken for 'preTasksExecution' 0.23860000004060566ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:07:01.096Z - Done responding to the client handleRunPreTasksExecution
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:07:01.096Z - Handled PRE_TASKS_EXECUTION. Handling time: 1. Response time: 0.
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:07:01.145Z - [REQUEST]: Responding to the client. handleHashTasks
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:07:01.145Z - Done responding to the client handleHashTasks
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:07:01.145Z - Handled HASH_TASKS. Handling time: 23. Response time: 0.
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:07:01.449Z - [REQUEST]: Responding to the client. handleGetEstimatedTaskTimings
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:07:01.449Z - Done responding to the client handleGetEstimatedTaskTimings
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:07:01.449Z - Handled GET_ESTIMATED_TASK_TIMINGS. Handling time: 0. Response time: 0.
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:07:02.267Z - Established a connection. Number of open connections: 4
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:07:02.268Z - Closed a connection. Number of open connections: 3
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:07:02.268Z - Established a connection. Number of open connections: 4
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:07:02.270Z - [REQUEST]: Client Request for Project Graph Received
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:07:02.270Z - [REQUEST]: Responding to the client. project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:07:02.271Z - Time taken for 'total for creating and serializing project graph' 0.24489999993238598ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:07:02.272Z - Done responding to the client project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:07:02.272Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 2.
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:07:29.181Z - Closed a connection. Number of open connections: 3
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:07:29.929Z - [REQUEST]: Responding to the client. PROCESS_IN_BACKGROUND
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:07:29.937Z - Uploading file artifacts
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:07:29.937Z - Done uploading file artifacts
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:07:29.938Z - Sending EndRun request
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:07:30.000Z - Done responding to the client PROCESS_IN_BACKGROUND
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:07:30.000Z - Handled PROCESS_IN_BACKGROUND. Handling time: 717. Response time: 71.
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:07:30.002Z - [REQUEST]: Responding to the client. handleRunPostTasksExecution
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:07:30.003Z - Time taken for 'postTasksExecution' 0.5185000000055879ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:07:30.004Z - Done responding to the client handleRunPostTasksExecution
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:07:30.004Z - Handled POST_TASKS_EXECUTION. Handling time: 0. Response time: 2.
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:07:30.011Z - Closed a connection. Number of open connections: 2
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:07:30.639Z - Error when sending EndRun
+Error: This workspace is more than three days old and is not connected. Workspaces must be connected within 3 days of creation. Claim your workspace at https://cloud.nx.app
+    at Timeout._onTimeout (C:\Users\Acer\Desktop\NEXT.CLIENT-master\.nx\cache\cloud\2612.08.0037\lib\daemon\process-run-end.js:1:1380481)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:08:05.093Z - Established a connection. Number of open connections: 3
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:08:05.093Z - Closed a connection. Number of open connections: 2
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:08:05.094Z - Established a connection. Number of open connections: 3
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:08:05.097Z - [REQUEST]: Client Request for Project Graph Received
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:08:05.097Z - [REQUEST]: Responding to the client. project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:08:05.098Z - Time taken for 'total for creating and serializing project graph' 0.30170000006910414ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:08:05.100Z - Done responding to the client project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:08:05.100Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 3.
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:08:05.105Z - [REQUEST]: Responding to the client. handleRunPreTasksExecution
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:08:05.105Z - Time taken for 'preTasksExecution' 0.1964000000152737ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:08:05.105Z - Done responding to the client handleRunPreTasksExecution
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:08:05.105Z - Handled PRE_TASKS_EXECUTION. Handling time: 0. Response time: 0.
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:08:05.165Z - [REQUEST]: Responding to the client. handleHashTasks
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:08:05.166Z - Done responding to the client handleHashTasks
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:08:05.166Z - Handled HASH_TASKS. Handling time: 35. Response time: 1.
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:08:05.461Z - [REQUEST]: Responding to the client. handleGetEstimatedTaskTimings
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:08:05.461Z - Done responding to the client handleGetEstimatedTaskTimings
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:08:05.461Z - Handled GET_ESTIMATED_TASK_TIMINGS. Handling time: 0. Response time: 0.
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:08:06.222Z - Established a connection. Number of open connections: 4
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:08:06.223Z - Closed a connection. Number of open connections: 3
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:08:06.223Z - Established a connection. Number of open connections: 4
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:08:06.227Z - [REQUEST]: Client Request for Project Graph Received
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:08:06.228Z - [REQUEST]: Responding to the client. project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:08:06.230Z - Time taken for 'total for creating and serializing project graph' 0.9004999999888241ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:08:06.231Z - Done responding to the client project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:08:06.231Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 1. Response time: 3.
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:08:34.211Z - Closed a connection. Number of open connections: 3
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:08:34.537Z - [REQUEST]: Responding to the client. PROCESS_IN_BACKGROUND
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:08:34.538Z - Done responding to the client PROCESS_IN_BACKGROUND
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:08:34.538Z - Handled PROCESS_IN_BACKGROUND. Handling time: 278. Response time: 1.
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:08:34.538Z - Uploading file artifacts
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:08:34.538Z - Done uploading file artifacts
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:08:34.538Z - Sending EndRun request
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:08:34.546Z - [REQUEST]: Responding to the client. handleRunPostTasksExecution
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:08:34.546Z - Time taken for 'postTasksExecution' 0.23180000006686896ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:08:34.546Z - Done responding to the client handleRunPostTasksExecution
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:08:34.546Z - Handled POST_TASKS_EXECUTION. Handling time: 1. Response time: 0.
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:08:34.553Z - Closed a connection. Number of open connections: 2
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:08:34.911Z - Error when sending EndRun
+Error: This workspace is more than three days old and is not connected. Workspaces must be connected within 3 days of creation. Claim your workspace at https://cloud.nx.app
+    at Timeout._onTimeout (C:\Users\Acer\Desktop\NEXT.CLIENT-master\.nx\cache\cloud\2612.08.0037\lib\daemon\process-run-end.js:1:1380481)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:14:12.464Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:14:12.465Z - [WATCHER]: 1 file(s) created or restored, 0 file(s) modified, 1 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:14:12.546Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:14:12.547Z - [WATCHER]: 1 file(s) created or restored, 0 file(s) modified, 1 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:14:12.576Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:14:12.576Z - [REQUEST]: apps/NEXT.Retail/src/app/models/account/account.ts,apps/NEXT.Retail/src/app/services/account.service.ts
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:14:12.576Z - [REQUEST]: apps/NEXT.Retail/src/app/models/account/account.ts.tmp.19912.9390126fa027,apps/NEXT.Retail/src/app/services/account.service.ts.tmp.19912.18c82c863219
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:14:12.580Z - Time taken for 'hash changed files from watcher' 0.8369999998249114ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:14:12.600Z - Time taken for 'build-project-configs' 17.010000000009313ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:14:12.609Z - [WATCHER]: 1 file(s) created or restored, 0 file(s) modified, 1 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:14:12.609Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:14:12.645Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:14:12.646Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:14:12.646Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:14:12.646Z - Time taken for 'total execution time for createProjectGraph()' 36.02169999992475ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:14:12.713Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:14:12.713Z - [REQUEST]: apps/NEXT.Retail/src/app/components/account-form.ts
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:14:12.713Z - [REQUEST]: apps/NEXT.Retail/src/app/components/account-form.ts.tmp.19912.7b279bd5c460
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:14:12.718Z - Time taken for 'hash changed files from watcher' 0.6833999999798834ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:14:12.743Z - Time taken for 'build-project-configs' 20.761100000003353ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:14:12.781Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:14:12.782Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:14:12.782Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:14:12.782Z - Time taken for 'total execution time for createProjectGraph()' 31.715599999995902ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:14:16.671Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:14:29.590Z - [WATCHER]: apps/NEXT.Retail/src/app/components/account-form.ts was modified
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:14:29.590Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:14:29.808Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:14:29.808Z - [REQUEST]: apps/NEXT.Retail/src/app/components/account-form.ts
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:14:29.808Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:14:29.811Z - Time taken for 'hash changed files from watcher' 2.9196999999694526ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:14:29.838Z - Time taken for 'build-project-configs' 22.435100000118837ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:14:29.879Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:14:29.880Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:14:29.880Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:14:29.880Z - Time taken for 'total execution time for createProjectGraph()' 31.35440000006929ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:14:31.471Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:24.896Z - [WATCHER]: 1 file(s) created or restored, 0 file(s) modified, 1 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:24.896Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:25.008Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:25.008Z - [REQUEST]: apps/NEXT.Retail/src/app/pages/account/account-table.ts
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:25.008Z - [REQUEST]: apps/NEXT.Retail/src/app/pages/account/account-table.ts.tmp.19912.a3ec5811f8a0
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:25.013Z - Time taken for 'hash changed files from watcher' 1.477100000018254ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:25.034Z - Time taken for 'build-project-configs' 18.72469999990426ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:25.069Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:25.069Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:25.069Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:25.069Z - Time taken for 'total execution time for createProjectGraph()' 26.255000000121072ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:26.726Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:28.643Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:28.644Z - [WATCHER]: 0 file(s) created or restored, 0 file(s) modified, 4 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:28.854Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:28.854Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:28.854Z - [REQUEST]: apps/NEXT.Retail/src/app/pages/account/role-table.ts,apps/NEXT.Retail/src/app/resolvers/account.resolver.ts,apps/NEXT.Retail/src/app/components/role-form.ts,apps/NEXT.Retail/src/app/resolvers
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:28.857Z - Time taken for 'hash changed files from watcher' 0.4349999998230487ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:28.882Z - Time taken for 'build-project-configs' 20.957600000081584ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:28.926Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:28.927Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:28.927Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:28.927Z - Time taken for 'total execution time for createProjectGraph()' 29.909400000004098ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:30.908Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:34.742Z - [WATCHER]: 0 file(s) created or restored, 2 file(s) modified, 0 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:34.743Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:34.797Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:34.798Z - [WATCHER]: 1 file(s) created or restored, 0 file(s) modified, 1 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:35.145Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:35.145Z - [REQUEST]: apps/NEXT.Retail/src/app/utils/dialog-form.ts,apps/NEXT.Retail/src/app/components/user-form.ts
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:35.145Z - [REQUEST]: apps/NEXT.Retail/src/app/components/sed4mXxTq
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:35.147Z - Time taken for 'hash changed files from watcher' 1.3338000001385808ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:35.167Z - Time taken for 'build-project-configs' 16.130899999989197ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:35.203Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:35.203Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:35.203Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:35.203Z - Time taken for 'total execution time for createProjectGraph()' 27.34939999994822ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:36.608Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:53.337Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:53.339Z - [WATCHER]: 0 file(s) created or restored, 5 file(s) modified, 3 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:53.541Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:53.541Z - [REQUEST]: apps/NEXT.Retail/src/app/components/phototak-booth-form.ts,apps/NEXT.Retail/src/app/components/phototak-frame-form.ts,apps/NEXT.Retail/src/app/pages/phototak/booth-table.ts,apps/NEXT.Retail/src/app/components/phototak-voucher-form.ts,apps/NEXT.Retail/src/app/components/phototak-topic-form.ts
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:53.541Z - [REQUEST]: apps/NEXT.Retail/src/app/utils/select-options.ts,apps/NEXT.Retail/src/app/components/branch-form.ts,apps/NEXT.Retail/src/app/components/address-form.ts
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:53.543Z - Time taken for 'hash changed files from watcher' 1.2805999999400228ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:53.561Z - Time taken for 'build-project-configs' 13.647799999918789ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:53.603Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:53.603Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:53.604Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:53.604Z - Time taken for 'total execution time for createProjectGraph()' 34.07480000006035ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:55.712Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:57.122Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:57.124Z - [WATCHER]: 0 file(s) created or restored, 3 file(s) modified, 1 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:57.543Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:57.543Z - [REQUEST]: apps/NEXT.Retail/src/app/pages/phototak/topic-table.ts,apps/NEXT.Retail/src/app/pages/phototak/frame-table.ts,apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:57.543Z - [REQUEST]: apps/NEXT.Retail/src/app/services/company.service.ts
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:57.546Z - Time taken for 'hash changed files from watcher' 18.63950000004843ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:57.565Z - Time taken for 'build-project-configs' 16.207099999999627ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:57.606Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:57.606Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:57.606Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:57.606Z - Time taken for 'total execution time for createProjectGraph()' 32.7933999998495ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:15:59.214Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:09.905Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:09.906Z - [WATCHER]: 0 file(s) created or restored, 1 file(s) modified, 2 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:09.957Z - [WATCHER]: 0 file(s) created or restored, 2 file(s) modified, 0 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:09.957Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:10.708Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:10.708Z - [REQUEST]: apps/NEXT.Retail/src/app/app.routes.ts,apps/NEXT.Retail/src/app/utils/nav-items.ts
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:10.708Z - [REQUEST]: apps/NEXT.Retail/src/app/models/company/company-address.ts,apps/NEXT.Retail/src/app/models/company/branch.ts
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:10.710Z - Time taken for 'hash changed files from watcher' 0.7646999999415129ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:10.730Z - Time taken for 'build-project-configs' 15.311599999899045ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:10.765Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:10.766Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:10.766Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:10.766Z - Time taken for 'total execution time for createProjectGraph()' 27.82769999979064ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:12.172Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:15.375Z - [WATCHER]: apps/NEXT.Retail/src/app/utils/nav-items.ts was modified
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:15.375Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:16.977Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:16.977Z - [REQUEST]: apps/NEXT.Retail/src/app/utils/nav-items.ts
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:16.977Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:16.981Z - Time taken for 'hash changed files from watcher' 0.5496000000275671ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:16.999Z - Time taken for 'build-project-configs' 15.217300000134856ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:17.036Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:17.037Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:17.037Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:17.037Z - Time taken for 'total execution time for createProjectGraph()' 28.123300000093877ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:17.138Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:19.596Z - [WATCHER]: 1 file(s) created or restored, 0 file(s) modified, 1 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:19.596Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:19.700Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:19.700Z - [REQUEST]: apps/NEXT.Retail/src/app/utils/nav-items.ts
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:19.700Z - [REQUEST]: apps/NEXT.Retail/src/app/utils/nav-items.ts.tmp.19912.1ef55426693e
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:19.702Z - Time taken for 'hash changed files from watcher' 0.43040000018663704ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:19.720Z - Time taken for 'build-project-configs' 13.960900000063702ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:19.751Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:19.751Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:19.751Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:19.751Z - Time taken for 'total execution time for createProjectGraph()' 23.658700000029057ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:19.788Z - [WATCHER]: 1 file(s) created or restored, 0 file(s) modified, 1 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:19.789Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:19.844Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:19.845Z - [WATCHER]: apps/NEXT.Retail/src/app/guards/authorization.guard.ts was deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:19.894Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:19.894Z - [REQUEST]: apps/NEXT.Retail/src/app/utils/nav-items.ts
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:19.894Z - [REQUEST]: apps/NEXT.Retail/src/app/utils/sedkSGGJJ,apps/NEXT.Retail/src/app/guards/authorization.guard.ts
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:19.896Z - Time taken for 'hash changed files from watcher' 0.47340000001713634ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:19.913Z - Time taken for 'build-project-configs' 12.452200000174344ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:19.944Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:19.944Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:19.945Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:19.945Z - Time taken for 'total execution time for createProjectGraph()' 23.29340000008233ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:21.609Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:25.963Z - [WATCHER]: apps/NEXT.Retail/src/app/services/phototak-booth.service.ts was modified
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:25.963Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:26.172Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:26.172Z - [REQUEST]: apps/NEXT.Retail/src/app/services/phototak-booth.service.ts
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:26.172Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:26.175Z - Time taken for 'hash changed files from watcher' 1.5276999999769032ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:26.196Z - Time taken for 'build-project-configs' 17.15240000002086ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:26.232Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:26.233Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:26.233Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:26.233Z - Time taken for 'total execution time for createProjectGraph()' 28.316000000108033ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:28.164Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:33.122Z - [WATCHER]: 1 file(s) created or restored, 0 file(s) modified, 1 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:33.122Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:33.183Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:33.184Z - [WATCHER]: 1 file(s) created or restored, 0 file(s) modified, 1 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:33.225Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:33.225Z - [REQUEST]: apps/NEXT.Retail/src/app/services/phototak-booth.service.ts
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:33.225Z - [REQUEST]: apps/NEXT.Retail/src/app/services/phototak-booth.service.ts.tmp.19912.86930d411183,apps/NEXT.Retail/src/app/services/phototak-booth.service.ts.tmp.19912.426b9d927741
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:33.228Z - Time taken for 'hash changed files from watcher' 0.4762000001501292ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:33.246Z - Time taken for 'build-project-configs' 14.24750000005588ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:33.278Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:33.278Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:33.278Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:33.278Z - Time taken for 'total execution time for createProjectGraph()' 23.273300000000745ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:35.073Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:39.287Z - [WATCHER]: 0 file(s) created or restored, 1 file(s) modified, 4 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:39.287Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:39.490Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:39.490Z - [REQUEST]: apps/NEXT.Retail/src/app/pages/phototak/booth-table.ts
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:39.490Z - [REQUEST]: apps/NEXT.Retail/src/app/models/phototak/setting.-history.ts,apps/NEXT.Retail/src/app/models/phototak/booth-setting.ts,apps/NEXT.Retail/src/app/pages/phototak/booth-setting-history-tab.ts,apps/NEXT.Retail/src/app/pages/phototak/booth-setting-tab.ts
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:39.491Z - Time taken for 'hash changed files from watcher' 0.8889999999664724ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:39.509Z - Time taken for 'build-project-configs' 13.296799999894574ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:39.546Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:39.547Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:39.547Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:39.547Z - Time taken for 'total execution time for createProjectGraph()' 28.679099999833852ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:41.351Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:49.761Z - [WATCHER]: 0 file(s) created or restored, 2 file(s) modified, 0 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:49.761Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:49.873Z - [WATCHER]: apps/NEXT.Retail/src/app/services/phototak-setting.service.ts was modified
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:49.873Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:50.171Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:50.171Z - [REQUEST]: apps/NEXT.Retail/src/app/models/phototak/payment.ts,apps/NEXT.Retail/src/app/services/phototak-payment.service.ts,apps/NEXT.Retail/src/app/services/phototak-setting.service.ts
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:50.171Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:50.174Z - Time taken for 'hash changed files from watcher' 0.4926999998278916ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:50.192Z - Time taken for 'build-project-configs' 14.586600000038743ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:50.230Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:50.231Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:50.231Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:50.231Z - Time taken for 'total execution time for createProjectGraph()' 28.442999999970198ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:51.705Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:57.442Z - [WATCHER]: 1 file(s) created or restored, 0 file(s) modified, 1 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:57.442Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:57.511Z - [WATCHER]: 1 file(s) created or restored, 0 file(s) modified, 1 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:57.511Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:57.545Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:57.545Z - [REQUEST]: apps/NEXT.Retail/src/app/services/phototak-setting.service.ts,apps/NEXT.Retail/src/app/models/phototak/setting.ts
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:57.545Z - [REQUEST]: apps/NEXT.Retail/src/app/services/phototak-setting.service.ts.tmp.19912.7dcd9799fa02,apps/NEXT.Retail/src/app/models/phototak/setting.ts.tmp.19912.8ef292261a9a
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:57.547Z - Time taken for 'hash changed files from watcher' 0.6248999999370426ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:57.567Z - Time taken for 'build-project-configs' 16.307599999941885ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:57.602Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:57.602Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:57.602Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:57.602Z - Time taken for 'total execution time for createProjectGraph()' 27.047799999825656ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:16:59.218Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:17:40.088Z - [WATCHER]: 1 file(s) created or restored, 0 file(s) modified, 1 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:17:40.088Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:17:40.153Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:17:40.158Z - [WATCHER]: 1 file(s) created or restored, 1 file(s) modified, 1 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:17:40.194Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:17:40.194Z - [REQUEST]: apps/NEXT.Retail/src/app/pages/phototak/setting-history-table.ts,apps/NEXT.Retail/src/app/utils/server-date.ts
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:17:40.194Z - [REQUEST]: apps/NEXT.Retail/src/app/pages/phototak/setting-history-table.ts.tmp.19912.1a83d07aa25e,apps/NEXT.Retail/src/app/utils/server-date.ts.tmp.19912.ecf257f5ec3a
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:17:40.196Z - Time taken for 'hash changed files from watcher' 0.6000000000931323ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:17:40.214Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:17:40.215Z - Time taken for 'build-project-configs' 14.45629999996163ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:17:40.216Z - [WATCHER]: 1 file(s) created or restored, 0 file(s) modified, 1 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:17:40.247Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:17:40.247Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:17:40.247Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:17:40.247Z - Time taken for 'total execution time for createProjectGraph()' 25.210100000025705ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:17:40.323Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:17:40.323Z - [REQUEST]: apps/NEXT.Retail/src/app/pages/phototak/payment-table.ts
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:17:40.323Z - [REQUEST]: apps/NEXT.Retail/src/app/pages/phototak/payment-table.ts.tmp.19912.4e810b59d579
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:17:40.325Z - Time taken for 'hash changed files from watcher' 0.4591000000946224ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:17:40.345Z - Time taken for 'build-project-configs' 15.739199999952689ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:17:40.380Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:17:40.381Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:17:40.381Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:17:40.381Z - Time taken for 'total execution time for createProjectGraph()' 26.5574000000488ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:17:44.993Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:17:44.994Z - [WATCHER]: 1 file(s) created or restored, 0 file(s) modified, 1 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:17:45.104Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:17:45.104Z - [REQUEST]: apps/NEXT.Retail/src/app/pages/phototak/payment-table.ts
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:17:45.104Z - [REQUEST]: apps/NEXT.Retail/src/app/pages/phototak/sedznQBwc
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:17:45.106Z - Time taken for 'hash changed files from watcher' 0.42199999978765845ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:17:45.125Z - Time taken for 'build-project-configs' 14.888100000098348ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:17:45.157Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:17:45.158Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:17:45.158Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:17:45.158Z - Time taken for 'total execution time for createProjectGraph()' 22.844000000040978ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:17:48.511Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:17:57.165Z - [WATCHER]: 0 file(s) created or restored, 2 file(s) modified, 0 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:17:57.165Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:17:57.219Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:17:57.220Z - [WATCHER]: 0 file(s) created or restored, 2 file(s) modified, 0 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:17:57.373Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:17:57.373Z - [REQUEST]: apps/NEXT.Retail/src/app/pages/phototak/booth-error-tab.ts,apps/NEXT.Retail/src/app/utils/server-date.ts,apps/NEXT.Retail/src/app/pages/phototak/branch-table.ts
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:17:57.373Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:17:57.375Z - Time taken for 'hash changed files from watcher' 1.0794999999925494ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:17:57.392Z - Time taken for 'build-project-configs' 13.02600000007078ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:17:57.427Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:17:57.428Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:17:57.428Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:17:57.428Z - Time taken for 'total execution time for createProjectGraph()' 27.97689999989234ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:17:59.300Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:09.524Z - [WATCHER]: apps/NEXT.Retail/src/app/pages/phototak/booth-error-tab.ts was modified
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:09.524Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:09.929Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:09.929Z - [REQUEST]: apps/NEXT.Retail/src/app/pages/phototak/booth-error-tab.ts
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:09.929Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:09.930Z - Time taken for 'hash changed files from watcher' 1.0529000000096858ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:09.948Z - Time taken for 'build-project-configs' 14.01480000000447ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:09.981Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:09.981Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:09.981Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:09.981Z - Time taken for 'total execution time for createProjectGraph()' 25.637899999972433ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:11.667Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:17.832Z - [WATCHER]: 1 file(s) created or restored, 0 file(s) modified, 1 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:17.832Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:17.908Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:17.910Z - [WATCHER]: 1 file(s) created or restored, 0 file(s) modified, 1 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:17.942Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:17.942Z - [REQUEST]: apps/NEXT.Retail/src/app/pages/phototak/booth-error-tab.ts,apps/NEXT.Retail/src/app/models/phototak/booth.ts
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:17.942Z - [REQUEST]: apps/NEXT.Retail/src/app/pages/phototak/booth-error-tab.ts.tmp.19912.f7cba5d99df0,apps/NEXT.Retail/src/app/models/phototak/booth.ts.tmp.19912.4b03be817621
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:17.944Z - Time taken for 'hash changed files from watcher' 0.6909999998752028ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:17.962Z - Time taken for 'build-project-configs' 14.783900000154972ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:17.995Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:17.996Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:17.996Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:17.996Z - Time taken for 'total execution time for createProjectGraph()' 26.792200000025332ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:19.590Z - Established a connection. Number of open connections: 3
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:19.591Z - Closed a connection. Number of open connections: 2
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:19.591Z - Established a connection. Number of open connections: 3
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:19.595Z - [REQUEST]: Client Request for Project Graph Received
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:19.596Z - [REQUEST]: Responding to the client. project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:19.597Z - Time taken for 'total for creating and serializing project graph' 0.38280000002123415ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:19.598Z - Done responding to the client project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:19.598Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 1. Response time: 2.
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:19.605Z - [REQUEST]: Responding to the client. handleRunPreTasksExecution
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:19.605Z - Time taken for 'preTasksExecution' 0.3574999999254942ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:19.605Z - Done responding to the client handleRunPreTasksExecution
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:19.605Z - Handled PRE_TASKS_EXECUTION. Handling time: 1. Response time: 0.
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:19.667Z - [REQUEST]: Responding to the client. handleHashTasks
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:19.667Z - Done responding to the client handleHashTasks
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:19.667Z - Handled HASH_TASKS. Handling time: 26. Response time: 0.
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:19.918Z - [REQUEST]: Responding to the client. handleGetEstimatedTaskTimings
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:19.918Z - Done responding to the client handleGetEstimatedTaskTimings
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:19.918Z - Handled GET_ESTIMATED_TASK_TIMINGS. Handling time: 1. Response time: 0.
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:20.154Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:20.913Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:21.191Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:24.043Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:24.094Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:24.149Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:24.208Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:24.260Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:24.316Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:24.372Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:24.441Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:24.501Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:24.556Z - [REQUEST]: Responding to the client. recordOutputsHash
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:24.557Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:24.557Z - Done responding to the client recordOutputsHash
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:24.557Z - Handled RECORD_OUTPUTS_HASH. Handling time: 8. Response time: 1.
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:25.519Z - Established a connection. Number of open connections: 4
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:25.519Z - Closed a connection. Number of open connections: 3
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:25.520Z - Established a connection. Number of open connections: 4
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:25.522Z - [REQUEST]: Client Request for Project Graph Received
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:25.522Z - [REQUEST]: Responding to the client. project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:25.523Z - Time taken for 'total for creating and serializing project graph' 0.3075000001117587ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:25.524Z - Done responding to the client project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:25.524Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 2.
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:32.172Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:33.905Z - Closed a connection. Number of open connections: 3
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:33.914Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:33.930Z - [REQUEST]: Responding to the client. recordOutputsHash
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:33.930Z - Done responding to the client recordOutputsHash
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:33.930Z - Handled RECORD_OUTPUTS_HASH. Handling time: 5. Response time: 0.
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:33.939Z - [REQUEST]: Responding to the client. handleRunPostTasksExecution
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:33.939Z - Time taken for 'postTasksExecution' 0.2724999999627471ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:33.939Z - Done responding to the client handleRunPostTasksExecution
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:33.939Z - Handled POST_TASKS_EXECUTION. Handling time: 1. Response time: 0.
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:33.945Z - Closed a connection. Number of open connections: 2
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:38.060Z - [WATCHER]: 1 file(s) created or restored, 0 file(s) modified, 1 file(s) deleted
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:38.060Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:38.114Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:38.116Z - [WATCHER]: apps/NEXT.Retail/src/app/pages/phototak/payment-table.ts was modified
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:38.166Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:38.166Z - [REQUEST]: apps/NEXT.Retail/src/app/pages/phototak/payment-table.ts
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:38.166Z - [REQUEST]: apps/NEXT.Retail/src/app/pages/phototak/sedF7x46Z
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:38.167Z - Time taken for 'hash changed files from watcher' 1.0989000000990927ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:38.186Z - Time taken for 'build-project-configs' 14.61339999991469ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:38.223Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:38.223Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:38.223Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:38.223Z - Time taken for 'total execution time for createProjectGraph()' 28.694900000002235ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:39.534Z - Established a connection. Number of open connections: 3
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:39.534Z - Closed a connection. Number of open connections: 2
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:39.535Z - Established a connection. Number of open connections: 3
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:39.538Z - [REQUEST]: Client Request for Project Graph Received
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:39.539Z - [REQUEST]: Responding to the client. project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:39.540Z - Time taken for 'total for creating and serializing project graph' 0.4048000001348555ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:39.542Z - Done responding to the client project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:39.542Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 1. Response time: 3.
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:39.549Z - [REQUEST]: Responding to the client. handleRunPreTasksExecution
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:39.549Z - Time taken for 'preTasksExecution' 0.22770000016316772ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:39.549Z - Done responding to the client handleRunPreTasksExecution
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:39.549Z - Handled PRE_TASKS_EXECUTION. Handling time: 0. Response time: 0.
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:39.606Z - [REQUEST]: Responding to the client. handleHashTasks
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:39.607Z - Done responding to the client handleHashTasks
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:39.607Z - Handled HASH_TASKS. Handling time: 24. Response time: 1.
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:39.836Z - [REQUEST]: Responding to the client. handleGetEstimatedTaskTimings
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:39.836Z - Done responding to the client handleGetEstimatedTaskTimings
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:39.836Z - Handled GET_ESTIMATED_TASK_TIMINGS. Handling time: 1. Response time: 0.
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:39.982Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:40.844Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:41.138Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:44.122Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:44.176Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:44.228Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:44.281Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:44.336Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:44.386Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:44.439Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:44.505Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:44.564Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:44.616Z - [REQUEST]: Responding to the client. recordOutputsHash
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:44.617Z - Done responding to the client recordOutputsHash
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:44.617Z - Handled RECORD_OUTPUTS_HASH. Handling time: 10. Response time: 1.
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:44.621Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:45.558Z - Established a connection. Number of open connections: 4
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:45.558Z - Closed a connection. Number of open connections: 3
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:45.559Z - Established a connection. Number of open connections: 4
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:45.561Z - [REQUEST]: Client Request for Project Graph Received
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:45.561Z - [REQUEST]: Responding to the client. project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:45.562Z - Time taken for 'total for creating and serializing project graph' 0.2584999999962747ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:45.563Z - Done responding to the client project-graph
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:45.563Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 2.
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:52.441Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:18:56.539Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:19:04.614Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:19:06.680Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:19:13.649Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:19:14.052Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:19:14.077Z - Closed a connection. Number of open connections: 3
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:19:14.106Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:19:14.115Z - [REQUEST]: Responding to the client. recordOutputsHash
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:19:14.116Z - Done responding to the client recordOutputsHash
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:19:14.116Z - Handled RECORD_OUTPUTS_HASH. Handling time: 7. Response time: 1.
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:19:14.124Z - [REQUEST]: Responding to the client. handleRunPostTasksExecution
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:19:14.124Z - Time taken for 'postTasksExecution' 0.28890000004321337ms
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:19:14.124Z - Done responding to the client handleRunPostTasksExecution
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:19:14.124Z - Handled POST_TASKS_EXECUTION. Handling time: 1. Response time: 0.
+[NX v21.1.2 Daemon Server] - 2026-12-09T08:19:14.130Z - Closed a connection. Number of open connections: 2
+[NX v21.1.2 Daemon Server] - 2026-12-09T09:00:19.855Z - Closed a connection. Number of open connections: 1
+[NX v21.1.2 Daemon Server] - 2026-12-09T09:00:19.857Z - Closed a connection. Number of open connections: 0
+[NX v21.1.2 Daemon Server] - 2026-12-09T12:44:10.521Z - [WATCHER]: Stopping the watcher for C:\Users\Acer\Desktop\NEXT.CLIENT-master (sources)
+[NX v21.1.2 Daemon Server] - 2026-12-09T12:44:10.544Z - [WATCHER]: Stopping the watcher for C:\Users\Acer\Desktop\NEXT.CLIENT-master (outputs)
+[NX v21.1.2 Daemon Server] - 2026-12-09T12:44:10.604Z - Server stopped because: "10800000ms of inactivity"

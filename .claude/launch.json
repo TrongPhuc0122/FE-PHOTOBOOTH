@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "photobooth-fe",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["nx", "serve", "NEXT.Retail", "--port=4200"],
+      "port": 4200
+    }
+  ]
+}

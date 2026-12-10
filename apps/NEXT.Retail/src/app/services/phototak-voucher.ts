@@ -2,7 +2,7 @@ import { Injectable } from "@angular/core";
 import { PhototakPagingService } from "./phototak-paging.service";
 import { Voucher } from "../models/phototak/voucher";
 import { ParamKey } from "../models/shared/param-key";
-import { PHOTOTAK_API_URL } from "../utils/phototak-constant";
+import { environment } from '../../environments/environment.development';
 import { HttpContext } from "@angular/common/http";
 import { Observable } from "rxjs";
 
@@ -11,7 +11,7 @@ import { Observable } from "rxjs";
 })
 export class PhototakVoucherService extends PhototakPagingService<Voucher, ParamKey> {
     constructor(){
-        super(`${PHOTOTAK_API_URL}/api/Vouchers`);
+        super(`${environment.apiUrl}/api/Vouchers`);
     }
 
     createVoucher(

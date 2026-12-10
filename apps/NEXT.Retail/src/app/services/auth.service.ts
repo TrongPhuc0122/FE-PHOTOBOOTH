@@ -1,21 +1,41 @@
-import { HttpClient, HttpContext, HttpHeaders } from '@angular/common/http';
+import { HttpClient, HttpContext } from '@angular/common/http';
 import { computed, inject, Injectable, signal } from '@angular/core';
-import { AuthUser } from '../models/auth/auth-user';
-import { filter, interval, map, Observable, of, tap } from 'rxjs';
-import { LoginOtpResponse } from '../models/auth/login-otp-response';
 import { Router } from '@angular/router';
-import { Branch } from '../models/company/branch';
-import { environment } from '../../environments/environment.development';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import {
+  catchError,
+  defer,
+  filter,
+  finalize,
+  interval,
+  map,
+  Observable,
+  of,
+  shareReplay,
+  switchMap,
+  tap,
+  throwError,
+} from 'rxjs';
 import {
   ENABLE_ERROR_ALERT,
   StorageService,
   AuthService as IAuthService,
 } from '@next.client/shared';
-import { AccountDetail } from '../models/account/account';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { SKIP_LOADING } from '@next/d-mat-component';
-import { addHours } from 'date-fns';
+import { environment } from '../../environments/environment.development';
+import { AuthenticationResult, AuthUser } from '../models/auth/auth-user';
+import { AccountDetail } from '../models/account/account';
 
+export type LoginOutcome = 'authenticated' | 'two-factor';
+
+/** Làm mới access token khi còn ít hơn chừng này thời gian. */
+const REFRESH_BEFORE_EXPIRY_MS = 2 * 60 * 1000;
+const SILENT_REFRESH_CHECK_MS = 60 * 1000;
+
+/**
+ * Xác thực với backend Photobooth (/api/Auth/*).
+ * Backend trả access token (JWT) + refresh token dạng chuỗi; refresh token chỉ dùng được một lần.
+ */
 @Injectable({
   providedIn: 'root',
 })
@@ -27,247 +47,214 @@ export class AuthService implements IAuthService {
   private readonly AUTHENTICATED_USER_KEY = 'authenticated-user';
 
   private readonly _user = signal<AuthUser | null>(null);
-  get user() {
-    return computed(() => {
-      if (this._user()) {
-        const userInResponse = { ...this._user() } as any;
+  readonly user = this._user.asReadonly();
 
-        userInResponse.username = userInResponse.userName;
-        delete userInResponse.userName;
+  /**
+   * Backend kiểm tra quyền ở server (PermissionAuthorizationHandler) và không đưa quyền vào token,
+   * nên phía FE chưa có danh sách quyền: mọi mục yêu cầu quyền cụ thể sẽ bị ẩn.
+   */
+  readonly permissions = computed<string[]>(() => []);
 
-        return userInResponse as AuthUser;
-      }
+  /** Request refresh đang chạy, dùng chung để nhiều request 401 cùng lúc chỉ refresh một lần. */
+  private _refreshInFlight$: Observable<AuthUser> | null = null;
 
-      return null;
-    });
-  }
-
-  get permissions() {
-    return computed(() => {
-      const user = this.user();
-      const permissions = user
-        ? this.decodeToken(user.accessToken.token)[
-            'http://schemas.microsoft.com/ws/2008/06/identity/claims/role'
-          ]
-        : [];
-
-      return permissions;
-    });
+  private get authUrl() {
+    return `${environment.apiUrl}/api/Auth`;
   }
 
   constructor() {
-    this.registerSilentRefreshUser();
+    this.registerSilentRefresh();
   }
 
-  login(
-    username: string,
-    password: string,
-    context?: HttpContext
-  ): Observable<AuthUser | LoginOtpResponse> {
+  /** Request này có cần gắn Bearer token không (chỉ API của backend, trừ các endpoint đăng nhập). */
+  isApiRequest(url: string): boolean {
+    return !!environment.apiUrl && url.startsWith(environment.apiUrl);
+  }
+
+  isAnonymousAuthRequest(url: string): boolean {
+    return /\/api\/Auth\/(Login|Login2FA|Refresh|ResendLoginOtp|ForgotPasswordByEmail)/i.test(url);
+  }
+
+  login(username: string, password: string, context?: HttpContext): Observable<LoginOutcome> {
     return this._http
-      .post<AuthUser | LoginOtpResponse>(
-        `${environment.apiUrl}/api/Authentication/Login`,
-        {
-          userName: username,
-          password,
-          branchId: this._storage.getItem<Branch>('branch')?.id,
-        },
+      .post<AuthenticationResult>(
+        `${this.authUrl}/Login`,
+        { userName: username, password },
         { context }
       )
       .pipe(
-        tap((response: AuthUser | LoginOtpResponse) => {
-          if ('isTwoFactorEnabled' in response) {
-            let otpResponse = response as LoginOtpResponse;
-            this._router.navigate(['/authentication/login-otp'], {
+        map((result) => {
+          if (!result.accessToken && result.twoFactorEnabled) {
+            this._router.navigate(['/auth/otp-login'], {
               queryParams: {
-                usernme: otpResponse.userName,
-                tokenProvider: otpResponse.tokenProvider,
-                isTwoFactorEnabled: otpResponse.isTwoFactorEnabled,
+                userName: result.userName || username,
+                tokenProvider: 'Email',
+                isTwoFactorEnabled: true,
               },
             });
-          } else {
-            //JWT Token if 2fa disabled or after Logged in by 2fa
-            this.setAuthUser(response);
+            return 'two-factor' as const;
           }
+
+          this.setAuthUser(result, username);
+          return 'authenticated' as const;
         })
       );
   }
 
-  logout() {
+  login2FA(username: string, code: string, context?: HttpContext): Observable<AuthUser> {
+    return this._http
+      .post<AuthenticationResult>(
+        `${this.authUrl}/Login2FA`,
+        { userName: username, code },
+        { context }
+      )
+      .pipe(map((result) => this.setAuthUser(result, username)));
+  }
+
+  resendLoginOtp(username: string): Observable<unknown> {
+    return this._http.post(
+      `${this.authUrl}/ResendLoginOtp/${encodeURIComponent(username)}`,
+      {}
+    );
+  }
+
+  logout(): void {
     this.removeAuthUser();
     this._router.navigateByUrl('/');
   }
 
+  /** Gọi trong APP_INITIALIZER: khôi phục phiên từ localStorage, refresh nếu token đã hết hạn. */
   loadUser(): Observable<AuthUser | null> {
-    const user: AuthUser | null = this._storage.getItem<AuthUser>(
-      this.AUTHENTICATED_USER_KEY
+    return defer(() => {
+      const stored = this._storage.getItem<AuthUser>(this.AUTHENTICATED_USER_KEY);
+
+      // Bỏ dữ liệu cũ của bản Retail (accessToken là object) hoặc dữ liệu hỏng
+      if (
+        !stored ||
+        typeof stored.accessToken !== 'string' ||
+        typeof stored.refreshToken !== 'string'
+      ) {
+        this.removeAuthUser();
+        return of(null);
+      }
+
+      if (this.msUntilExpiry(stored.accessToken) > 0) {
+        this._user.set(stored);
+        return of(stored);
+      }
+
+      this._user.set(stored);
+      return this.refreshUser();
+    }).pipe(
+      catchError(() => {
+        this.removeAuthUser();
+        return of(null);
+      })
     );
-
-    if (!user) {
-      return of(null);
-    }
-
-    const expStamp = this.decodeToken(user.accessToken.token)['exp'];
-
-    const isValid = new Date().getTime() < expStamp * 1000;
-
-    if (isValid) {
-      this.setAuthUser(user);
-      return of(user);
-    } else return this.refreshUser(user).pipe(map((response) => response));
   }
 
-  refreshUser(user: AuthUser, context?: HttpContext): Observable<AuthUser> {
-    let headers: HttpHeaders = new HttpHeaders();
-    headers = headers.set('CompanyId', user.companyId ?? '');
-    headers = headers.set('BranchId', `${user.branch.id ?? ''}`);
+  /** Đổi refresh token lấy cặp token mới. Lỗi thì xoá phiên đăng nhập. */
+  refreshUser(): Observable<AuthUser> {
+    const current = this._user();
+    if (!current) return throwError(() => new Error('Not authenticated'));
 
-    const _context =
-      context || new HttpContext().set(ENABLE_ERROR_ALERT, false);
+    if (!this._refreshInFlight$) {
+      this._refreshInFlight$ = this._http
+        .post<AuthenticationResult>(
+          `${this.authUrl}/Refresh`,
+          { refreshToken: current.refreshToken },
+          {
+            context: new HttpContext()
+              .set(ENABLE_ERROR_ALERT, false)
+              .set(SKIP_LOADING, true),
+          }
+        )
+        .pipe(
+          map((result) => this.setAuthUser(result, current.username)),
+          catchError((error) => {
+            this.removeAuthUser();
+            return throwError(() => error);
+          }),
+          finalize(() => (this._refreshInFlight$ = null)),
+          shareReplay(1)
+        );
+    }
 
-    return this._http
-      .post<AuthUser>(
-        `${environment.apiUrl}/api/Authentication/RefreshToken`,
-        { refreshToken: user.refreshToken.token },
-        { headers, context: _context }
-      )
-      .pipe(tap(this.setAuthUser.bind(this)));
+    return this._refreshInFlight$;
   }
 
   forgotPassword(email: string, context?: HttpContext): Observable<unknown> {
     return this._http.post<unknown>(
-      `${environment.apiUrl}/api/Authentication/ForgotPasswordByEmail/${email}`,
+      `${this.authUrl}/ForgotPasswordByEmail/${encodeURIComponent(email)}`,
       {},
       { context }
     );
   }
 
-  confirmEmail(
-    token: string,
-    email: string,
-    context?: HttpContext
-  ): Observable<unknown> {
+  confirmEmail(token: string, email: string, context?: HttpContext): Observable<unknown> {
     return this._http.put<unknown>(
-      `${environment.apiUrl}/api/Authentication/ConfirmEmail`,
+      `${this.authUrl}/ConfirmEmail`,
       { token, email },
       { context }
     );
   }
 
-  sendEmailConfirmationLink(
-    email: string,
-    context?: HttpContext
-  ): Observable<unknown> {
+  sendEmailConfirmationLink(email: string, context?: HttpContext): Observable<unknown> {
     return this._http.post<unknown>(
-      `${environment.apiUrl}/api/Authentication/SendEmailConfirmationLink/${email}`,
+      `${this.authUrl}/SendEmailConfirmationLink/${encodeURIComponent(email)}`,
       {},
       { context }
     );
   }
 
-  login2FA(
-    userame: string,
-    code: string,
-    tokenProvider: 'Email' | 'Phone',
-    context?: HttpContext
-  ): Observable<AuthUser> {
-    return this._http
-      .post<AuthUser>(
-        `${environment.apiUrl}/api/Authentication/Login2FA`,
-        {
-          userName: userame,
-          code,
-          tokenProvider,
-          branchId: this._storage.getItem<Branch>('branch')?.id,
-        },
-        { context: context }
-      )
-      .pipe(
-        tap((response) => {
-          this.setAuthUser(response);
-        })
-      );
-  }
-
-  resendLoginOtp(
-    username: string,
-    isTwoFactorEnabled: boolean,
-    tokenProvider: 'Email' | 'Phone'
-  ): Observable<LoginOtpResponse> {
-    return this._http.post<LoginOtpResponse>(
-      `${environment.apiUrl}/api/Authentication/ResendLoginOtp`,
-      {
-        userName: username,
-        isTwoFactorEnabled,
-        tokenProvider,
-      }
-    );
-  }
-
   resetPassword(
-    body: {
-      userName: string;
-      token: string;
-      password?: string;
-      confirmPassword?: string;
-    },
+    body: { userName: string; token: string; password?: string; confirmPassword?: string },
     context?: HttpContext
-  ): Observable<string> {
-    return this._http.post<string>(
-      `${environment.apiUrl}/api/Authentication/ResetPassword`,
-      body,
+  ): Observable<unknown> {
+    const { userName, token, password } = body;
+    return this._http.post<unknown>(
+      `${this.authUrl}/ResetPassword`,
+      { userName, token, password },
       { context }
     );
   }
 
   changePassword(
-    body: {
-      oldPassword: string;
-      password: string;
-    },
+    body: { oldPassword: string; password: string },
     context?: HttpContext
-  ): Observable<string> {
-    return this._http.post<string>(
-      `${environment.apiUrl}/api/Authentication/ChangePassword`,
-      body,
-      { context }
-    );
+  ): Observable<unknown> {
+    return this._http.put<unknown>(`${this.authUrl}/ChangePassword`, body, { context });
   }
 
+  /** GET /api/Auth/Me (AccountDto: id, fullName, userName, email, emailConfirmed, roles). */
   getUser(context?: HttpContext): Observable<AccountDetail> {
-    return this._http.get<AccountDetail>(
-      `${environment.apiUrl}/api/Account/GetAccountByName`,
-      { context }
-    );
+    return this._http.get<AccountDetail>(`${this.authUrl}/Me`, { context });
   }
 
   updateUser(
-    body: {
-      fullName: string;
-      email: string | null;
-      twoFactorEnabled: boolean;
-    },
+    body: { fullName: string; email: string | null; twoFactorEnabled: boolean },
     context?: HttpContext
-  ): Observable<AccountDetail> {
-    return this._http.put<AccountDetail>(
-      `${environment.apiUrl}/api/Authentication/UpdateAccount`,
-      body,
-      { context }
-    );
-  }
-
-  setBranch(branch: Branch): void {
-    const updatedUser = { ...this.user()!, branch: branch };
-    this.setAuthUser(updatedUser);
+  ): Observable<unknown> {
+    return this._http.put<unknown>(`${this.authUrl}/UpdateProfile`, body, { context });
   }
 
   //#region Private Methods
-  private setAuthUser(user: AuthUser): void {
-    if (user) {
-      this._storage.setItem(this.AUTHENTICATED_USER_KEY, user);
-      this._storage.setItem('branch', user.branch);
-      this._user.set(user);
-    }
+  private setAuthUser(result: AuthenticationResult, fallbackUserName: string): AuthUser {
+    const claims = this.decodeToken(result.accessToken) ?? {};
+    const user: AuthUser = {
+      id: claims['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier'] ?? '',
+      username:
+        claims['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'] ??
+        result.userName ??
+        fallbackUserName,
+      fullName: claims['fullname'] ?? '',
+      accessToken: result.accessToken,
+      refreshToken: result.refreshToken,
+    };
+
+    this._storage.setItem(this.AUTHENTICATED_USER_KEY, user);
+    this._user.set(user);
+    return user;
   }
 
   private removeAuthUser(): void {
@@ -275,50 +262,41 @@ export class AuthService implements IAuthService {
     this._storage.removeItem(this.AUTHENTICATED_USER_KEY);
   }
 
-  private registerSilentRefreshUser(): void {
-    interval(30 * 60 * 1000)
+  private registerSilentRefresh(): void {
+    interval(SILENT_REFRESH_CHECK_MS)
       .pipe(
         takeUntilDestroyed(),
-        map(() => this.user()),
-        filter(Boolean),
-        filter((user) => {
-          const expStamp = this.decodeToken(user.accessToken.token)['exp'];
-
-          const willExpireWithin1Hour =
-            new Date().getTime() >
-            addHours(new Date(expStamp * 1000), -1).getTime();
-
-          return willExpireWithin1Hour;
+        map(() => this._user()),
+        filter((user): user is AuthUser => !!user),
+        filter((user) => this.msUntilExpiry(user.accessToken) < REFRESH_BEFORE_EXPIRY_MS),
+        switchMap(() => this.refreshUser().pipe(catchError(() => of(null)))),
+        tap((user) => {
+          if (!user) this._router.navigateByUrl('/');
         })
       )
-      .subscribe((tokens) =>
-        this.refreshUser(
-          tokens,
-          new HttpContext()
-            .set(ENABLE_ERROR_ALERT, false)
-            .set(SKIP_LOADING, true)
-        )
-          .pipe(map((result) => result))
-          .subscribe()
-      );
+      .subscribe();
   }
 
-  private decodeToken(token?: string) {
-    if (token) {
-      const base64Url = token.split('.')[1];
-      const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-      const jsonPayload = decodeURIComponent(
+  /** Số ms còn lại trước khi token hết hạn; token hỏng coi như đã hết hạn. */
+  private msUntilExpiry(token: string): number {
+    const exp = this.decodeToken(token)?.['exp'];
+    return typeof exp === 'number' ? exp * 1000 - Date.now() : -1;
+  }
+
+  private decodeToken(token?: string): Record<string, any> | null {
+    if (!token) return null;
+    try {
+      const base64 = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+      const json = decodeURIComponent(
         atob(base64)
           .split('')
-          .map((c) => {
-            return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
-          })
+          .map((c) => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
           .join('')
       );
-
-      return JSON.parse(jsonPayload);
+      return JSON.parse(json);
+    } catch {
+      return null;
     }
-    return null;
   }
   //#endregion
 }

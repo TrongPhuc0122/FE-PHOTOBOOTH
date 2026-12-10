@@ -9,7 +9,6 @@ import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatIconModule } from "@angular/material/icon";
 import { MatInputModule } from "@angular/material/input";
 import { ValidationMessages, SelectSearchComponent } from "@next/d-mat-component";
-import { SelectOptions } from "../utils/select-options";
 import { MatSelectModule } from "@angular/material/select";
 import { PhototakBranchService } from "../services/phototak-branch.service";
 import { signal } from "@angular/core";
@@ -109,7 +108,6 @@ import { map } from "rxjs";
 export class PhototakBoothForm {
     private _service = inject(PhototakBoothService);
     private _matDialogRef = inject(MatDialogRef<PhototakBoothForm>);
-    readonly selectOptions = inject(SelectOptions);
     private _branchService = inject(PhototakBranchService);
     readonly branchOptions = signal<IOption[]>([]);
     readonly sourceValue: Booth | null;

@@ -2,7 +2,7 @@ import { Injectable } from "@angular/core";
 import { PhototakPagingService } from "./phototak-paging.service";
 import { ParamKey } from "../models/shared/param-key";
 import { Topic, TopicOptions } from "../models/phototak/topic";
-import { PHOTOTAK_API_URL } from "../utils/phototak-constant";
+import { environment } from '../../environments/environment.development';
 import { LayoutType } from "@next.client/shared";
 import { HttpContext } from "@angular/common/http";
 import { Observable } from "rxjs";
@@ -13,7 +13,7 @@ import { Observable } from "rxjs";
 })
 export class PhototakTopicService extends PhototakPagingService<Topic, ParamKey>{
     constructor(){
-        super(`${PHOTOTAK_API_URL}/api/Topics`);
+        super(`${environment.apiUrl}/api/Topics`);
     }
 
     fetchOptions(context?: HttpContext):  Observable<TopicOptions[]>{

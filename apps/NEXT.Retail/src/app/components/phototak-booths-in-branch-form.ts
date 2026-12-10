@@ -5,7 +5,7 @@ import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { MatTableDataSource } from '@angular/material/table';
 import { DColumn, DTableModule } from '@next.client/d-mat-kit';
 import { Booth } from '../models/phototak/booth';
-import { PHOTOTAK_API_URL } from '../utils/phototak-constant';
+import { environment } from '../../environments/environment.development';
 import { Status } from '@next.client/shared';
 import { CommonModule } from '@angular/common';
 
@@ -88,7 +88,7 @@ export class BoothsInBranchTable implements OnInit {
     private readonly _http = inject(HttpClient);
     private readonly _destroyRef = inject(DestroyRef);
 
-    private readonly _boothsUrl = `${PHOTOTAK_API_URL}/api/Booths`;
+    private readonly _boothsUrl = `${environment.apiUrl}/api/Booths`;
 
     readonly columns: DColumn<Booth>[] = [
         { name: 'boothName', header: 'Booth' },

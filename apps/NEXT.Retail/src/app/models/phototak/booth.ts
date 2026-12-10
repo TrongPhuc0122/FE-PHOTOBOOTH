@@ -22,6 +22,7 @@ export type BoothBasicInfor = {
 }
 
 export type BoothError = {
+    errorId: number;
     errorCode: string;
     cause: string;
     solution?: string;

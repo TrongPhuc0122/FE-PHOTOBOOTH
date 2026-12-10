@@ -8,7 +8,6 @@ import { MatInputModule } from "@angular/material/input";
 import { MatSelectModule } from "@angular/material/select";
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from "@angular/forms";
 import { SelectSearchComponent, ValidationMessages } from "@next/d-mat-component";
-import { SelectOptions } from "../utils/select-options";
 import { PhototakBranchService } from "../services/phototak-branch.service";
 import { IOption, LayoutType } from "@next.client/shared";
 import { map } from "rxjs";
@@ -108,7 +107,6 @@ type ImageField = 'subject' | 'background' | 'overlay';
 export class PhototakFrameForm {
     private _service = inject(PhototakFrameService);
     private _matDialogRef = inject(MatDialogRef<PhototakFrameForm>);
-    readonly selectOptions = inject(SelectOptions);
     private _branchService = inject(PhototakBranchService);
     private _topicService = inject(PhototakTopicService);
     readonly branchOptions = signal<IOption[]>([]);

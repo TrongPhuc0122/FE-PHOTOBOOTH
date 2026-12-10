@@ -1,0 +1,32 @@
+{
+  "run": {
+    "command": "nx build NEXT.Retail --configuration=development --skip-nx-cache",
+    "startTime": "2026-12-09T08:18:39.827Z",
+    "endTime": "2026-12-09T08:19:14.117Z",
+    "inner": false
+  },
+  "tasks": [
+    {
+      "taskId": "d-mat-component:build:development",
+      "target": "build",
+      "projectName": "d-mat-component",
+      "hash": "5596416027168647898",
+      "startTime": "2026-12-09T08:18:39.839Z",
+      "endTime": "2026-12-09T08:18:44.605Z",
+      "params": "",
+      "cacheStatus": "cache-miss",
+      "status": 0
+    },
+    {
+      "taskId": "NEXT.Retail:build:development",
+      "target": "build",
+      "projectName": "NEXT.Retail",
+      "hash": "2760736146027761560",
+      "startTime": "2026-12-09T08:18:44.619Z",
+      "endTime": "2026-12-09T08:19:14.106Z",
+      "params": "",
+      "cacheStatus": "cache-miss",
+      "status": 0
+    }
+  ]
+}

@@ -8,7 +8,6 @@ import { MatInputModule } from "@angular/material/input";
 import { MatSelectModule } from "@angular/material/select";
 import { SelectSearchComponent, ValidationMessages } from "@next/d-mat-component";
 import { PhototakVoucherService } from "../services/phototak-voucher";
-import { SelectOptions } from "../utils/select-options";
 import { PhototakBranchService } from "../services/phototak-branch.service";
 import { IOption } from "@next.client/shared";
 import { Voucher } from "../models/phototak/voucher";
@@ -126,7 +125,6 @@ import { map } from "rxjs";
 export class PhototakVoucherForm {
     private _serivce = inject(PhototakVoucherService);
     private _matDialogRef = inject(MatDialogRef<PhototakVoucherForm>);
-    readonly selectOptions = inject(SelectOptions);
     private _branchService = inject(PhototakBranchService);
     readonly branchOptions = signal<IOption[]>([]);
     readonly sourceValue: Voucher | null;

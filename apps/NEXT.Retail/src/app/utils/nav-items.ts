@@ -15,19 +15,11 @@ export const navItems = [
   {
     label: $localize`:@@shared.label.management:Quản lý`,
     icon: 'admin_panel_settings',
-    authOptions: {
-      permissions: ['SettingAccount'],
-    },
     children: [
       {
         label: $localize`:@@shared.label.account:Tài khoản`,
         icon: 'account_circle',
         routerLink: '/account/list',
-      },
-      {
-        label: $localize`:@@nav.label.rolesPermissions:Phân quyền`,
-        icon: 'security',
-        routerLink: '/account/roles-permissions',
       },
     ],
   },
@@ -59,7 +51,7 @@ export const navItems = [
   },
   {
     label: $localize`:@@shared.label.setting:Setting`,
-    icon: 'setting',
+    icon: 'settings',
     children: [
       {
         label: $localize`:@@nav.label.topic:Topic`,
@@ -73,9 +65,19 @@ export const navItems = [
       },
       {
         label: $localize`:@@nav.label.setting:Setting`,
-        icon: 'setting',
+        icon: 'tune',
         routerLink: '/setting/setting',
       },
+      {
+        label: $localize`:@@nav.label.settingHistory:Lịch sử cấu hình`,
+        icon: 'history',
+        routerLink: '/setting/history',
+      },
     ],
+  },
+  {
+    label: $localize`:@@nav.label.payment:Thanh toán`,
+    icon: 'payments',
+    routerLink: '/payment',
   },
 ];

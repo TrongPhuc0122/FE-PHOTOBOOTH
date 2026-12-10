@@ -18860,7 +18860,7 @@
       },
       {
         "source": "NEXT.Retail",
-        "target": "npm:@angular/cdk",
+        "target": "npm:rxjs",
         "type": "static"
       },
       {
@@ -18870,32 +18870,17 @@
       },
       {
         "source": "NEXT.Retail",
-        "target": "npm:echarts",
-        "type": "static"
-      },
-      {
-        "source": "NEXT.Retail",
-        "target": "npm:rxjs",
-        "type": "static"
-      },
-      {
-        "source": "NEXT.Retail",
         "target": "npm:date-fns",
         "type": "static"
       },
       {
         "source": "NEXT.Retail",
-        "target": "npm:ngx-print",
+        "target": "npm:@angular/cdk",
         "type": "static"
       },
       {
         "source": "NEXT.Retail",
-        "target": "npm:@angular/animations",
-        "type": "static"
-      },
-      {
-        "source": "NEXT.Retail",
-        "target": "npm:file-saver",
+        "target": "npm:echarts",
         "type": "static"
       },
       {
@@ -44312,5 +44297,5 @@
   },
   "version": "6.0",
   "errors": [],
-  "computedAt": 1793350559916
+  "computedAt": 1796877066039
 }

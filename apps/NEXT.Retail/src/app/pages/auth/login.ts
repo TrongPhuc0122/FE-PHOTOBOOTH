@@ -16,7 +16,7 @@ import { MatInputModule } from '@angular/material/input';
 import { AuthService } from '../../services/auth.service';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { ValidationMessages } from '@next/d-mat-component';
-import { HttpContext } from '@angular/common/http';
+import { HttpContext, HttpErrorResponse } from '@angular/common/http';
 import { ENABLE_ERROR_ALERT } from '@next.client/shared';
 
 @Component({
@@ -263,23 +263,27 @@ export class Login {
           new HttpContext().set(ENABLE_ERROR_ALERT, false)
         )
         .subscribe({
-          next: () => {
+          next: (outcome) => {
+            // 2FA: AuthService đã chuyển sang trang nhập OTP
+            if (outcome !== 'authenticated') return;
+
             const redirectUrl =
-              this._route.snapshot.params['returnUrl'] || '/dashboard';
-            if (redirectUrl) this._router.navigateByUrl(redirectUrl);
+              this._route.snapshot.queryParams['returnUrl'] || '/dashboard';
+            this._router.navigateByUrl(redirectUrl);
           },
-          error: (error) => {
-            if ((error.title = 'Unauthorized')) {
+          error: (error: HttpErrorResponse) => {
+            if (error.status === 0) {
+              this.errorMessage.set(
+                $localize`:@@login.message.server:Máy chủ không hoạt động. Vui lòng thử lại sau!`
+              );
+            } else if (error.status === 400 || error.status === 401) {
               this.errorMessage.set(
                 $localize`:@@login.message.unauthorized:Tài khoản hoặc mật khẩu không đúng. Vui lòng thử lại!`
               );
-            } else if (error.message) {
+            } else {
               this.errorMessage.set(
-                error.message === 'Failed to fetch' ||
-                  error.message ===
-                    'NetworkError when attempting to fetch resource.'
-                  ? $localize`:@@login.message.server:Máy chủ không hoạt động. Vui lòng thử lại sau!`
-                  : error.message
+                error.error?.message ||
+                  $localize`:@@login.message.server:Máy chủ không hoạt động. Vui lòng thử lại sau!`
               );
             }
           },

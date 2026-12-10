@@ -1,32 +1,41 @@
-import { Branch } from '../company/branch';
+/** RoleDto của backend Photobooth. */
+export type Role = {
+  id: string;
+  name: string;
+  description?: string | null;
+};
 
+/** AccountDto của backend Photobooth (GET /api/Accounts, GET /api/Auth/Me). */
 export type Account = {
   id: string;
   userName: string;
   fullName: string;
-  twoFactorEnabled: boolean;
-  emailConfirmed: boolean;
-  groups: GroupRole[];
-  branches: Branch[];
-};
-
-export interface AccountDetail extends Omit<Account, 'groups' | 'branches'> {
   email: string | null;
-  groups: Role[];
-  groupIds: string[];
-}
-
-export type GroupRole = {
-  id: string;
-  name: string;
-  description: string;
-  users?: Account[];
-  roles: Role[];
+  emailConfirmed: boolean;
+  /** Backend chưa trả trường này; form hồ sơ coi như tắt nếu thiếu. */
+  twoFactorEnabled?: boolean;
+  roles?: Role[] | null;
 };
 
-export type Role = {
-  id: string;
-  name: string;
-  description: string;
-  module: string;
+export type AccountDetail = Account;
+
+/** Body của POST /api/Accounts (CreateAccountDto). */
+export type CreateAccount = {
+  userName: string;
+  fullName: string;
+  email: string | null;
+  password: string;
+  roleIds: string[];
 };
+
+/**
+ * Backend chưa có endpoint liệt kê vai trò; đây là vai trò được seed sẵn (SeedData.AdminRoleId).
+ * Thêm vai trò mới ở backend thì bổ sung vào đây.
+ */
+export const KNOWN_ROLES: Role[] = [
+  {
+    id: '11111111-1111-1111-1111-111111111111',
+    name: 'Admin',
+    description: 'Toàn quyền hệ thống',
+  },
+];
