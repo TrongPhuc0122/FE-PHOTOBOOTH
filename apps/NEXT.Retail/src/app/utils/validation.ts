@@ -26,6 +26,14 @@ export const VALIDATION: ValidationToken[] = [
     errorMessage: $localize`:@@validation.message.invalidCompared:không khớp với mật khẩu!`,
   },
   {
+    error: 'digitsOnly',
+    errorMessage: $localize`:@@validation.message.digitsOnly:chỉ được gồm chữ số (0-9).`,
+  },
+  {
+    error: 'max',
+    errorMessage: $localize`:@@validation.message.max:vượt quá giá trị cho phép!`,
+  },
+  {
     error: 'invalidLocation',
     errorMessage: $localize`:@@validation.message.invalid:không hợp lệ!`,
   },

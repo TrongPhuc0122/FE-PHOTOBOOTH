@@ -66,7 +66,7 @@ export class FrameTab implements AfterViewInit{
         { name: 'preview', header: 'Ảnh', dataAccessor: () => '',},
         { name: 'framename', header: 'Frame', dataAccessor: (row) => row.frameName },
         { name: 'branchCode', header: 'Chi nhánh', dataAccessor: (row) => row.branchCode ?? '_'},
-        { name: 'createAt', header: 'Ngày tạo', dataAccessor: (row) => row.createAt},
+        { name: 'createAt', header: 'Ngày tạo', dataAccessor: (row) => row.createdAt ?? row.createAt ?? '-'},
     ];
 
     ngAfterViewInit(): void {

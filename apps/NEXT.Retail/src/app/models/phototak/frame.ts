@@ -15,7 +15,10 @@ export type Frame = {
     subject: string;
     background: string;
     overlay: string;
-    createAt: string;
+    /** FrameDto.CreatedAt. */
+    createdAt?: string;
+    /** @deprecated tên cũ, backend trả createdAt. */
+    createAt?: string;
 }
 
 export type FrameOptions = {

@@ -33,7 +33,7 @@ export type DailyRevenuePoint = {
 export type MonthlyRevenue = {
     dataPoints: MonthlyRevenuePoint[];
     total6Months: number;
-    averagePermonth: number;
+    averagePerMonth: number;
     currentMonthRevenue: number;
     compareWithLastMonth: number;
 }
@@ -74,15 +74,19 @@ export type BoothInfor = {
 }
 
 export type CustomRevenue = {
+    /** Tên DashBoardGranularity BE đã dùng: Hour | Day | Week | Month | Quarter | Year */
     granularity: string;
     dataPoints: CustomRevenuePoint[];
     totalRevenue: number;
     transactionCount: number;
-    averagePerPoint: number;
+    averagePerPeriod: number;
 }
 
 export type CustomRevenuePoint = {
     label: string;
+    /** Khoảng thời gian của điểm (giờ VN), nửa mở [start, end) */
+    start: string;
+    end: string;
     finalPrice: number;
     transactionCount: number;
 }

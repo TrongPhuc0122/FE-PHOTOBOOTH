@@ -405,7 +405,8 @@ export class UserForm {
       fullName: account.fullName,
 
       email: account.email || null,
-      twoFactorEnabled: account.twoFactorEnabled ?? false,
+      // /Me chưa trả twoFactorEnabled: lấy từ phiên đăng nhập, tránh lưu hồ sơ làm tắt 2FA
+      twoFactorEnabled: account.twoFactorEnabled ?? this._service.user()?.twoFactorEnabled ?? false,
     });
 
     this.isEmailConfirmed.set(account.emailConfirmed);

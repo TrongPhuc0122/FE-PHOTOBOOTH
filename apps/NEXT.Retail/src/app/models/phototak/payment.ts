@@ -5,6 +5,7 @@ export enum PaymentStatus {
   Paid = 3,
   Failed = 4,
   Expired = 5,
+  Cancelled = 6,
 }
 
 export const PAYMENT_STATUS_LABEL: Record<PaymentStatus, string> = {
@@ -13,6 +14,7 @@ export const PAYMENT_STATUS_LABEL: Record<PaymentStatus, string> = {
   [PaymentStatus.Paid]: 'Đã thanh toán',
   [PaymentStatus.Failed]: 'Thất bại',
   [PaymentStatus.Expired]: 'Hết hạn',
+  [PaymentStatus.Cancelled]: 'Đã huỷ',
 };
 
 /** PaymentFEDto (GET /api/Payment). Ngày dạng "dd/MM/yyyy HH:mm:ss". */

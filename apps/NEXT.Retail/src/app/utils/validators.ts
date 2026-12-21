@@ -11,3 +11,12 @@ export const confirmationPasswordValidator = (
     return null;
   };
 };
+
+/** Độ dài tối đa của mã voucher (Shared/Constants/VoucherCodeFormat.cs ở backend). */
+export const VOUCHER_CODE_MAX_LENGTH = 20;
+
+/** Mã voucher chỉ gồm chữ số (giữ kiểu chuỗi để không mất số 0 ở đầu). */
+export const voucherCodeValidator: ValidatorFn = (control: AbstractControl) => {
+  const value = `${control.value ?? ''}`;
+  return !value || /^[0-9]+$/.test(value) ? null : { digitsOnly: true };
+};

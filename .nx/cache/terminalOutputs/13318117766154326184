@@ -1,0 +1,28 @@
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[33m❯[39m Building...
+Browserslist: browsers data (caniuse-lite) is 14 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+[32m✔[39m Building...
+[37mApplication bundle generation failed. [7.115 seconds][39m
+[37m[39m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2345: Argument of type '{ branchCode: any; voucherCode: string; discountPercent: number; purpose: string; startDate: string | undefined; endDate: string | undefined; usageLimit: number | undefined; creator: string; }' is not assignable to parameter of type '{ branchCode?: string | undefined; voucherCode: string; discountPercent: number; purpose: string; startDate: string; endDate?: string | undefined; usageLimit?: number | undefined; creator: string; }'.[39m[22m
+[1m[31m  Types of property 'startDate' are incompatible.[39m[22m
+[1m[31m    Type 'string | undefined' is not assignable to type 'string'.[39m[22m
+[1m[31m      Type 'undefined' is not assignable to type 'string'.[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m    apps/NEXT.Retail/src/app/components/phototak-voucher-form.ts:215:77:[39m[22m
+[1m[31m[37m      215 │ ...vce.updateVoucher(this.sourceValue!.infor.voucherId, [32mrequestBody[37m)[39m[22m
+[1m[31m          ╵                                                         [32m~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2345: Argument of type '{ branchCode: any; voucherCode: string; discountPercent: number; purpose: string; startDate: string | undefined; endDate: string | undefined; usageLimit: number | undefined; creator: string; }' is not assignable to parameter of type '{ branchCode?: string | undefined; voucherCode: string; discountPercent: number; purpose: string; startDate: string; endDate?: string | undefined; usageLimit?: number | undefined; creator: string; }'.[39m[22m
+[1m[31m  Types of property 'startDate' are incompatible.[39m[22m
+[1m[31m    Type 'string | undefined' is not assignable to type 'string'.[39m[22m
+[1m[31m      Type 'undefined' is not assignable to type 'string'.[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m    apps/NEXT.Retail/src/app/components/phototak-voucher-form.ts:216:42:[39m[22m
+[1m[31m[37m      216 │             : this._serivce.createVoucher([32mrequestBody[37m);[39m[22m
+[1m[31m          ╵                                           [32m~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m

@@ -2,7 +2,7 @@ import { HttpClient, HttpContext } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { map, Observable } from 'rxjs';
 import { PageResult } from '@next.client/shared';
-import { environment } from '../../environments/environment.development';
+import { environment } from '../../environments/environment';
 import { Payment, PaymentStatus } from '../models/phototak/payment';
 import { ListQuery, toHttpParams, toPageResult } from './account.service';
 

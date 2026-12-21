@@ -1,7 +1,7 @@
-export const environment = {
-  production: false,
-  appName: 'Photobooth',
-  // Backend Photobooth (photobooth-backend-main). Ở bản production giá trị này
-  // bị ghi đè bởi API_URL trong public/config.json lúc khởi động.
+/**
+ * Backend dev (chạy local). Chỉ được dùng khi environment.ts để trống PUBLIC_API_URL
+ * và config.json không khai báo API_URL. Mọi nơi trong app import từ './environment', không import file này.
+ */
+export const devEnvironment = {
   apiUrl: 'http://localhost:5092',
 };

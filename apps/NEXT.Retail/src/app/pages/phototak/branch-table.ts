@@ -1,3 +1,5 @@
+import { AuthorizeDirective } from '@next.client/shared';
+import { Permissions } from '../../utils/permissions';
 import { CommonModule } from "@angular/common";
 import { AfterViewInit, Component, computed, DestroyRef, inject, signal, viewChild } from "@angular/core";
 import { PhototakBranchService } from "../../services/phototak-branch.service";
@@ -16,7 +18,6 @@ import { MatIconModule } from "@angular/material/icon";
 import { MatButtonModule } from "@angular/material/button";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatInputModule } from "@angular/material/input";
-import { SummaryStripComponent } from "../../components/summery";
 import { TableSearchBarComponent } from "@next.client/shared";
 import { MatSelectModule } from "@angular/material/select";
 import { MatMenuModule } from "@angular/material/menu";
@@ -29,10 +30,10 @@ import { ActivatedRoute } from "@angular/router";
 @Component({
     selector: 'branch',
     imports: [
+        AuthorizeDirective,
         ServerDatePipe,
 BoothsInBranchTable,
         TableSearchBarComponent,
-        SummaryStripComponent,
         CommonModule,
         DTableModule,
         MatCheckboxModule,
@@ -63,7 +64,7 @@ BoothsInBranchTable,
                             (toggled)="setDisplayedColumnsNames($event)"
                         ></table-column-toggler>
 
-                        <button mat-flat-button (click)="openBranchDialog()" aria-label="Add branch">
+                        <button *authBy="P.BranchWrite" mat-flat-button (click)="openBranchDialog()" aria-label="Add branch">
                             <mat-icon>add</mat-icon>
                             <span class="hidden sm:inline-block">Thêm chi nhánh</span>
                         </button>
@@ -105,7 +106,7 @@ BoothsInBranchTable,
 
                 <ng-container *dCellDef="'status'; let branch">
                     <span
-                        class="rounded-lg px-2 py-1 text-xs font-medium"
+                        class="whitespace-nowrap rounded-lg px-2 py-1 text-xs font-medium"
                         [ngClass]="{
                             'bg-green-50 text-green-700': (branch.status ?? Status.OFFLINE) === Status.ONLINE,
                             'bg-red-50 text-red-700': (branch.status ?? Status.OFFLINE) === Status.ERROR,
@@ -220,7 +221,7 @@ BoothsInBranchTable,
 
                                     <!-- Action -->
                                     <div class="mt-4 flex justify-end gap-4">
-                                        <button
+                                        <button *authBy="P.BranchWrite"
                                             mat-button
                                             class="!text-[#003EBE]"
                                             (click)="openBranchDialog(branch)"
@@ -229,7 +230,7 @@ BoothsInBranchTable,
                                             Sửa
                                         </button>
 
-                                        <button
+                                        <button *authBy="P.BranchDelete"
                                             mat-button
                                             class="!text-red-600"
                                             (click)="deleteBranch(branch.infor.id, $event)"
@@ -268,6 +269,7 @@ BoothsInBranchTable,
     ],
 })
 export class BranchTable implements AfterViewInit {
+    readonly P = Permissions;
     private readonly _branchService = inject(PhototakBranchService);
     private readonly _destroyRef = inject(DestroyRef);
     private readonly _route = inject(ActivatedRoute);

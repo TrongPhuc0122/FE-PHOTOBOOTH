@@ -5,7 +5,7 @@ import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { MatTableDataSource } from '@angular/material/table';
 import { DColumn, DTableModule } from '@next.client/d-mat-kit';
 import { Booth } from '../models/phototak/booth';
-import { environment } from '../../environments/environment.development';
+import { environment } from '../../environments/environment';
 import { Status } from '@next.client/shared';
 import { CommonModule } from '@angular/common';
 
@@ -59,7 +59,7 @@ interface RawPagedResult<T> {
 
                 <ng-container *dCellDef="'status'; let booth">
                     <span
-                        class="rounded-lg px-2 py-1 text-xs font-medium"
+                        class="whitespace-nowrap rounded-lg px-2 py-1 text-xs font-medium"
                         [ngClass]="{
                             'bg-green-50 text-green-700': (booth.status ?? Status.OFFLINE) === Status.ONLINE,
                             'bg-red-50 text-red-700': (booth.status ?? Status.OFFLINE) === Status.ERROR,

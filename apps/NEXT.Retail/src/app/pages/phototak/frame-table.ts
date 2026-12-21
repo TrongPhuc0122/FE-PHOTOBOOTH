@@ -1,3 +1,5 @@
+import { AuthorizeDirective } from '@next.client/shared';
+import { Permissions } from '../../utils/permissions';
 import { AfterViewInit, Component, computed, DestroyRef, inject, signal, viewChild } from "@angular/core";
 
 import { CommonModule } from "@angular/common";
@@ -11,9 +13,7 @@ import { MatSort, MatSortModule, Sort } from "@angular/material/sort";
 import { MatButtonModule } from "@angular/material/button";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { ReactiveFormsModule } from "@angular/forms";
-import { SelectSearchComponent, ValidationMessages } from "@next/d-mat-component";
 import { LayoutType, TableColumnTogglerComponent, TableSearchBarComponent } from "@next.client/shared";
-import { SummaryStripComponent } from "../../components/summery";
 import { PhototakFrameService } from "../../services/phototak-frame.service";
 import { MatTableDataSource } from "@angular/material/table";
 import { Frame } from "../../models/phototak/frame";
@@ -23,10 +23,12 @@ import { PhototakFrameForm } from "../../components/phototak-frame-form";
 import { filter, take } from "rxjs";
 import { MatCheckboxModule } from "@angular/material/checkbox";
 import { MatMenuModule } from "@angular/material/menu";
+import { MatTooltipModule } from "@angular/material/tooltip";
 
 @Component({
     selector: 'frame',
     imports: [
+        AuthorizeDirective,
         CommonModule,
         DTableModule,
         MatDialogModule,
@@ -37,14 +39,12 @@ import { MatMenuModule } from "@angular/material/menu";
         MatInputModule,
         MatPaginatorModule,
         MatMenuModule,
+        MatTooltipModule,
         MatSelectModule,
         MatSortModule,
         ReactiveFormsModule,
-        SelectSearchComponent,
-        SummaryStripComponent,
         TableColumnTogglerComponent,
         TableSearchBarComponent,
-        ValidationMessages,
     ],
     template: `
         <section class="flex flex-col gap-2 mb-2">
@@ -62,7 +62,7 @@ import { MatMenuModule } from "@angular/material/menu";
                             (toggled)="setDisplayedColumnsNames($event)"
                         ></table-column-toggler>
 
-                        <button mat-flat-button (click)="openFrameDialog()" aria-label="Add branch">
+                        <button *authBy="P.FrameWrite" mat-flat-button (click)="openFrameDialog()" aria-label="Add branch">
                             <mat-icon>add</mat-icon>
                             <span class="hidden sm:inline-block">Thêm frame</span>
                         </button>
@@ -90,13 +90,28 @@ import { MatMenuModule } from "@angular/material/menu";
                 </ng-container>
 
                 <ng-container *dCellDef="'topicName'; let frame">
-                    {{ getTopicNames(frame) }}
+                    <div class="topic-chips">
+                        @for (topic of visibleTopics(frame, 2); track topic.topicId) {
+                            <span class="topic-chip" [attr.data-layout]="topic.layoutType" [matTooltip]="layoutToText(topic.layoutType)">
+                                <span class="topic-dot"></span>{{ topic.topicName }}
+                            </span>
+                        } @empty {
+                            <span class="text-[var(--mat-sys-outline)]">-</span>
+                        }
+                        @if (hiddenTopicCount(frame, 2) > 0) {
+                            <span
+                                class="topic-chip topic-more"
+                                [matTooltip]="hiddenTopicNames(frame, 2)"
+                                matTooltipClass="whitespace-pre-line"
+                            >+{{ hiddenTopicCount(frame, 2) }}</span>
+                        }
+                    </div>
                 </ng-container>
 
                 <ng-container *dCellDef="'layoutType'; let frame">
                     <span
                         *ngFor="let layoutType of getUniqueLayouts(frame)"
-                        class="mr-1 rounded-lg px-2 py-1 text-xs font-medium"
+                        class="whitespace-nowrap mr-1 rounded-lg px-2 py-1 text-xs font-medium"
                         [ngClass]="{
                             'bg-blue-50 text-blue-700': layoutType === layout.FourCut,
                             'bg-purple-50 text-purple-700': layoutType === layout.EightCut,
@@ -163,18 +178,45 @@ import { MatMenuModule } from "@angular/material/menu";
                                     <span class="w-32 shrink-0 text-[var(--mat-sys-outline)]">
                                         Chủ đề:
                                     </span>
-                                    <span class="font-medium text-[#003EBE]">
-                                        {{ frame.topicName ?? '-' }}
-                                    </span>
+                                    <div class="topic-chips">
+                                    @for (topic of visibleTopics(frame, 99); track topic.topicId) {
+                                        <span class="topic-chip" [attr.data-layout]="topic.layoutType" [matTooltip]="layoutToText(topic.layoutType)">
+                                            <span class="topic-dot"></span>{{ topic.topicName }}
+                                        </span>
+                                    } @empty {
+                                        <span class="text-[var(--mat-sys-outline)]">-</span>
+                                    }
+                                    @if (hiddenTopicCount(frame, 99) > 0) {
+                                        <span
+                                            class="topic-chip topic-more"
+                                            [matTooltip]="hiddenTopicNames(frame, 99)"
+                                            matTooltipClass="whitespace-pre-line"
+                                        >+{{ hiddenTopicCount(frame, 99) }}</span>
+                                    }
+                                </div>
                                 </div>
 
                                 <div class="flex py-2.5">
                                     <span class="w-32 shrink-0 text-[var(--mat-sys-outline)]">
                                         Bố cục:
                                     </span>
-                                    <span class="font-medium">
-                                        {{ layoutToText(frame.layoutType) }}
-                                    </span>
+                                    <!-- Cùng kiểu badge với cột "Bố cục" của bảng -->
+                                    <div class="flex flex-wrap items-center gap-1">
+                                        @for (layoutType of getUniqueLayouts(frame); track layoutType) {
+                                            <span
+                                                class="whitespace-nowrap rounded-lg px-2 py-1 text-xs font-medium"
+                                                [ngClass]="{
+                                                    'bg-blue-50 text-blue-700': layoutType === layout.FourCut,
+                                                    'bg-purple-50 text-purple-700': layoutType === layout.EightCut,
+                                                    'bg-teal-50 text-teal-700': layoutType === layout.MultiCut
+                                                }"
+                                            >
+                                                {{ layoutToText(layoutType) }}
+                                            </span>
+                                        } @empty {
+                                            <span class="text-[var(--mat-sys-outline)]">-</span>
+                                        }
+                                    </div>
                                 </div>
 
                                 <div class="flex py-2.5">
@@ -190,7 +232,7 @@ import { MatMenuModule } from "@angular/material/menu";
 
                             <!-- Cột phải: actions -->
                             <div class="flex flex-col justify-start gap-2">
-                                <button
+                                <button *authBy="P.FrameWrite"
                                     mat-button
                                     class="!text-[#003EBE]"
                                     (click)="openFrameDialog(frame)"
@@ -199,7 +241,7 @@ import { MatMenuModule } from "@angular/material/menu";
                                     Sửa
                                 </button>
 
-                                <button
+                                <button *authBy="P.FrameDelete"
                                     mat-button
                                     class="!text-red-600"
                                     (click)="deleteFrame(frame.frameId, $event)"
@@ -227,9 +269,51 @@ import { MatMenuModule } from "@angular/material/menu";
         :host {
             @apply p-2 !pt-1 sm:p-4;
         }
+
+        /* Cột "Chủ đề": chip gọn, màu chấm theo bố cục (giống cột Bố cục) */
+        .topic-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            max-width: 280px;
+            padding: 4px 0;
+        }
+        .topic-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            max-width: 160px;
+            padding: 2px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--mat-sys-outline-variant);
+            background: var(--mat-sys-surface-container-low);
+            font-size: 12px;
+            line-height: 18px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .topic-dot {
+            flex: none;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--mat-sys-outline);
+        }
+        .topic-chip[data-layout='1'] .topic-dot { background: #1d4ed8; }
+        .topic-chip[data-layout='2'] .topic-dot { background: #7e22ce; }
+        .topic-chip[data-layout='3'] .topic-dot { background: #0f766e; }
+        .topic-more {
+            cursor: default;
+            font-weight: 500;
+            color: var(--mat-sys-primary);
+            background: var(--mat-sys-primary-container);
+            border-color: transparent;
+        }
     `,
 })
 export class FrameTable implements AfterViewInit{
+    readonly P = Permissions;
     private readonly _frameService = inject(PhototakFrameService);
     private readonly _destroyRef = inject(DestroyRef);
     readonly _dialog = inject(MatDialog);
@@ -389,17 +473,34 @@ export class FrameTable implements AfterViewInit{
         }
     }
 
+    /** Cột chủ đề: chỉ hiện vài chip đầu (sắp theo tên), phần còn lại gom vào "+N" có tooltip. */
+    private sortedTopics(frame: Frame) {
+        return [...(frame.topics ?? [])].sort((a, b) => a.topicName.localeCompare(b.topicName, 'vi'));
+    }
+
+    visibleTopics(frame: Frame, max: number) {
+        return this.sortedTopics(frame).slice(0, max);
+    }
+
+    hiddenTopicCount(frame: Frame, max: number): number {
+        return Math.max(0, (frame.topics?.length ?? 0) - max);
+    }
+
+    hiddenTopicNames(frame: Frame, max: number): string {
+        return this.sortedTopics(frame).slice(max).map((t) => `• ${t.topicName} (${this.layoutToText(t.layoutType)})`).join('\n');
+    }
+
     getTopicNames(frame: Frame): string {
         return frame.topics?.length ? frame.topics.map(t => t.topicName).join(', ') : '-';
     }
 
     getLayoutTexts(frame: Frame): string {
-        return frame.topics?.length
-            ? frame.topics.map(t => this.layoutToText(t.layoutType)).join(', ')
-            : '-';
+        const layouts = this.getUniqueLayouts(frame);
+        return layouts.length ? layouts.map(l => this.layoutToText(l)).join(', ') : '-';
     }
 
+    /** Bố cục không trùng, theo thứ tự 4-cut → 8-cut → multi-cut (dùng chung cho cột và dòng mở rộng). */
     getUniqueLayouts(frame: Frame): LayoutType[] {
-        return Array.from(new Set(frame.topics?.map(t => t.layoutType) ?? []));
+        return Array.from(new Set(frame.topics?.map(t => t.layoutType) ?? [])).sort((a, b) => a - b);
     }
 }

@@ -1,3 +1,5 @@
+import { AuthorizeDirective } from '@next.client/shared';
+import { Permissions } from '../../utils/permissions';
 import { AfterViewInit, Component, DestroyRef, inject, signal, viewChild, computed } from "@angular/core";
 import { PhototakVoucherService } from "../../services/phototak-voucher";
 import { MatDialog, MatDialogModule } from "@angular/material/dialog";
@@ -11,7 +13,6 @@ import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { ParamKey } from "../../models/shared/param-key";
 import { PhototakVoucherForm } from "../../components/phototak-voucher-form";
 import { filter, take } from "rxjs";
-import { SummaryStripComponent } from "../../components/summery";
 import { CommonModule } from "@angular/common";
 import { MatInputModule } from "@angular/material/input";
 import { MatSelectModule } from "@angular/material/select";
@@ -19,16 +20,19 @@ import { MatIconModule } from "@angular/material/icon";
 import { MatButtonModule } from "@angular/material/button";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { ReactiveFormsModule } from "@angular/forms";
-import { SelectSearchComponent, ValidationMessages } from "@next/d-mat-component";
 import { MatCheckboxModule } from "@angular/material/checkbox";
 import { MatMenuModule } from "@angular/material/menu";
 import { MatTabsModule } from "@angular/material/tabs";
 import { VoucherInvoicesTab } from "./voucher-invoices-tab";
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { formatDate } from '@angular/common';
+import { parseServerDate } from '../../utils/server-date';
 import { Router } from "@angular/router";
 
 @Component({
     selector: 'voucher',
     imports: [
+        AuthorizeDirective,
         CommonModule,
         DTableModule,
         MatDialogModule,
@@ -43,12 +47,10 @@ import { Router } from "@angular/router";
         MatSelectModule,
         MatSortModule,
         ReactiveFormsModule,
-        SelectSearchComponent,
-        SummaryStripComponent,
         TableColumnTogglerComponent,
         TableSearchBarComponent,
-        ValidationMessages,
         VoucherInvoicesTab,
+        MatTooltipModule,
     ],
     template: `
         <section class="flex flex-col gap-2 mb-2">
@@ -66,7 +68,7 @@ import { Router } from "@angular/router";
                             (toggled)="setDisplayedColumnsNames($event)"
                         ></table-column-toggler>
 
-                        <button mat-flat-button (click)="openVoucherDialog()" aria-label="Add branch">
+                        <button *authBy="P.VoucherWrite" mat-flat-button (click)="openVoucherDialog()" aria-label="Add branch">
                             <mat-icon>add</mat-icon>
                             <span class="hidden sm:inline-block">Thêm voucher</span>
                         </button>
@@ -90,11 +92,34 @@ import { Router } from "@angular/router";
                 </tr>
 
                 <ng-container *dCellDef="'voucherCode'; let voucher">
-                    {{ voucher.infor.voucherCode ?? '-' }}
+                    <span class="whitespace-nowrap font-medium">{{ voucher.infor.voucherCode ?? '-' }}</span>
                 </ng-container>
-                
+
                 <ng-container *dCellDef="'discountPercent'; let voucher">
-                    {{ voucher.infor.discountPercent ?? '-' }}%
+                    <span class="whitespace-nowrap">{{ formatPercent(voucher.infor.discountPercent) }}</span>
+                </ng-container>
+
+                <ng-container *dCellDef="'branchCode'; let voucher">
+                    @if (!voucher.branches?.length) {
+                        <span class="whitespace-nowrap rounded-lg bg-[var(--mat-sys-secondary-container)] px-2 py-0.5 text-xs font-medium">Tất cả</span>
+                    } @else {
+                        <span class="whitespace-nowrap" [matTooltip]="branchTooltip(voucher)" matTooltipClass="whitespace-pre-line">
+                            {{ voucher.branches[0].branchCode }}
+                            @if (voucher.branches.length > 1) {
+                                <span class="ml-1 rounded-lg bg-[var(--mat-sys-primary-container)] px-1.5 py-0.5 text-xs font-medium text-[var(--mat-sys-primary)]">+{{ voucher.branches.length - 1 }}</span>
+                            }
+                        </span>
+                    }
+                </ng-container>
+
+                <ng-container *dCellDef="'startDate'; let voucher">
+                    <span class="whitespace-nowrap" [matTooltip]="periodTooltip(voucher)" matTooltipClass="whitespace-pre-line">{{ periodText(voucher) }}</span>
+                </ng-container>
+
+                <ng-container *dCellDef="'usageCount'; let voucher">
+                    <span class="whitespace-nowrap">
+                        {{ voucher.usageCount ?? 0 }}<span class="text-[var(--mat-sys-outline)]"> / {{ voucher.usageLimit ?? '∞' }}</span>
+                    </span>
                 </ng-container>
 
                 <ng-container *dCellDef="'purpose'; let voucher">
@@ -103,7 +128,7 @@ import { Router } from "@angular/router";
 
                 <ng-container *dCellDef="'beUsed'; let voucher">
                     <span
-                        class="rounded-lg px-2 py-1 text-xs font-medium"
+                        class="whitespace-nowrap rounded-lg px-2 py-1 text-xs font-medium"
                         [ngClass]="{
                             'bg-green-50 text-green-700': (voucher.beUsed ?? beUsed.Expired) === beUsed.Active,
                             'bg-red-50 text-red-700': (voucher.beUsed ?? beUsed.Expired) === beUsed.Expired,
@@ -156,20 +181,26 @@ import { Router } from "@angular/router";
                                                     Giảm giá:
                                                 </span>
                                                 <span class="font-medium">
-                                                    {{ voucher.infor?.discountPercent ?? 0 }}%
+                                                    {{ formatPercent(voucher.infor?.discountPercent) }}
                                                 </span>
                                             </div>
 
                                             <div class="flex py-2.5">
                                                 <span class="w-36 shrink-0 text-[var(--mat-sys-outline)]">
-                                                    Mã chi nhánh:
+                                                    Chi nhánh:
                                                 </span>
-                                                <span
-                                                    class="font-medium text-[#003EBE] cursor-pointer hover:underline"
-                                                    (click)="$event.stopPropagation(); goToBranch(voucher.branchCode)"
-                                                >
-                                                    {{ voucher.branchCode ?? '-' }}
-                                                </span>
+                                                <div class="flex flex-wrap gap-1">
+                                                    @for (branch of voucher.branches ?? []; track branch.branchCode) {
+                                                        <button
+                                                            type="button"
+                                                            class="whitespace-nowrap rounded-full border border-[var(--mat-sys-outline-variant)] px-2 py-0.5 text-xs font-medium text-[#003EBE] hover:bg-[var(--mat-sys-surface-container)]"
+                                                            [matTooltip]="branch.branchName"
+                                                            (click)="$event.stopPropagation(); goToBranch(branch.branchCode)"
+                                                        >{{ branch.branchCode }}</button>
+                                                    } @empty {
+                                                        <span class="font-medium">Tất cả chi nhánh</span>
+                                                    }
+                                                </div>
                                             </div>
 
                                             <div class="flex py-2.5">
@@ -231,7 +262,7 @@ import { Router } from "@angular/router";
                                     <!-- Action -->
                                     <div class="mt-4 flex justify-end gap-4">
 
-                                        <button
+                                        <button *authBy="P.VoucherWrite"
                                             mat-button
                                             class="!text-[#003EBE]"
                                             (click)="openVoucherDialog(voucher)"
@@ -240,7 +271,7 @@ import { Router } from "@angular/router";
                                             Sửa
                                         </button>
 
-                                        <button
+                                        <button *authBy="P.VoucherDelete"
                                             mat-button
                                             class="!text-red-600"
                                             (click)="deleteVoucher(voucher.infor.voucherId, $event)"
@@ -281,6 +312,7 @@ import { Router } from "@angular/router";
     `,
 })
 export class VoucherTable implements AfterViewInit{
+    readonly P = Permissions;
     //inject
     private readonly _voucherService = inject(PhototakVoucherService);
     private readonly _destroyRef = inject(DestroyRef);
@@ -305,22 +337,50 @@ export class VoucherTable implements AfterViewInit{
 
     readonly _allColumns: DColumn<Voucher>[] = [
         { name: 'voucherCode', header: 'Mã voucher', dataAccessor: (row) => row.infor.voucherCode },
-        { name: 'discountPercent', header: 'Giảm giá', dataAccessor: (row) => `${row.infor.discountPercent}%` },
-        { name: 'branchCode', header: 'Mã chi nhánh', dataAccessor: (row) => row.branchCode ?? '-' },
+        { name: 'discountPercent', header: 'Giảm', dataAccessor: (row) => this.formatPercent(row.infor.discountPercent) },
+        { name: 'branchCode', header: 'Chi nhánh', dataAccessor: (row) => row.branches?.length ? row.branches.map((b) => b.branchCode).join(', ') : 'Tất cả' },
         { name: 'purpose', header: 'Mục đích', dataAccessor: (row) => row.purpose },
-        { name: 'startDate', header: 'Ngày bắt đầu', dataAccessor: (row) => row.startDate },
-        { name: 'endDate', header: 'Ngày kết thúc', dataAccessor: (row) => row.endDate ?? '-' },
-        { name: 'usageLimit', header: 'Giới hạn sử dụng', dataAccessor: (row) => `${row.usageLimit ?? 0}`},
-        { name: 'usageCount', header: 'Đã sử dụng', dataAccessor: (row) => `${row.usageCount ?? 0}` },
+        // Gộp ngày bắt đầu + kết thúc; giữ tên 'startDate' để sắp xếp theo ngày bắt đầu
+        { name: 'startDate', header: 'Thời hạn', dataAccessor: (row) => this.periodText(row) },
+        // Gộp đã dùng / giới hạn; sắp xếp theo số lần đã dùng
+        { name: 'usageCount', header: 'Lượt dùng', dataAccessor: (row) => `${row.usageCount ?? 0} / ${row.usageLimit ?? '∞'}` },
         { name: 'beUsed', header: 'Trạng thái', dataAccessor: (row) => this.statusToText(row.beUsed) },
         { name: 'creator', header: 'Người tạo', dataAccessor: (row) => row.creator },
     ];    
 
     private readonly _lockedColumnNames = new Set(['boothName', 'actions']);
 
+    /** Mặc định ẩn cột phụ cho bảng gọn; bật lại qua nút chọn cột. */
+    private readonly _hiddenByDefault = new Set(['purpose', 'creator']);
+
     readonly visibleColumnNames = signal<Set<string>>(
-        new Set(this._allColumns.map((c) => c.name))
+        new Set(this._allColumns.map((c) => c.name).filter((n) => !this._hiddenByDefault.has(n)))
     );
+
+    /** 30.000002 → "30%", 12.5 → "12,5%" (backend lưu float nên có sai số). */
+    formatPercent(value: number | null | undefined): string {
+        if (value == null) return '-';
+        return `${(Math.round(value * 10) / 10).toLocaleString('vi-VN')}%`;
+    }
+
+    /** "03/01 – 18/01/2027" (cùng năm) hoặc "19/10/2026 – 18/11/2027"; không có ngày kết thúc: "Từ 03/01/2027". */
+    periodText(voucher: Voucher): string {
+        const start = parseServerDate(voucher.startDate);
+        const end = parseServerDate(voucher.endDate);
+        const full = (d: Date) => formatDate(d, 'dd/MM/yyyy', 'en-US');
+        if (!start) return '-';
+        if (!end) return `Từ ${full(start)}`;
+        const startText = start.getFullYear() === end.getFullYear() ? formatDate(start, 'dd/MM', 'en-US') : full(start);
+        return `${startText} – ${full(end)}`;
+    }
+
+    branchTooltip(voucher: Voucher): string {
+        return (voucher.branches ?? []).map((b) => `• ${b.branchCode} – ${b.branchName}`).join('\n');
+    }
+
+    periodTooltip(voucher: Voucher): string {
+        return `Bắt đầu: ${voucher.startDate ?? '-'}\nKết thúc: ${voucher.endDate ?? 'không giới hạn'}`;
+    }
 
     readonly visibleColumnNamesArray = computed(() => Array.from(this.visibleColumnNames()));
 
@@ -365,7 +425,6 @@ export class VoucherTable implements AfterViewInit{
     }
 
     goToBranch(branchCode: string): void {
-    console.log('goToBranch called with:', branchCode);
     if (!branchCode) return;
     this._router.navigate(['/branch'], {
         queryParams: { search: branchCode }

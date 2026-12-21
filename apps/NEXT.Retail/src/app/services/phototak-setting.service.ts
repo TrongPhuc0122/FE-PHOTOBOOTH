@@ -1,8 +1,8 @@
 import { Injectable } from "@angular/core";
 import { HttpClient, HttpContext } from "@angular/common/http";
 import { Observable } from "rxjs";
-import { environment } from '../../environments/environment.development';
-import { Setting, SettingRecord } from "../models/phototak/setting";
+import { environment } from '../../environments/environment';
+import { SettingRecord } from "../models/phototak/setting";
 
 @Injectable({
     providedIn: 'root'
@@ -39,11 +39,15 @@ export class PhototakSettingService {
                     voiceGuide: boolean; backgroundMusic: boolean; volume: number; printBackgroundMusic: boolean;
                 };
             };
-            boothIds: string[];
         },
         context?: HttpContext
-    ): Observable<Setting> {
-        return this.http.post<Setting>(this.fetchUrl, body, { context });
+    ): Observable<SettingRecord> {
+        return this.http.post<SettingRecord>(this.fetchUrl, body, { context });
+    }
+
+    /** POST /api/Setting/{id}/push — gán setting cho các booth và đẩy ngay qua WebSocket. */
+    push(id: number, boothIds: string[], context?: HttpContext): Observable<{ settingId: number; boothIds: string[] }> {
+        return this.http.post<{ settingId: number; boothIds: string[] }>(`${this.fetchUrl}/${id}/push`, { boothIds }, { context });
     }
 
     /** GET /api/Setting — mọi bản cấu hình đã tạo (không phân trang). */

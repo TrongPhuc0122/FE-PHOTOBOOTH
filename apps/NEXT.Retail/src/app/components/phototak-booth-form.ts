@@ -8,7 +8,7 @@ import { MatButtonModule } from "@angular/material/button";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatIconModule } from "@angular/material/icon";
 import { MatInputModule } from "@angular/material/input";
-import { ValidationMessages, SelectSearchComponent } from "@next/d-mat-component";
+import { ValidationMessages } from "@next/d-mat-component";
 import { MatSelectModule } from "@angular/material/select";
 import { PhototakBranchService } from "../services/phototak-branch.service";
 import { signal } from "@angular/core";
@@ -25,7 +25,6 @@ import { map } from "rxjs";
         MatSelectModule,
         ReactiveFormsModule,
         ValidationMessages,
-        SelectSearchComponent,
     ],
     template: `
     <h2

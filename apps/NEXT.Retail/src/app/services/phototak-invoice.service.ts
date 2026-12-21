@@ -1,7 +1,7 @@
 import { Injectable } from "@angular/core";
 import { PhototakPagingService } from "./phototak-paging.service";
 import { ParamKey } from "../models/shared/param-key";
-import { environment } from '../../environments/environment.development';
+import { environment } from '../../environments/environment';
 import { HttpContext, HttpParams } from "@angular/common/http";
 import { map, Observable } from "rxjs";
 import { DetailInvoice } from "../models/phototak/invoice-detail";
@@ -17,7 +17,16 @@ export class PhototakInvoiceService extends PhototakPagingService<PhototakInvoic
     }
 
     getDetailById(id: number, context?: HttpContext): Observable<DetailInvoice> {
-        return this.http.get<DetailInvoice>(`${this.fetchUrl}/detail/${id}`, { context });
+        // DetailInvoicesDto đặt tên CreatedAt và VoucherCOde (gõ nhầm): chuẩn hoá để trang không hiện "-"
+        return this.http.get<any>(`${this.fetchUrl}/detail/${id}`, { context }).pipe(
+            map((raw): DetailInvoice => ({
+                ...raw,
+                createAt: raw?.createdAt ?? raw?.createAt ?? '',
+                payment: raw?.payment
+                    ? { ...raw.payment, voucherCode: raw.payment.voucherCode ?? raw.payment.voucherCOde ?? undefined }
+                    : raw?.payment,
+            }))
+        );
     }
     
     getByBooth(

@@ -25,3 +25,23 @@ export class ServerDatePipe implements PipeTransform {
     return date ? formatDate(date, format, 'en-US') : value;
   }
 }
+
+const pad = (n: number) => String(n).padStart(2, '0');
+
+/** Ngày backend → giá trị cho <input type="datetime-local"> ("yyyy-MM-ddTHH:mm"). */
+export function toDateTimeLocal(value: string | null | undefined): string {
+  const d = parseServerDate(value);
+  return d
+    ? `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`
+    : '';
+}
+
+/**
+ * Giá trị datetime-local → chuỗi ISO không múi giờ ("yyyy-MM-ddTHH:mm:ss").
+ * Backend dùng DateTime.Parse theo culture của server: chỉ ISO là đọc đúng ở mọi culture,
+ * còn "dd/MM/yyyy" bị đảo ngày/tháng hoặc lỗi 400.
+ */
+export function toServerDateInput(value: string | null | undefined): string | undefined {
+  if (!value) return undefined;
+  return value.length === 16 ? `${value}:00` : value;
+}

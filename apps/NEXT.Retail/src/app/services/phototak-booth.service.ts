@@ -1,7 +1,7 @@
 import { Injectable } from "@angular/core";
 import { Booth, BoothError, BoothOptionsDto } from "../models/phototak/booth";
 import { ParamKey } from "../models/shared/param-key";
-import { environment } from '../../environments/environment.development';
+import { environment } from '../../environments/environment';
 import { HttpContext, HttpParams } from "@angular/common/http";
 import { map, Observable } from "rxjs";
 import { PhototakPagingService } from "./phototak-paging.service";

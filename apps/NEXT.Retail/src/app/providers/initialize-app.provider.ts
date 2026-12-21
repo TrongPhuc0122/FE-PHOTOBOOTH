@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { inject, LOCALE_ID } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { switchMap, catchError, of, tap } from 'rxjs';
-import { environment } from '../../environments/environment.development';
+import { environment } from '../../environments/environment';
 import { AuthService } from '../services/auth.service';
 import packageJson from '../../../../../package.json';
 import { Router } from '@angular/router';
@@ -23,6 +23,9 @@ const setPreferredLocale = (service: LocaleService, localeId: string) => {
   }
 };
 
+const configValue = (value?: string | null): string =>
+  value && !value.includes('${') ? value.trim() : '';
+
 const configureEnvironment = (http: HttpClient) => {
   const config$ = http
     .get<{
@@ -32,9 +35,16 @@ const configureEnvironment = (http: HttpClient) => {
     }>(`./config.json?v=${new Date().getTime()}`)
     .pipe(
       tap((config) => {
-        environment.apiUrl = config.API_URL;
-        environment.appName = config.APP_NAME;
-      })
+        // Chỉ ghi đè khi có giá trị thật: "" hoặc placeholder chưa thay ("${API_URL}") => giữ environment.ts
+        const apiUrl = configValue(config?.API_URL);
+        const appName = configValue(config?.APP_NAME);
+        // Service tự nối "/api/...": bỏ "/" và "/api" thừa ở cuối (tránh gọi /api/api/... => 401)
+        if (apiUrl) environment.apiUrl = apiUrl.replace(/\/+$/, '').replace(/\/api$/i, '');
+        if (appName) environment.appName = appName;
+        console.info(`[config] API: ${environment.apiUrl}`);
+      }),
+      // Không có / lỗi config.json: dùng environment.ts
+      catchError(() => of(null))
     );
 
   return config$;
@@ -56,16 +66,15 @@ export const appInitializer = () => {
       })
     );
 
-  if (environment.production) {
-    return configureEnvironment(inject(HttpClient)).pipe(
-      tap(() => {
-        title.setTitle(`${environment.appName} - ${packageJson.version}`);
-      }),
-      switchMap(() => initialize())
-    );
-  } else {
-    title.setTitle(`Dev - ${environment.appName}`);
-
-    return initialize();
-  }
+  // config.json được đọc ở cả dev lẫn production để đổi backend không cần build lại
+  return configureEnvironment(inject(HttpClient)).pipe(
+    tap(() =>
+      title.setTitle(
+        environment.production
+          ? `${environment.appName} - ${packageJson.version}`
+          : `Dev - ${environment.appName}`
+      )
+    ),
+    switchMap(() => initialize())
+  );
 };

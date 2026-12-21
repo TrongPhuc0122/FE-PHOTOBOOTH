@@ -7,6 +7,10 @@ export type AuthUser = {
   fullName: string;
   accessToken: string;
   refreshToken: string;
+  /** Tên vai trò lấy từ GET /api/Auth/Me, dùng để suy ra quyền phía FE. */
+  roles?: string[];
+  /** Lấy từ AuthenticationResult (login/refresh); /api/Auth/Me chưa trả trường này. */
+  twoFactorEnabled?: boolean;
 };
 
 /** Body trả về của POST /api/Auth/Login, Login2FA và Refresh (AuthenticationResult). */

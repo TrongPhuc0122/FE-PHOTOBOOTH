@@ -131,6 +131,11 @@ export class AccountForm {
   submit(): void {
     if (this.saving()) return;
     if (this.form.invalid) return this.form.markAllAsTouched();
+    if (!this.selectedRoleIds().length) {
+      // Tài khoản không có vai trò thì không có quyền gì ở backend
+      this.errorMessage.set('Chọn ít nhất một vai trò.');
+      return;
+    }
 
     const value = this.form.getRawValue();
     this.saving.set(true);

@@ -19,7 +19,7 @@ import {
   withTable,
 } from '@next.client/d-mat-kit';
 import { format } from 'date-fns';
-import { environment } from '../../environments/environment.development';
+import { environment } from '../../environments/environment';
 
 export const provideSharedLibraryConfig = () => [
   { provide: VALIDATION_MESSAGES, useValue: VALIDATION },

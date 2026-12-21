@@ -25,6 +25,1462 @@
   "fileMap": {
     "nonProjectFiles": [],
     "projectFileMap": {
+      "shared": [
+        {
+          "file": "libs/shared/README.md",
+          "hash": "18321119346861532697"
+        },
+        {
+          "file": "libs/shared/eslint.config.mjs",
+          "hash": "9628975637710176443",
+          "deps": [
+            "npm:@nx/eslint-plugin"
+          ]
+        },
+        {
+          "file": "libs/shared/jest.config.ts",
+          "hash": "14509362061543395623"
+        },
+        {
+          "file": "libs/shared/project.json",
+          "hash": "15150154718321130897"
+        },
+        {
+          "file": "libs/shared/src/index.ts",
+          "hash": "14923565889463395235"
+        },
+        {
+          "file": "libs/shared/src/lib/components/date-range-picker-pill.component.ts",
+          "hash": "16565073688436137028",
+          "deps": [
+            "npm:@angular/cdk",
+            "npm:@angular/core",
+            "npm:@angular/material",
+            "d-mat-component"
+          ]
+        },
+        {
+          "file": "libs/shared/src/lib/components/files-displayer.component.ts",
+          "hash": "1051721220788868734",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/material",
+            "npm:@angular/cdk",
+            "d-mat-component"
+          ]
+        },
+        {
+          "file": "libs/shared/src/lib/components/notif-prompt.component.ts",
+          "hash": "429167245174016933",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/material",
+            "d-mat-component",
+            "npm:rxjs"
+          ]
+        },
+        {
+          "file": "libs/shared/src/lib/components/select-pill.component.ts",
+          "hash": "6366143122225883458",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/material",
+            "npm:@angular/common",
+            "d-mat-component",
+            "npm:@angular/cdk"
+          ]
+        },
+        {
+          "file": "libs/shared/src/lib/components/select-search-pill.component.ts",
+          "hash": "7084662954077134052",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/material",
+            "d-mat-component",
+            "npm:rxjs",
+            "npm:@angular/cdk",
+            "npm:@angular/common"
+          ]
+        },
+        {
+          "file": "libs/shared/src/lib/components/spinner.component.ts",
+          "hash": "11723539949421385143",
+          "deps": [
+            "npm:@angular/cdk",
+            "npm:@angular/core",
+            "npm:@angular/material"
+          ]
+        },
+        {
+          "file": "libs/shared/src/lib/components/table-column-toggler.component.ts",
+          "hash": "4088622887506396092",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/material",
+            "d-mat-kit",
+            "npm:@angular/cdk",
+            "d-mat-component"
+          ]
+        },
+        {
+          "file": "libs/shared/src/lib/components/table-date-range-picker-header.component.ts",
+          "hash": "15660461361786638989",
+          "deps": [
+            "npm:@angular/core",
+            "d-mat-component",
+            "npm:@angular/material"
+          ]
+        },
+        {
+          "file": "libs/shared/src/lib/components/table-number-range-header.component.ts",
+          "hash": "6584110600202647675",
+          "deps": [
+            "npm:@angular/core",
+            "d-mat-component",
+            "npm:@angular/material",
+            "npm:@angular/forms",
+            "npm:@angular/cdk"
+          ]
+        },
+        {
+          "file": "libs/shared/src/lib/components/table-search-bar.component.ts",
+          "hash": "5088853291301169790",
+          "deps": [
+            "npm:@angular/cdk",
+            "npm:@angular/core",
+            "npm:@angular/material",
+            "npm:rxjs",
+            "d-mat-component",
+            "npm:@angular/common"
+          ]
+        },
+        {
+          "file": "libs/shared/src/lib/components/table-select-header.component.ts",
+          "hash": "8845280874511569425",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/material",
+            "npm:@angular/cdk"
+          ]
+        },
+        {
+          "file": "libs/shared/src/lib/components/table-select-search-header.component.ts",
+          "hash": "14584411024237557471",
+          "deps": [
+            "npm:@angular/core",
+            "npm:rxjs",
+            "d-mat-component",
+            "npm:@angular/material"
+          ]
+        },
+        {
+          "file": "libs/shared/src/lib/directives/authorize.directive.ts",
+          "hash": "1191027359486589958",
+          "deps": [
+            "npm:@angular/cdk",
+            "npm:@angular/core"
+          ]
+        },
+        {
+          "file": "libs/shared/src/lib/directives/copiable.directive.ts",
+          "hash": "14294448940082704804",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/cdk",
+            "d-mat-kit"
+          ]
+        },
+        {
+          "file": "libs/shared/src/lib/directives/right-sidenav.directive.ts",
+          "hash": "15963743384149635419",
+          "deps": [
+            "npm:@angular/core"
+          ]
+        },
+        {
+          "file": "libs/shared/src/lib/directives/scan-page.directive.ts",
+          "hash": "11808595902641242468",
+          "deps": [
+            "npm:@angular/core"
+          ]
+        },
+        {
+          "file": "libs/shared/src/lib/directives/select-menu.directive.ts",
+          "hash": "1213467359786242484",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/material",
+            "npm:rxjs"
+          ]
+        },
+        {
+          "file": "libs/shared/src/lib/guards/can-deactive.guard.ts",
+          "hash": "17053442491101239494",
+          "deps": [
+            "npm:@angular/router",
+            "npm:rxjs"
+          ]
+        },
+        {
+          "file": "libs/shared/src/lib/guards/reset-params.guard.ts",
+          "hash": "754663976713759760",
+          "deps": [
+            "npm:@angular/router"
+          ]
+        },
+        {
+          "file": "libs/shared/src/lib/guards/unauthenticated.guard.ts",
+          "hash": "10896996347215572266",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/router",
+            "npm:rxjs"
+          ]
+        },
+        {
+          "file": "libs/shared/src/lib/interceptors/cache.interceptor.ts",
+          "hash": "7749752835237092230",
+          "deps": [
+            "npm:@angular/common",
+            "npm:rxjs",
+            "npm:@angular/core"
+          ]
+        },
+        {
+          "file": "libs/shared/src/lib/interceptors/response.interceptor.ts",
+          "hash": "9308665529195648456",
+          "deps": [
+            "npm:@angular/common",
+            "npm:rxjs",
+            "npm:@angular/core",
+            "d-mat-kit"
+          ]
+        },
+        {
+          "file": "libs/shared/src/lib/layout/bottom-nav.component.ts",
+          "hash": "13486954063777653330",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/material",
+            "npm:@angular/router"
+          ]
+        },
+        {
+          "file": "libs/shared/src/lib/layout/sidenav-collapsed-list.component.ts",
+          "hash": "7727934017671354146",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/material",
+            "npm:@angular/router"
+          ]
+        },
+        {
+          "file": "libs/shared/src/lib/layout/sidenav-expanded-list.component.ts",
+          "hash": "1141174226476370361",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/material",
+            "npm:@angular/common",
+            "npm:@angular/router",
+            "npm:@angular/cdk"
+          ]
+        },
+        {
+          "file": "libs/shared/src/lib/layout/sidenav.component.ts",
+          "hash": "11248851366014159614",
+          "deps": [
+            "npm:@angular/cdk",
+            "npm:@angular/core",
+            "npm:@angular/material",
+            "npm:rxjs",
+            "npm:@angular/router"
+          ]
+        },
+        {
+          "file": "libs/shared/src/lib/models/auth-options.ts",
+          "hash": "12544185930997523055"
+        },
+        {
+          "file": "libs/shared/src/lib/models/auth-service.ts",
+          "hash": "5646183562739895481",
+          "deps": [
+            "npm:@angular/core"
+          ]
+        },
+        {
+          "file": "libs/shared/src/lib/models/echarts.ts",
+          "hash": "12599777320062499475",
+          "deps": [
+            "npm:echarts"
+          ]
+        },
+        {
+          "file": "libs/shared/src/lib/models/file-like.ts",
+          "hash": "4686541754942800063"
+        },
+        {
+          "file": "libs/shared/src/lib/models/firebase-config.ts",
+          "hash": "7065250475489385711"
+        },
+        {
+          "file": "libs/shared/src/lib/models/loading-status.ts",
+          "hash": "2796620779276019075"
+        },
+        {
+          "file": "libs/shared/src/lib/models/nav-item.ts",
+          "hash": "7353913683992433829",
+          "deps": [
+            "npm:@angular/router"
+          ]
+        },
+        {
+          "file": "libs/shared/src/lib/models/number-range-value.ts",
+          "hash": "18433331934681825397"
+        },
+        {
+          "file": "libs/shared/src/lib/models/option.ts",
+          "hash": "40477978256848750"
+        },
+        {
+          "file": "libs/shared/src/lib/models/page-result.ts",
+          "hash": "11739699440826743938"
+        },
+        {
+          "file": "libs/shared/src/lib/models/phototak-dashboard-query-type.ts",
+          "hash": "13196152430044975171"
+        },
+        {
+          "file": "libs/shared/src/lib/models/phototak-layoutType.ts",
+          "hash": "6409177262680572352"
+        },
+        {
+          "file": "libs/shared/src/lib/models/phototak-paymentMethod.ts",
+          "hash": "3654172699547525065"
+        },
+        {
+          "file": "libs/shared/src/lib/models/phototak-status.ts",
+          "hash": "11734439821613215495"
+        },
+        {
+          "file": "libs/shared/src/lib/models/phototak-voucher-status.ts",
+          "hash": "14703170946220350165"
+        },
+        {
+          "file": "libs/shared/src/lib/models/query-parameters.ts",
+          "hash": "1013393267926996527"
+        },
+        {
+          "file": "libs/shared/src/lib/models/summery-item.ts",
+          "hash": "1867723600401376492"
+        },
+        {
+          "file": "libs/shared/src/lib/services/cache-resolver.service.ts",
+          "hash": "6062639734547100048",
+          "deps": [
+            "npm:@angular/common",
+            "npm:@angular/core",
+            "npm:date-fns"
+          ]
+        },
+        {
+          "file": "libs/shared/src/lib/services/cookies.service.ts",
+          "hash": "10201475926717986767",
+          "deps": [
+            "npm:@angular/core",
+            "npm:ngx-cookie-service"
+          ]
+        },
+        {
+          "file": "libs/shared/src/lib/services/firebase-messaging.service.ts",
+          "hash": "8880589060060535198",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/fire",
+            "npm:rxjs",
+            "npm:@angular/material"
+          ]
+        },
+        {
+          "file": "libs/shared/src/lib/services/paging.service.ts",
+          "hash": "2709282331248029107",
+          "deps": [
+            "npm:@angular/common",
+            "npm:@angular/core",
+            "d-mat-component",
+            "npm:rxjs",
+            "npm:@angular/material"
+          ]
+        },
+        {
+          "file": "libs/shared/src/lib/services/sidenav.service.ts",
+          "hash": "15258036649602682359",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/cdk",
+            "npm:rxjs",
+            "npm:@angular/material"
+          ]
+        },
+        {
+          "file": "libs/shared/src/lib/services/storage.service.ts",
+          "hash": "1242568781928088285",
+          "deps": [
+            "npm:@angular/core"
+          ]
+        },
+        {
+          "file": "libs/shared/src/lib/tokens/index.ts",
+          "hash": "5250133128265685310",
+          "deps": [
+            "npm:@angular/common",
+            "npm:@angular/core"
+          ]
+        },
+        {
+          "file": "libs/shared/src/lib/utils/common-utils.ts",
+          "hash": "7415198636476745449",
+          "deps": [
+            "npm:exceljs",
+            "npm:file-saver"
+          ]
+        },
+        {
+          "file": "libs/shared/src/lib/utils/d-mat-component-intl.ts",
+          "hash": "8836781039973219449",
+          "deps": [
+            "d-mat-component",
+            "npm:@angular/core"
+          ]
+        },
+        {
+          "file": "libs/shared/src/lib/utils/paginator-intl.ts",
+          "hash": "13260638304970492470",
+          "deps": [
+            "npm:@angular/material",
+            "d-mat-component"
+          ]
+        },
+        {
+          "file": "libs/shared/src/lib/utils/theme-state.ts",
+          "hash": "13344862793618063629",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/common"
+          ]
+        },
+        {
+          "file": "libs/shared/src/styles/styles.scss",
+          "hash": "12555321556636677478"
+        },
+        {
+          "file": "libs/shared/src/test-setup.ts",
+          "hash": "1917999429567095215",
+          "deps": [
+            "npm:jest-preset-angular"
+          ]
+        },
+        {
+          "file": "libs/shared/tsconfig.json",
+          "hash": "12141323147397820603"
+        },
+        {
+          "file": "libs/shared/tsconfig.lib.json",
+          "hash": "16633733608007622192"
+        },
+        {
+          "file": "libs/shared/tsconfig.spec.json",
+          "hash": "2927375835638640771"
+        }
+      ],
+      "NEXT.Retail": [
+        {
+          "file": "apps/NEXT.Retail/entrypoint.sh",
+          "hash": "910832662290131934"
+        },
+        {
+          "file": "apps/NEXT.Retail/eslint.config.mjs",
+          "hash": "16756400681144203361",
+          "deps": [
+            "npm:@nx/eslint-plugin"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/jest.config.ts",
+          "hash": "18432271174317866610"
+        },
+        {
+          "file": "apps/NEXT.Retail/nginx.template.conf",
+          "hash": "5897144185336064418"
+        },
+        {
+          "file": "apps/NEXT.Retail/ngsw-config.json",
+          "hash": "15361565895673935239"
+        },
+        {
+          "file": "apps/NEXT.Retail/project.json",
+          "hash": "5445146341047165125"
+        },
+        {
+          "file": "apps/NEXT.Retail/public/audio/notification.mp3",
+          "hash": "15260898919739199431"
+        },
+        {
+          "file": "apps/NEXT.Retail/public/config.json",
+          "hash": "14099683977202612892"
+        },
+        {
+          "file": "apps/NEXT.Retail/public/config.template.json",
+          "hash": "17942294781221777757"
+        },
+        {
+          "file": "apps/NEXT.Retail/public/favicon.ico",
+          "hash": "1057122430745775774"
+        },
+        {
+          "file": "apps/NEXT.Retail/public/icons/icon-128x128.png",
+          "hash": "16668965018646827861"
+        },
+        {
+          "file": "apps/NEXT.Retail/public/icons/icon-144x144.png",
+          "hash": "3373748818541042897"
+        },
+        {
+          "file": "apps/NEXT.Retail/public/icons/icon-152x152.png",
+          "hash": "12957619466103586232"
+        },
+        {
+          "file": "apps/NEXT.Retail/public/icons/icon-192x192.png",
+          "hash": "10312689292121987932"
+        },
+        {
+          "file": "apps/NEXT.Retail/public/icons/icon-384x384.png",
+          "hash": "4136503521483910714"
+        },
+        {
+          "file": "apps/NEXT.Retail/public/icons/icon-512x512.png",
+          "hash": "3163926456892443261"
+        },
+        {
+          "file": "apps/NEXT.Retail/public/icons/icon-72x72.png",
+          "hash": "9202845136376367755"
+        },
+        {
+          "file": "apps/NEXT.Retail/public/icons/icon-96x96.png",
+          "hash": "16038469639453914124"
+        },
+        {
+          "file": "apps/NEXT.Retail/public/images/add-product.png",
+          "hash": "12090386671362355374"
+        },
+        {
+          "file": "apps/NEXT.Retail/public/images/empty.png",
+          "hash": "3958128181750706887"
+        },
+        {
+          "file": "apps/NEXT.Retail/public/images/haravan-logo.png",
+          "hash": "17831498344390170224"
+        },
+        {
+          "file": "apps/NEXT.Retail/public/images/lazada-logo.png",
+          "hash": "9551658720271833788"
+        },
+        {
+          "file": "apps/NEXT.Retail/public/images/nhanh-logo.png",
+          "hash": "8472189733361784162"
+        },
+        {
+          "file": "apps/NEXT.Retail/public/images/not-found.png",
+          "hash": "6433678628964119164"
+        },
+        {
+          "file": "apps/NEXT.Retail/public/images/platform-setup.png",
+          "hash": "7279929382230946929"
+        },
+        {
+          "file": "apps/NEXT.Retail/public/images/platform.png",
+          "hash": "344589850159033731"
+        },
+        {
+          "file": "apps/NEXT.Retail/public/images/shopee-logo.png",
+          "hash": "7636531775286597647"
+        },
+        {
+          "file": "apps/NEXT.Retail/public/images/tiktok-logo.png",
+          "hash": "9898287425984353507"
+        },
+        {
+          "file": "apps/NEXT.Retail/public/manifest.webmanifest",
+          "hash": "399527369676574701"
+        },
+        {
+          "file": "apps/NEXT.Retail/public/screenshots/homepage.png",
+          "hash": "10881179390912441307"
+        },
+        {
+          "file": "apps/NEXT.Retail/public/screenshots/mobile-view.png",
+          "hash": "3156383446848838235"
+        },
+        {
+          "file": "apps/NEXT.Retail/public/templates/ProductImport(en).xlsx",
+          "hash": "17885408481491055994"
+        },
+        {
+          "file": "apps/NEXT.Retail/public/templates/ProductImport(vi).xlsx",
+          "hash": "2506323419917453970"
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/app.config.ts",
+          "hash": "14205057394962823829",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/router",
+            "npm:@angular/platform-browser",
+            "npm:@angular/common",
+            "d-mat-component",
+            "shared",
+            "npm:@angular/service-worker",
+            "npm:@angular/material"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/app.routes.ts",
+          "hash": "12506139173338054230",
+          "deps": [
+            "npm:@angular/router",
+            "shared"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/app.ts",
+          "hash": "9134559724996599282",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/router",
+            "d-mat-component",
+            "shared"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/components/account-form.ts",
+          "hash": "275952312450393608",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/common",
+            "npm:@angular/forms",
+            "npm:@angular/material",
+            "shared",
+            "d-mat-component"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/components/phototak-booth-form.ts",
+          "hash": "8250756873084268200",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/material",
+            "npm:@angular/forms",
+            "shared",
+            "d-mat-component",
+            "npm:rxjs"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/components/phototak-booths-in-branch-form.ts",
+          "hash": "11264793902295019552",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/common",
+            "npm:@angular/material",
+            "d-mat-kit",
+            "shared"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/components/phototak-branch-dialog.ts",
+          "hash": "6407562460001606582",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/forms",
+            "npm:@angular/material",
+            "d-mat-component"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/components/phototak-frame-form.ts",
+          "hash": "3444303713697255851",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/material",
+            "npm:@angular/forms",
+            "d-mat-component",
+            "shared",
+            "npm:rxjs"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/components/phototak-frame-tab.ts",
+          "hash": "5664063162689852119",
+          "deps": [
+            "npm:@angular/common",
+            "npm:@angular/core",
+            "npm:@angular/material",
+            "d-mat-kit"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/components/phototak-topic-form.ts",
+          "hash": "4366891257638811739",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/material",
+            "npm:@angular/forms",
+            "d-mat-component",
+            "shared",
+            "npm:rxjs"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/components/phototak-voucher-form.ts",
+          "hash": "5360962967506856691",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/forms",
+            "npm:@angular/material",
+            "d-mat-component",
+            "shared",
+            "npm:rxjs"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/components/user-form.ts",
+          "hash": "6350833373852553602",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/material",
+            "d-mat-component",
+            "npm:@angular/forms",
+            "npm:@angular/common",
+            "shared",
+            "d-mat-kit"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/guards/authentication.guard.ts",
+          "hash": "14080957846102552944",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/router",
+            "d-mat-kit"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/guards/login-otp.guard.ts",
+          "hash": "6045134712534791870",
+          "deps": [
+            "npm:@angular/router"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/guards/permission.guard.ts",
+          "hash": "1817592535072180092",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/router",
+            "shared",
+            "d-mat-kit"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/guards/reset-password.guard.ts",
+          "hash": "13795077320461991478",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/router",
+            "d-mat-kit"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/interceptors/authorize.interceptor.ts",
+          "hash": "12052116971741384959",
+          "deps": [
+            "npm:@angular/common",
+            "npm:@angular/core",
+            "npm:rxjs"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/layout/right-sidenav.ts",
+          "hash": "7058421501896585506",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/material",
+            "shared",
+            "npm:rxjs",
+            "npm:@angular/common",
+            "d-mat-component",
+            "npm:date-fns",
+            "npm:@angular/router",
+            "npm:@angular/cdk"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/layout/toolbar.ts",
+          "hash": "4018794688965670145",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/material",
+            "shared",
+            "npm:@angular/router",
+            "npm:rxjs"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/layout/user-profile.ts",
+          "hash": "1933299646310167574",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/material"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/models/account/account.ts",
+          "hash": "12088136415654178635"
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/models/auth/auth-user.ts",
+          "hash": "10095607936480409946"
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/models/company/phototak-branch.ts",
+          "hash": "12903464322469232658",
+          "deps": [
+            "shared"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/models/phototak/booth.ts",
+          "hash": "4064258744258206453",
+          "deps": [
+            "shared"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/models/phototak/dashboard.ts",
+          "hash": "12870698823438228400",
+          "deps": [
+            "shared"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/models/phototak/frame.ts",
+          "hash": "16383495608530082506",
+          "deps": [
+            "shared"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/models/phototak/invoice-detail.ts",
+          "hash": "2724354987601474358",
+          "deps": [
+            "shared"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/models/phototak/invoice.ts",
+          "hash": "2058574516738442632"
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/models/phototak/payment.ts",
+          "hash": "9720829485082524878"
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/models/phototak/setting.ts",
+          "hash": "8663594857689780696"
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/models/phototak/topic.ts",
+          "hash": "9792945207265076750",
+          "deps": [
+            "shared"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/models/phototak/voucher.ts",
+          "hash": "9869290402537675651",
+          "deps": [
+            "shared"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/models/shared/notification.ts",
+          "hash": "9654621381568369938"
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/models/shared/param-key.ts",
+          "hash": "10877102344415484074"
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/models/transaction/bank-account.ts",
+          "hash": "3923762837740679375"
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/pages/account/account-table.ts",
+          "hash": "1878477048251248424",
+          "deps": [
+            "shared",
+            "npm:@angular/core",
+            "npm:@angular/common",
+            "npm:@angular/material",
+            "npm:rxjs",
+            "d-mat-kit"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/pages/auth/email-confirm.ts",
+          "hash": "5113501209665721595",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/router",
+            "npm:@angular/material",
+            "npm:@angular/common",
+            "npm:rxjs",
+            "npm:date-fns",
+            "d-mat-component",
+            "shared",
+            "d-mat-kit"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/pages/auth/forgot-password.ts",
+          "hash": "2955637692736217498",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/forms",
+            "npm:@angular/material",
+            "d-mat-component",
+            "shared",
+            "npm:@angular/common"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/pages/auth/login-otp.ts",
+          "hash": "297534714013779049",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/router",
+            "npm:@angular/forms",
+            "npm:rxjs",
+            "npm:@angular/common",
+            "npm:date-fns",
+            "d-mat-component",
+            "shared"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/pages/auth/login.ts",
+          "hash": "14728963395939685514",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/forms",
+            "npm:@angular/material",
+            "npm:@angular/router",
+            "d-mat-component",
+            "npm:@angular/common",
+            "shared"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/pages/auth/reset-password.ts",
+          "hash": "3358118385043460274",
+          "deps": [
+            "npm:@angular/core",
+            "d-mat-component",
+            "npm:@angular/router",
+            "npm:@angular/forms",
+            "npm:rxjs",
+            "npm:@angular/material",
+            "npm:@angular/common",
+            "shared"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/pages/home/not-found.ts",
+          "hash": "17334975618405878482",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/material",
+            "npm:@angular/router",
+            "npm:@angular/forms"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/pages/phototak/booth-error-tab.ts",
+          "hash": "10340387419716616361",
+          "deps": [
+            "shared",
+            "npm:@angular/core",
+            "npm:@angular/material",
+            "d-mat-kit",
+            "npm:@angular/common"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/pages/phototak/booth-invoices.ts",
+          "hash": "16393284548101540097",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/material",
+            "d-mat-kit",
+            "npm:@angular/common"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/pages/phototak/booth-setting-view.ts",
+          "hash": "12849944438639990138",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/common",
+            "npm:@angular/material"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/pages/phototak/booth-table.ts",
+          "hash": "16955149276168253088",
+          "deps": [
+            "shared",
+            "npm:@angular/core",
+            "npm:@angular/material",
+            "npm:rxjs",
+            "npm:@angular/common",
+            "d-mat-kit",
+            "npm:@angular/forms"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/pages/phototak/branch-table.ts",
+          "hash": "4459690119569568049",
+          "deps": [
+            "shared",
+            "npm:@angular/common",
+            "npm:@angular/core",
+            "npm:rxjs",
+            "npm:@angular/material",
+            "d-mat-kit",
+            "npm:@angular/router"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/pages/phototak/dashboard-table.ts",
+          "hash": "10586094306123678053",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/common",
+            "npm:@angular/forms",
+            "npm:@angular/material",
+            "npm:rxjs",
+            "npm:echarts",
+            "shared"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/pages/phototak/frame-table.ts",
+          "hash": "14776673889411892119",
+          "deps": [
+            "shared",
+            "npm:@angular/core",
+            "npm:@angular/common",
+            "d-mat-kit",
+            "npm:@angular/material",
+            "npm:@angular/forms",
+            "npm:rxjs"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/pages/phototak/invoice-detail.ts",
+          "hash": "16959131563208060042",
+          "deps": [
+            "npm:@angular/core",
+            "d-mat-kit",
+            "npm:@angular/common",
+            "npm:@angular/material"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/pages/phototak/invoice-table.ts",
+          "hash": "16451401226458037223",
+          "deps": [
+            "npm:@angular/core",
+            "shared",
+            "npm:@angular/material",
+            "npm:@angular/common",
+            "d-mat-kit",
+            "npm:@angular/forms"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/pages/phototak/payment-table.ts",
+          "hash": "17623829459175862662",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/common",
+            "npm:@angular/material",
+            "shared",
+            "d-mat-kit"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/pages/phototak/setting-history-table.ts",
+          "hash": "3216165740037350040",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/common",
+            "npm:@angular/material",
+            "shared"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/pages/phototak/setting-table.ts",
+          "hash": "4238323912807225594",
+          "deps": [
+            "shared",
+            "npm:@angular/core",
+            "npm:@angular/forms",
+            "npm:@angular/material",
+            "npm:rxjs",
+            "d-mat-kit"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/pages/phototak/topic-table.ts",
+          "hash": "5840904187543490595",
+          "deps": [
+            "shared",
+            "npm:@angular/core",
+            "npm:@angular/material",
+            "d-mat-kit",
+            "npm:@angular/common",
+            "npm:@angular/forms",
+            "npm:rxjs"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/pages/phototak/voucher-invoices-tab.ts",
+          "hash": "4776648557036215336",
+          "deps": [
+            "npm:@angular/common",
+            "npm:@angular/core",
+            "npm:@angular/material",
+            "d-mat-kit"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts",
+          "hash": "15327133435639825574",
+          "deps": [
+            "shared",
+            "npm:@angular/core",
+            "npm:@angular/material",
+            "d-mat-kit",
+            "npm:rxjs",
+            "npm:@angular/common",
+            "npm:@angular/forms",
+            "npm:@angular/router"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/providers/date-format.provider.ts",
+          "hash": "15964699079517451574",
+          "deps": [
+            "npm:@angular/common",
+            "npm:@angular/core",
+            "npm:@danielmoncada/angular-datetime-picker"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/providers/image.provider.ts",
+          "hash": "17582839098170551450",
+          "deps": [
+            "npm:@angular/common"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/providers/initialize-app.provider.ts",
+          "hash": "15717803141845205226",
+          "deps": [
+            "npm:@angular/common",
+            "npm:@angular/core",
+            "npm:@angular/platform-browser",
+            "npm:rxjs",
+            "npm:@angular/router"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/providers/material.provider.ts",
+          "hash": "10480670593730282604",
+          "deps": [
+            "npm:@angular/material",
+            "shared"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/providers/shared-lib.provider.ts",
+          "hash": "2157694636151938252",
+          "deps": [
+            "shared",
+            "d-mat-component",
+            "d-mat-kit",
+            "npm:date-fns"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/services/account.service.ts",
+          "hash": "5999885722807578202",
+          "deps": [
+            "npm:@angular/common",
+            "npm:@angular/core",
+            "npm:rxjs",
+            "shared"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/services/auth.service.ts",
+          "hash": "1809010639706088896",
+          "deps": [
+            "npm:@angular/common",
+            "npm:@angular/core",
+            "npm:@angular/router",
+            "npm:rxjs",
+            "shared",
+            "d-mat-component"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/services/locale.service.ts",
+          "hash": "7883042022435700648",
+          "deps": [
+            "npm:@angular/core",
+            "shared"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/services/notification.service.ts",
+          "hash": "9276161013315817047",
+          "deps": [
+            "npm:@angular/core",
+            "shared"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/services/phototak-booth.service.ts",
+          "hash": "6470014704664021",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/common",
+            "npm:rxjs",
+            "shared"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/services/phototak-branch.service.ts",
+          "hash": "16950428243106978605",
+          "deps": [
+            "npm:@angular/common",
+            "npm:@angular/core",
+            "shared",
+            "npm:rxjs",
+            "d-mat-component"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/services/phototak-dashboard.ts",
+          "hash": "15707027549495028952",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/common",
+            "shared",
+            "npm:rxjs"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/services/phototak-frame.service.ts",
+          "hash": "11681448769172315578",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/common",
+            "npm:rxjs",
+            "shared"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/services/phototak-invoice.service.ts",
+          "hash": "7712678723196310976",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/common",
+            "npm:rxjs",
+            "shared"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/services/phototak-paging.service.ts",
+          "hash": "16615222884187404517",
+          "deps": [
+            "npm:@angular/common",
+            "npm:rxjs",
+            "shared"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/services/phototak-payment.service.ts",
+          "hash": "875305739751327303",
+          "deps": [
+            "npm:@angular/common",
+            "npm:@angular/core",
+            "npm:rxjs",
+            "shared"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/services/phototak-setting.service.ts",
+          "hash": "13704465463818605474",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/common",
+            "npm:rxjs"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/services/phototak-topic.service.ts",
+          "hash": "6996486684223645980",
+          "deps": [
+            "npm:@angular/core",
+            "shared",
+            "npm:@angular/common",
+            "npm:rxjs"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/services/phototak-voucher.ts",
+          "hash": "17384905280480510922",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/common",
+            "npm:rxjs"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/utils/constants.ts",
+          "hash": "17291755390480143994"
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/utils/dialog-form.ts",
+          "hash": "9655424912103289174",
+          "deps": [
+            "npm:@angular/material",
+            "npm:@angular/cdk",
+            "npm:@angular/common",
+            "npm:rxjs",
+            "d-mat-component"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/utils/nav-items.ts",
+          "hash": "6554883512060269520",
+          "deps": [
+            "shared"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/utils/permissions.ts",
+          "hash": "10883825622258080746"
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/utils/server-date.ts",
+          "hash": "479754954764791983",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/common"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/utils/validation.ts",
+          "hash": "11543601160457065442",
+          "deps": [
+            "d-mat-component"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/app/utils/validators.ts",
+          "hash": "15699384729589470126",
+          "deps": [
+            "npm:@angular/forms"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/environments/environment.development.ts",
+          "hash": "4106503090683987604"
+        },
+        {
+          "file": "apps/NEXT.Retail/src/environments/environment.ts",
+          "hash": "12778965542458981727",
+          "deps": [
+            "npm:@angular/core"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/index.html",
+          "hash": "8251395209028880206"
+        },
+        {
+          "file": "apps/NEXT.Retail/src/locales/messages.en.xlf",
+          "hash": "9364634349063967684"
+        },
+        {
+          "file": "apps/NEXT.Retail/src/locales/messages.xlf",
+          "hash": "12855579709957546374"
+        },
+        {
+          "file": "apps/NEXT.Retail/src/main.ts",
+          "hash": "1398396321448941253",
+          "deps": [
+            "npm:@angular/platform-browser"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/src/styles.scss",
+          "hash": "1076516630352732437"
+        },
+        {
+          "file": "apps/NEXT.Retail/src/test-setup.ts",
+          "hash": "1917999429567095215",
+          "deps": [
+            "npm:jest-preset-angular"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/tailwind.config.js",
+          "hash": "9022828621327317833",
+          "deps": [
+            "npm:@nx/angular"
+          ]
+        },
+        {
+          "file": "apps/NEXT.Retail/tsconfig.app.json",
+          "hash": "16784008129698426091"
+        },
+        {
+          "file": "apps/NEXT.Retail/tsconfig.editor.json",
+          "hash": "1055794200401717100"
+        },
+        {
+          "file": "apps/NEXT.Retail/tsconfig.json",
+          "hash": "2765217219791683445"
+        },
+        {
+          "file": "apps/NEXT.Retail/tsconfig.spec.json",
+          "hash": "2927375835638640771"
+        }
+      ],
       "d-mat-component": [
         {
           "file": "libs/d-mat-component/README.md",
@@ -727,1000 +2183,6 @@
           "hash": "2927375835638640771"
         }
       ],
-      "NEXT.Retail": [
-        {
-          "file": "apps/NEXT.Retail/entrypoint.sh",
-          "hash": "3146267143581271728"
-        },
-        {
-          "file": "apps/NEXT.Retail/eslint.config.mjs",
-          "hash": "16756400681144203361",
-          "deps": [
-            "npm:@nx/eslint-plugin"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/jest.config.ts",
-          "hash": "18432271174317866610"
-        },
-        {
-          "file": "apps/NEXT.Retail/nginx.template.conf",
-          "hash": "5897144185336064418"
-        },
-        {
-          "file": "apps/NEXT.Retail/ngsw-config.json",
-          "hash": "15361565895673935239"
-        },
-        {
-          "file": "apps/NEXT.Retail/project.json",
-          "hash": "14838619878379408648"
-        },
-        {
-          "file": "apps/NEXT.Retail/public/audio/notification.mp3",
-          "hash": "15260898919739199431"
-        },
-        {
-          "file": "apps/NEXT.Retail/public/config.json",
-          "hash": "14099683977202612892"
-        },
-        {
-          "file": "apps/NEXT.Retail/public/config.template.json",
-          "hash": "17942294781221777757"
-        },
-        {
-          "file": "apps/NEXT.Retail/public/favicon.ico",
-          "hash": "1057122430745775774"
-        },
-        {
-          "file": "apps/NEXT.Retail/public/icons/icon-128x128.png",
-          "hash": "16668965018646827861"
-        },
-        {
-          "file": "apps/NEXT.Retail/public/icons/icon-144x144.png",
-          "hash": "3373748818541042897"
-        },
-        {
-          "file": "apps/NEXT.Retail/public/icons/icon-152x152.png",
-          "hash": "12957619466103586232"
-        },
-        {
-          "file": "apps/NEXT.Retail/public/icons/icon-192x192.png",
-          "hash": "10312689292121987932"
-        },
-        {
-          "file": "apps/NEXT.Retail/public/icons/icon-384x384.png",
-          "hash": "4136503521483910714"
-        },
-        {
-          "file": "apps/NEXT.Retail/public/icons/icon-512x512.png",
-          "hash": "3163926456892443261"
-        },
-        {
-          "file": "apps/NEXT.Retail/public/icons/icon-72x72.png",
-          "hash": "9202845136376367755"
-        },
-        {
-          "file": "apps/NEXT.Retail/public/icons/icon-96x96.png",
-          "hash": "16038469639453914124"
-        },
-        {
-          "file": "apps/NEXT.Retail/public/images/add-product.png",
-          "hash": "12090386671362355374"
-        },
-        {
-          "file": "apps/NEXT.Retail/public/images/empty.png",
-          "hash": "3958128181750706887"
-        },
-        {
-          "file": "apps/NEXT.Retail/public/images/haravan-logo.png",
-          "hash": "17831498344390170224"
-        },
-        {
-          "file": "apps/NEXT.Retail/public/images/lazada-logo.png",
-          "hash": "9551658720271833788"
-        },
-        {
-          "file": "apps/NEXT.Retail/public/images/nhanh-logo.png",
-          "hash": "8472189733361784162"
-        },
-        {
-          "file": "apps/NEXT.Retail/public/images/not-found.png",
-          "hash": "6433678628964119164"
-        },
-        {
-          "file": "apps/NEXT.Retail/public/images/platform-setup.png",
-          "hash": "7279929382230946929"
-        },
-        {
-          "file": "apps/NEXT.Retail/public/images/platform.png",
-          "hash": "344589850159033731"
-        },
-        {
-          "file": "apps/NEXT.Retail/public/images/shopee-logo.png",
-          "hash": "7636531775286597647"
-        },
-        {
-          "file": "apps/NEXT.Retail/public/images/tiktok-logo.png",
-          "hash": "9898287425984353507"
-        },
-        {
-          "file": "apps/NEXT.Retail/public/manifest.webmanifest",
-          "hash": "399527369676574701"
-        },
-        {
-          "file": "apps/NEXT.Retail/public/screenshots/homepage.png",
-          "hash": "10881179390912441307"
-        },
-        {
-          "file": "apps/NEXT.Retail/public/screenshots/mobile-view.png",
-          "hash": "3156383446848838235"
-        },
-        {
-          "file": "apps/NEXT.Retail/public/templates/ProductImport(en).xlsx",
-          "hash": "17885408481491055994"
-        },
-        {
-          "file": "apps/NEXT.Retail/public/templates/ProductImport(vi).xlsx",
-          "hash": "2506323419917453970"
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/app.config.ts",
-          "hash": "14205057394962823829",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/router",
-            "npm:@angular/platform-browser",
-            "npm:@angular/common",
-            "d-mat-component",
-            "shared",
-            "npm:@angular/service-worker",
-            "npm:@angular/material"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/app.routes.ts",
-          "hash": "11613098166920687150",
-          "deps": [
-            "npm:@angular/router",
-            "shared"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/app.ts",
-          "hash": "9134559724996599282",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/router",
-            "d-mat-component",
-            "shared"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/components/account-form.ts",
-          "hash": "18390046401491212830",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/common",
-            "npm:@angular/forms",
-            "npm:@angular/material",
-            "shared",
-            "d-mat-component"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/components/phototak-booth-form.ts",
-          "hash": "6420328882426625868",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/material",
-            "npm:@angular/forms",
-            "shared",
-            "d-mat-component",
-            "npm:rxjs"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/components/phototak-booths-in-branch-form.ts",
-          "hash": "17965706168890852543",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/common",
-            "npm:@angular/material",
-            "d-mat-kit",
-            "shared"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/components/phototak-branch-dialog.ts",
-          "hash": "6407562460001606582",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/forms",
-            "npm:@angular/material",
-            "d-mat-component"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/components/phototak-frame-form.ts",
-          "hash": "6151964101363502434",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/material",
-            "npm:@angular/forms",
-            "d-mat-component",
-            "shared",
-            "npm:rxjs"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/components/phototak-frame-tab.ts",
-          "hash": "5725212234279101807",
-          "deps": [
-            "npm:@angular/common",
-            "npm:@angular/core",
-            "npm:@angular/material",
-            "d-mat-kit"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/components/phototak-topic-form.ts",
-          "hash": "12877680640502282354",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/material",
-            "npm:@angular/forms",
-            "d-mat-component",
-            "shared",
-            "npm:rxjs"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/components/phototak-voucher-form.ts",
-          "hash": "10540354967609253921",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/forms",
-            "npm:@angular/material",
-            "d-mat-component",
-            "shared",
-            "npm:rxjs"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/components/summery.ts",
-          "hash": "1453448534951398783",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/material",
-            "shared"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/components/user-form.ts",
-          "hash": "16308617956211243469",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/material",
-            "d-mat-component",
-            "npm:@angular/forms",
-            "npm:@angular/common",
-            "shared",
-            "d-mat-kit"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/guards/authentication.guard.ts",
-          "hash": "14080957846102552944",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/router",
-            "d-mat-kit"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/guards/login-otp.guard.ts",
-          "hash": "6045134712534791870",
-          "deps": [
-            "npm:@angular/router"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/guards/reset-password.guard.ts",
-          "hash": "13795077320461991478",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/router",
-            "d-mat-kit"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/interceptors/authorize.interceptor.ts",
-          "hash": "12052116971741384959",
-          "deps": [
-            "npm:@angular/common",
-            "npm:@angular/core",
-            "npm:rxjs"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/layout/right-sidenav.ts",
-          "hash": "7058421501896585506",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/material",
-            "shared",
-            "npm:rxjs",
-            "npm:@angular/common",
-            "d-mat-component",
-            "npm:date-fns",
-            "npm:@angular/router",
-            "npm:@angular/cdk"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/layout/toolbar.ts",
-          "hash": "6911159348473923416",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/material",
-            "shared",
-            "npm:@angular/router",
-            "npm:rxjs"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/layout/user-profile.ts",
-          "hash": "1933299646310167574",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/material"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/models/account/account.ts",
-          "hash": "8356345754209263684"
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/models/auth/auth-user.ts",
-          "hash": "4476007320524613718"
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/models/company/phototak-branch.ts",
-          "hash": "12903464322469232658",
-          "deps": [
-            "shared"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/models/phototak/booth.ts",
-          "hash": "4064258744258206453",
-          "deps": [
-            "shared"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/models/phototak/dashboard.ts",
-          "hash": "14578958312005386988",
-          "deps": [
-            "shared"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/models/phototak/frame.ts",
-          "hash": "14792693179019203719",
-          "deps": [
-            "shared"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/models/phototak/invoice-detail.ts",
-          "hash": "2724354987601474358",
-          "deps": [
-            "shared"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/models/phototak/invoice.ts",
-          "hash": "2058574516738442632"
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/models/phototak/payment.ts",
-          "hash": "14032971154968977929"
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/models/phototak/setting.ts",
-          "hash": "8663594857689780696"
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/models/phototak/topic.ts",
-          "hash": "5537104840267902269",
-          "deps": [
-            "shared"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/models/phototak/voucher.ts",
-          "hash": "5430439162134997824",
-          "deps": [
-            "shared"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/models/shared/notification.ts",
-          "hash": "9654621381568369938"
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/models/shared/param-key.ts",
-          "hash": "17010375595047199603"
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/models/shared/summery.ts",
-          "hash": "6933013130341286725"
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/models/transaction/bank-account.ts",
-          "hash": "3923762837740679375"
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/pages/account/account-table.ts",
-          "hash": "15126456932874038360",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/common",
-            "npm:@angular/material",
-            "npm:rxjs",
-            "shared",
-            "d-mat-kit"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/pages/auth/email-confirm.ts",
-          "hash": "5113501209665721595",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/router",
-            "npm:@angular/material",
-            "npm:@angular/common",
-            "npm:rxjs",
-            "npm:date-fns",
-            "d-mat-component",
-            "shared",
-            "d-mat-kit"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/pages/auth/forgot-password.ts",
-          "hash": "2955637692736217498",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/forms",
-            "npm:@angular/material",
-            "d-mat-component",
-            "shared",
-            "npm:@angular/common"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/pages/auth/login-otp.ts",
-          "hash": "297534714013779049",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/router",
-            "npm:@angular/forms",
-            "npm:rxjs",
-            "npm:@angular/common",
-            "npm:date-fns",
-            "d-mat-component",
-            "shared"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/pages/auth/login.ts",
-          "hash": "14728963395939685514",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/forms",
-            "npm:@angular/material",
-            "npm:@angular/router",
-            "d-mat-component",
-            "npm:@angular/common",
-            "shared"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/pages/auth/reset-password.ts",
-          "hash": "3358118385043460274",
-          "deps": [
-            "npm:@angular/core",
-            "d-mat-component",
-            "npm:@angular/router",
-            "npm:@angular/forms",
-            "npm:rxjs",
-            "npm:@angular/material",
-            "npm:@angular/common",
-            "shared"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/pages/home/not-found.ts",
-          "hash": "17334975618405878482",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/material",
-            "npm:@angular/router",
-            "npm:@angular/forms"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/pages/phototak/booth-error-tab.ts",
-          "hash": "17686912107755089843",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/material",
-            "d-mat-kit",
-            "npm:@angular/common",
-            "shared"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/pages/phototak/booth-invoices.ts",
-          "hash": "16393284548101540097",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/material",
-            "d-mat-kit",
-            "npm:@angular/common"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/pages/phototak/booth-setting-view.ts",
-          "hash": "12849944438639990138",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/common",
-            "npm:@angular/material"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/pages/phototak/booth-table.ts",
-          "hash": "17959766115158442399",
-          "deps": [
-            "npm:@angular/core",
-            "shared",
-            "npm:@angular/material",
-            "npm:rxjs",
-            "npm:@angular/common",
-            "d-mat-kit",
-            "npm:@angular/forms",
-            "d-mat-component"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/pages/phototak/branch-table.ts",
-          "hash": "6626941508563116997",
-          "deps": [
-            "npm:@angular/common",
-            "npm:@angular/core",
-            "shared",
-            "npm:rxjs",
-            "npm:@angular/material",
-            "d-mat-kit",
-            "npm:@angular/router"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/pages/phototak/dashboard-table.ts",
-          "hash": "11730207355755941304",
-          "deps": [
-            "npm:@angular/core",
-            "shared",
-            "npm:echarts",
-            "npm:@angular/material",
-            "npm:@angular/forms",
-            "npm:@angular/common"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/pages/phototak/frame-table.ts",
-          "hash": "9837708700547942043",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/common",
-            "d-mat-kit",
-            "npm:@angular/material",
-            "npm:@angular/forms",
-            "d-mat-component",
-            "shared",
-            "npm:rxjs"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/pages/phototak/invoice-detail.ts",
-          "hash": "12357867484756249443",
-          "deps": [
-            "npm:@angular/core",
-            "d-mat-kit",
-            "npm:@angular/common",
-            "npm:@angular/material"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/pages/phototak/invoice-table.ts",
-          "hash": "5556724161117885282",
-          "deps": [
-            "npm:@angular/core",
-            "shared",
-            "npm:@angular/material",
-            "npm:@angular/common",
-            "d-mat-kit",
-            "npm:@angular/forms",
-            "d-mat-component"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/pages/phototak/payment-table.ts",
-          "hash": "15304861549972850096",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/common",
-            "npm:@angular/material",
-            "shared",
-            "d-mat-kit"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/pages/phototak/setting-history-table.ts",
-          "hash": "17978263077386404292",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/common",
-            "npm:@angular/material",
-            "shared"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/pages/phototak/setting-table.ts",
-          "hash": "9120631602061068224",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/forms",
-            "npm:@angular/material",
-            "npm:@angular/common",
-            "npm:rxjs"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/pages/phototak/topic-table.ts",
-          "hash": "17761270571571464517",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/material",
-            "shared",
-            "d-mat-kit",
-            "npm:@angular/common",
-            "npm:@angular/forms",
-            "d-mat-component",
-            "npm:rxjs"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/pages/phototak/voucher-invoices-tab.ts",
-          "hash": "4776648557036215336",
-          "deps": [
-            "npm:@angular/common",
-            "npm:@angular/core",
-            "npm:@angular/material",
-            "d-mat-kit"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/pages/phototak/voucher-table.ts",
-          "hash": "13294122440726619292",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/material",
-            "shared",
-            "d-mat-kit",
-            "npm:rxjs",
-            "npm:@angular/common",
-            "npm:@angular/forms",
-            "d-mat-component",
-            "npm:@angular/router"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/providers/date-format.provider.ts",
-          "hash": "15964699079517451574",
-          "deps": [
-            "npm:@angular/common",
-            "npm:@angular/core",
-            "npm:@danielmoncada/angular-datetime-picker"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/providers/image.provider.ts",
-          "hash": "17582839098170551450",
-          "deps": [
-            "npm:@angular/common"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/providers/initialize-app.provider.ts",
-          "hash": "5108222109194100489",
-          "deps": [
-            "npm:@angular/common",
-            "npm:@angular/core",
-            "npm:@angular/platform-browser",
-            "npm:rxjs",
-            "npm:@angular/router"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/providers/material.provider.ts",
-          "hash": "10480670593730282604",
-          "deps": [
-            "npm:@angular/material",
-            "shared"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/providers/shared-lib.provider.ts",
-          "hash": "17055486961225421057",
-          "deps": [
-            "shared",
-            "d-mat-component",
-            "d-mat-kit",
-            "npm:date-fns"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/services/account.service.ts",
-          "hash": "11023873551649467110",
-          "deps": [
-            "npm:@angular/common",
-            "npm:@angular/core",
-            "npm:rxjs",
-            "shared"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/services/auth.service.ts",
-          "hash": "15907234488283430076",
-          "deps": [
-            "npm:@angular/common",
-            "npm:@angular/core",
-            "npm:@angular/router",
-            "npm:rxjs",
-            "shared",
-            "d-mat-component"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/services/locale.service.ts",
-          "hash": "14810952545226555117",
-          "deps": [
-            "npm:@angular/core",
-            "shared"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/services/notification.service.ts",
-          "hash": "11804756840061115853",
-          "deps": [
-            "npm:@angular/core",
-            "shared"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/services/phototak-booth.service.ts",
-          "hash": "10166879885946954683",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/common",
-            "npm:rxjs",
-            "shared"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/services/phototak-branch.service.ts",
-          "hash": "6501969911786407449",
-          "deps": [
-            "npm:@angular/common",
-            "npm:@angular/core",
-            "shared",
-            "npm:rxjs",
-            "d-mat-component"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/services/phototak-dashboard.ts",
-          "hash": "5345948177764518403",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/common",
-            "shared",
-            "npm:rxjs"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/services/phototak-frame.service.ts",
-          "hash": "2369822179697945361",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/common",
-            "npm:rxjs",
-            "shared"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/services/phototak-invoice.service.ts",
-          "hash": "332410367515958173",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/common",
-            "npm:rxjs",
-            "shared"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/services/phototak-paging.service.ts",
-          "hash": "16615222884187404517",
-          "deps": [
-            "npm:@angular/common",
-            "npm:rxjs",
-            "shared"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/services/phototak-payment.service.ts",
-          "hash": "12237270160893080936",
-          "deps": [
-            "npm:@angular/common",
-            "npm:@angular/core",
-            "npm:rxjs",
-            "shared"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/services/phototak-setting.service.ts",
-          "hash": "8582381971379425922",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/common",
-            "npm:rxjs"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/services/phototak-topic.service.ts",
-          "hash": "12733708442023097531",
-          "deps": [
-            "npm:@angular/core",
-            "shared",
-            "npm:@angular/common",
-            "npm:rxjs"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/services/phototak-voucher.ts",
-          "hash": "11811568795571530426",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/common",
-            "npm:rxjs"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/services/summery.service.ts",
-          "hash": "9377966920240552082",
-          "deps": [
-            "npm:@angular/common",
-            "npm:@angular/core",
-            "npm:rxjs"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/utils/constants.ts",
-          "hash": "17291755390480143994"
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/utils/dialog-form.ts",
-          "hash": "9655424912103289174",
-          "deps": [
-            "npm:@angular/material",
-            "npm:@angular/cdk",
-            "npm:@angular/common",
-            "npm:rxjs",
-            "d-mat-component"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/utils/nav-items.ts",
-          "hash": "13888836297233083342"
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/utils/server-date.ts",
-          "hash": "6679503318444701083",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/common"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/utils/validation.ts",
-          "hash": "13837679188016019606",
-          "deps": [
-            "d-mat-component"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/app/utils/validators.ts",
-          "hash": "10458006885249674199",
-          "deps": [
-            "npm:@angular/forms"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/environments/environment.development.ts",
-          "hash": "16258569693108293914"
-        },
-        {
-          "file": "apps/NEXT.Retail/src/environments/environment.ts",
-          "hash": "1765890512210453323"
-        },
-        {
-          "file": "apps/NEXT.Retail/src/index.html",
-          "hash": "8251395209028880206"
-        },
-        {
-          "file": "apps/NEXT.Retail/src/locales/messages.en.xlf",
-          "hash": "9364634349063967684"
-        },
-        {
-          "file": "apps/NEXT.Retail/src/locales/messages.xlf",
-          "hash": "12855579709957546374"
-        },
-        {
-          "file": "apps/NEXT.Retail/src/main.ts",
-          "hash": "1398396321448941253",
-          "deps": [
-            "npm:@angular/platform-browser"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/src/styles.scss",
-          "hash": "1076516630352732437"
-        },
-        {
-          "file": "apps/NEXT.Retail/src/test-setup.ts",
-          "hash": "1917999429567095215",
-          "deps": [
-            "npm:jest-preset-angular"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/tailwind.config.js",
-          "hash": "9022828621327317833",
-          "deps": [
-            "npm:@nx/angular"
-          ]
-        },
-        {
-          "file": "apps/NEXT.Retail/tsconfig.app.json",
-          "hash": "16784008129698426091"
-        },
-        {
-          "file": "apps/NEXT.Retail/tsconfig.editor.json",
-          "hash": "1055794200401717100"
-        },
-        {
-          "file": "apps/NEXT.Retail/tsconfig.json",
-          "hash": "2765217219791683445"
-        },
-        {
-          "file": "apps/NEXT.Retail/tsconfig.spec.json",
-          "hash": "2927375835638640771"
-        }
-      ],
       "d-mat-kit": [
         {
           "file": "libs/d-mat-kit/README.md",
@@ -1954,473 +2416,6 @@
           "hash": "2927375835638640771"
         }
       ],
-      "shared": [
-        {
-          "file": "libs/shared/README.md",
-          "hash": "18321119346861532697"
-        },
-        {
-          "file": "libs/shared/eslint.config.mjs",
-          "hash": "9628975637710176443",
-          "deps": [
-            "npm:@nx/eslint-plugin"
-          ]
-        },
-        {
-          "file": "libs/shared/jest.config.ts",
-          "hash": "14509362061543395623"
-        },
-        {
-          "file": "libs/shared/project.json",
-          "hash": "15150154718321130897"
-        },
-        {
-          "file": "libs/shared/src/index.ts",
-          "hash": "14923565889463395235"
-        },
-        {
-          "file": "libs/shared/src/lib/components/date-range-picker-pill.component.ts",
-          "hash": "16565073688436137028",
-          "deps": [
-            "npm:@angular/cdk",
-            "npm:@angular/core",
-            "npm:@angular/material",
-            "d-mat-component"
-          ]
-        },
-        {
-          "file": "libs/shared/src/lib/components/files-displayer.component.ts",
-          "hash": "1051721220788868734",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/material",
-            "npm:@angular/cdk",
-            "d-mat-component"
-          ]
-        },
-        {
-          "file": "libs/shared/src/lib/components/notif-prompt.component.ts",
-          "hash": "429167245174016933",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/material",
-            "d-mat-component",
-            "npm:rxjs"
-          ]
-        },
-        {
-          "file": "libs/shared/src/lib/components/select-pill.component.ts",
-          "hash": "6366143122225883458",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/material",
-            "npm:@angular/common",
-            "d-mat-component",
-            "npm:@angular/cdk"
-          ]
-        },
-        {
-          "file": "libs/shared/src/lib/components/select-search-pill.component.ts",
-          "hash": "7084662954077134052",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/material",
-            "d-mat-component",
-            "npm:rxjs",
-            "npm:@angular/cdk",
-            "npm:@angular/common"
-          ]
-        },
-        {
-          "file": "libs/shared/src/lib/components/spinner.component.ts",
-          "hash": "11723539949421385143",
-          "deps": [
-            "npm:@angular/cdk",
-            "npm:@angular/core",
-            "npm:@angular/material"
-          ]
-        },
-        {
-          "file": "libs/shared/src/lib/components/table-column-toggler.component.ts",
-          "hash": "4088622887506396092",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/material",
-            "d-mat-kit",
-            "npm:@angular/cdk",
-            "d-mat-component"
-          ]
-        },
-        {
-          "file": "libs/shared/src/lib/components/table-date-range-picker-header.component.ts",
-          "hash": "15660461361786638989",
-          "deps": [
-            "npm:@angular/core",
-            "d-mat-component",
-            "npm:@angular/material"
-          ]
-        },
-        {
-          "file": "libs/shared/src/lib/components/table-number-range-header.component.ts",
-          "hash": "6584110600202647675",
-          "deps": [
-            "npm:@angular/core",
-            "d-mat-component",
-            "npm:@angular/material",
-            "npm:@angular/forms",
-            "npm:@angular/cdk"
-          ]
-        },
-        {
-          "file": "libs/shared/src/lib/components/table-search-bar.component.ts",
-          "hash": "5088853291301169790",
-          "deps": [
-            "npm:@angular/cdk",
-            "npm:@angular/core",
-            "npm:@angular/material",
-            "npm:rxjs",
-            "d-mat-component",
-            "npm:@angular/common"
-          ]
-        },
-        {
-          "file": "libs/shared/src/lib/components/table-select-header.component.ts",
-          "hash": "8845280874511569425",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/material",
-            "npm:@angular/cdk"
-          ]
-        },
-        {
-          "file": "libs/shared/src/lib/components/table-select-search-header.component.ts",
-          "hash": "14584411024237557471",
-          "deps": [
-            "npm:@angular/core",
-            "npm:rxjs",
-            "d-mat-component",
-            "npm:@angular/material"
-          ]
-        },
-        {
-          "file": "libs/shared/src/lib/directives/authorize.directive.ts",
-          "hash": "7278283832726961646",
-          "deps": [
-            "npm:@angular/cdk",
-            "npm:@angular/core"
-          ]
-        },
-        {
-          "file": "libs/shared/src/lib/directives/copiable.directive.ts",
-          "hash": "14294448940082704804",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/cdk",
-            "d-mat-kit"
-          ]
-        },
-        {
-          "file": "libs/shared/src/lib/directives/right-sidenav.directive.ts",
-          "hash": "15963743384149635419",
-          "deps": [
-            "npm:@angular/core"
-          ]
-        },
-        {
-          "file": "libs/shared/src/lib/directives/scan-page.directive.ts",
-          "hash": "11808595902641242468",
-          "deps": [
-            "npm:@angular/core"
-          ]
-        },
-        {
-          "file": "libs/shared/src/lib/directives/select-menu.directive.ts",
-          "hash": "1213467359786242484",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/material",
-            "npm:rxjs"
-          ]
-        },
-        {
-          "file": "libs/shared/src/lib/guards/can-deactive.guard.ts",
-          "hash": "17053442491101239494",
-          "deps": [
-            "npm:@angular/router",
-            "npm:rxjs"
-          ]
-        },
-        {
-          "file": "libs/shared/src/lib/guards/reset-params.guard.ts",
-          "hash": "754663976713759760",
-          "deps": [
-            "npm:@angular/router"
-          ]
-        },
-        {
-          "file": "libs/shared/src/lib/guards/unauthenticated.guard.ts",
-          "hash": "10896996347215572266",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/router",
-            "npm:rxjs"
-          ]
-        },
-        {
-          "file": "libs/shared/src/lib/interceptors/cache.interceptor.ts",
-          "hash": "7749752835237092230",
-          "deps": [
-            "npm:@angular/common",
-            "npm:rxjs",
-            "npm:@angular/core"
-          ]
-        },
-        {
-          "file": "libs/shared/src/lib/interceptors/response.interceptor.ts",
-          "hash": "13570395056399893619",
-          "deps": [
-            "npm:@angular/common",
-            "npm:rxjs",
-            "npm:@angular/core",
-            "d-mat-kit"
-          ]
-        },
-        {
-          "file": "libs/shared/src/lib/layout/bottom-nav.component.ts",
-          "hash": "13486954063777653330",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/material",
-            "npm:@angular/router"
-          ]
-        },
-        {
-          "file": "libs/shared/src/lib/layout/sidenav-collapsed-list.component.ts",
-          "hash": "7727934017671354146",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/material",
-            "npm:@angular/router"
-          ]
-        },
-        {
-          "file": "libs/shared/src/lib/layout/sidenav-expanded-list.component.ts",
-          "hash": "1141174226476370361",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/material",
-            "npm:@angular/common",
-            "npm:@angular/router",
-            "npm:@angular/cdk"
-          ]
-        },
-        {
-          "file": "libs/shared/src/lib/layout/sidenav.component.ts",
-          "hash": "11248851366014159614",
-          "deps": [
-            "npm:@angular/cdk",
-            "npm:@angular/core",
-            "npm:@angular/material",
-            "npm:rxjs",
-            "npm:@angular/router"
-          ]
-        },
-        {
-          "file": "libs/shared/src/lib/models/auth-options.ts",
-          "hash": "12544185930997523055"
-        },
-        {
-          "file": "libs/shared/src/lib/models/auth-service.ts",
-          "hash": "5646183562739895481",
-          "deps": [
-            "npm:@angular/core"
-          ]
-        },
-        {
-          "file": "libs/shared/src/lib/models/echarts.ts",
-          "hash": "12599777320062499475",
-          "deps": [
-            "npm:echarts"
-          ]
-        },
-        {
-          "file": "libs/shared/src/lib/models/file-like.ts",
-          "hash": "4686541754942800063"
-        },
-        {
-          "file": "libs/shared/src/lib/models/firebase-config.ts",
-          "hash": "7065250475489385711"
-        },
-        {
-          "file": "libs/shared/src/lib/models/loading-status.ts",
-          "hash": "2796620779276019075"
-        },
-        {
-          "file": "libs/shared/src/lib/models/nav-item.ts",
-          "hash": "7353913683992433829",
-          "deps": [
-            "npm:@angular/router"
-          ]
-        },
-        {
-          "file": "libs/shared/src/lib/models/number-range-value.ts",
-          "hash": "18433331934681825397"
-        },
-        {
-          "file": "libs/shared/src/lib/models/option.ts",
-          "hash": "40477978256848750"
-        },
-        {
-          "file": "libs/shared/src/lib/models/page-result.ts",
-          "hash": "11739699440826743938"
-        },
-        {
-          "file": "libs/shared/src/lib/models/phototak-dashboard-query-type.ts",
-          "hash": "7388729555848805348"
-        },
-        {
-          "file": "libs/shared/src/lib/models/phototak-layoutType.ts",
-          "hash": "6409177262680572352"
-        },
-        {
-          "file": "libs/shared/src/lib/models/phototak-paymentMethod.ts",
-          "hash": "3654172699547525065"
-        },
-        {
-          "file": "libs/shared/src/lib/models/phototak-status.ts",
-          "hash": "11734439821613215495"
-        },
-        {
-          "file": "libs/shared/src/lib/models/phototak-voucher-status.ts",
-          "hash": "14703170946220350165"
-        },
-        {
-          "file": "libs/shared/src/lib/models/query-parameters.ts",
-          "hash": "1013393267926996527"
-        },
-        {
-          "file": "libs/shared/src/lib/models/summery-item.ts",
-          "hash": "1867723600401376492"
-        },
-        {
-          "file": "libs/shared/src/lib/services/cache-resolver.service.ts",
-          "hash": "6062639734547100048",
-          "deps": [
-            "npm:@angular/common",
-            "npm:@angular/core",
-            "npm:date-fns"
-          ]
-        },
-        {
-          "file": "libs/shared/src/lib/services/cookies.service.ts",
-          "hash": "10201475926717986767",
-          "deps": [
-            "npm:@angular/core",
-            "npm:ngx-cookie-service"
-          ]
-        },
-        {
-          "file": "libs/shared/src/lib/services/firebase-messaging.service.ts",
-          "hash": "8880589060060535198",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/fire",
-            "npm:rxjs",
-            "npm:@angular/material"
-          ]
-        },
-        {
-          "file": "libs/shared/src/lib/services/paging.service.ts",
-          "hash": "2709282331248029107",
-          "deps": [
-            "npm:@angular/common",
-            "npm:@angular/core",
-            "d-mat-component",
-            "npm:rxjs",
-            "npm:@angular/material"
-          ]
-        },
-        {
-          "file": "libs/shared/src/lib/services/sidenav.service.ts",
-          "hash": "15258036649602682359",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/cdk",
-            "npm:rxjs",
-            "npm:@angular/material"
-          ]
-        },
-        {
-          "file": "libs/shared/src/lib/services/storage.service.ts",
-          "hash": "1242568781928088285",
-          "deps": [
-            "npm:@angular/core"
-          ]
-        },
-        {
-          "file": "libs/shared/src/lib/tokens/index.ts",
-          "hash": "5250133128265685310",
-          "deps": [
-            "npm:@angular/common",
-            "npm:@angular/core"
-          ]
-        },
-        {
-          "file": "libs/shared/src/lib/utils/common-utils.ts",
-          "hash": "7415198636476745449",
-          "deps": [
-            "npm:exceljs",
-            "npm:file-saver"
-          ]
-        },
-        {
-          "file": "libs/shared/src/lib/utils/d-mat-component-intl.ts",
-          "hash": "8836781039973219449",
-          "deps": [
-            "d-mat-component",
-            "npm:@angular/core"
-          ]
-        },
-        {
-          "file": "libs/shared/src/lib/utils/paginator-intl.ts",
-          "hash": "13260638304970492470",
-          "deps": [
-            "npm:@angular/material",
-            "d-mat-component"
-          ]
-        },
-        {
-          "file": "libs/shared/src/lib/utils/theme-state.ts",
-          "hash": "13344862793618063629",
-          "deps": [
-            "npm:@angular/core",
-            "npm:@angular/common"
-          ]
-        },
-        {
-          "file": "libs/shared/src/styles/styles.scss",
-          "hash": "12555321556636677478"
-        },
-        {
-          "file": "libs/shared/src/test-setup.ts",
-          "hash": "1917999429567095215",
-          "deps": [
-            "npm:jest-preset-angular"
-          ]
-        },
-        {
-          "file": "libs/shared/tsconfig.json",
-          "hash": "12141323147397820603"
-        },
-        {
-          "file": "libs/shared/tsconfig.lib.json",
-          "hash": "16633733608007622192"
-        },
-        {
-          "file": "libs/shared/tsconfig.spec.json",
-          "hash": "2927375835638640771"
-        }
-      ],
       "@next.client/source": [
         {
           "file": ".claude/launch.json",
@@ -2467,8 +2462,8 @@
           "hash": "7508527920905238744"
         },
         {
-          "file": "apps/apps.txt",
-          "hash": "14307953751791732327"
+          "file": "build-warnings.log",
+          "hash": "5130352192594250282"
         },
         {
           "file": "eslint.config.mjs",

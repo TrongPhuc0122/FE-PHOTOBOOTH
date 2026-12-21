@@ -2,7 +2,7 @@ import { Injectable } from "@angular/core";
 import { PhototakPagingService } from "./phototak-paging.service";
 import { ParamKey } from "../models/shared/param-key";
 import { Frame, FrameOptions } from "../models/phototak/frame";
-import { environment } from '../../environments/environment.development';
+import { environment } from '../../environments/environment';
 import { HttpContext, HttpParams } from "@angular/common/http";
 import { map, Observable } from "rxjs";
 import { PageResult } from "@next.client/shared";

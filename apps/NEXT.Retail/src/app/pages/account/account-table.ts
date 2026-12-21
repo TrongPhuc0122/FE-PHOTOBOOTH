@@ -1,3 +1,5 @@
+import { AuthorizeDirective } from '@next.client/shared';
+import { Permissions } from '../../utils/permissions';
 import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { HttpContext, HttpErrorResponse } from '@angular/common/http';
@@ -19,6 +21,7 @@ import { AuthService } from '../../services/auth.service';
 @Component({
   selector: 'account-table',
   imports: [
+        AuthorizeDirective,
     DTableModule,
     MatButtonModule,
     MatIconModule,
@@ -30,7 +33,7 @@ import { AuthService } from '../../services/auth.service';
   template: `
     <section class="flex flex-wrap-reverse justify-end gap-2 mb-2">
       <table-search-bar (search)="search($event)"></table-search-bar>
-      <button mat-flat-button (click)="openForm()">
+      <button *authBy="P.UserWrite" mat-flat-button (click)="openForm()">
         <mat-icon>add</mat-icon>
         <span class="max-sm:hidden">Thêm tài khoản</span>
       </button>
@@ -72,14 +75,14 @@ import { AuthService } from '../../services/auth.service';
 
         <ng-container *dCellDef="'roles'; let account">
           @for (role of account.roles ?? []; track role.id) {
-            <span class="mr-1 rounded-lg bg-[var(--mat-sys-secondary-container)] px-2 py-0.5 text-xs">{{ role.name }}</span>
+            <span class="whitespace-nowrap mr-1 rounded-lg bg-[var(--mat-sys-secondary-container)] px-2 py-0.5 text-xs">{{ role.name }}</span>
           } @empty {
             <span class="text-[var(--mat-sys-outline)]">-</span>
           }
         </ng-container>
 
         <ng-container *dCellDef="'actions'; let account">
-          <button
+          <button *authBy="P.UserDelete"
             mat-icon-button
             class="!text-red-600"
             matTooltip="Xóa tài khoản"
@@ -102,6 +105,7 @@ import { AuthService } from '../../services/auth.service';
   `,
 })
 export class AccountTable implements OnInit {
+    readonly P = Permissions;
   private readonly _service = inject(AccountService);
   private readonly _dialog = inject(MatDialog);
   private readonly _destroyRef = inject(DestroyRef);

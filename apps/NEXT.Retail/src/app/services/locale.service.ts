@@ -1,6 +1,6 @@
 import { inject, Injectable, LOCALE_ID } from '@angular/core';
 import { StorageService } from '@next.client/shared';
-import { environment } from '../../environments/environment.development';
+import { environment } from '../../environments/environment';
 import { PREFERED_LOCALE_KEY } from '../utils/constants';
 
 @Injectable({

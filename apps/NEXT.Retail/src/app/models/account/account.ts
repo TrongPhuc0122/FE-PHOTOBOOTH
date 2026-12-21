@@ -29,7 +29,7 @@ export type CreateAccount = {
 };
 
 /**
- * Backend chưa có endpoint liệt kê vai trò; đây là vai trò được seed sẵn (SeedData.AdminRoleId).
+ * Backend chưa có endpoint liệt kê vai trò; đây là vai trò được seed sẵn (SeedData.AdminRoleId, StaffRoleId).
  * Thêm vai trò mới ở backend thì bổ sung vào đây.
  */
 export const KNOWN_ROLES: Role[] = [
@@ -37,5 +37,11 @@ export const KNOWN_ROLES: Role[] = [
     id: '11111111-1111-1111-1111-111111111111',
     name: 'Admin',
     description: 'Toàn quyền hệ thống',
+  },
+  {
+    // SeedData.StaffRoleId
+    id: '22222222-2222-2222-2222-222222222222',
+    name: 'Staff',
+    description: 'Nhân viên vận hành booth: xem dữ liệu, xử lý lỗi booth',
   },
 ];

@@ -205,24 +205,12 @@
                   }
                 ],
                 "outputHashing": "all",
-                "fileReplacements": [
-                  {
-                    "replace": "apps/NEXT.Retail/src/environments/environment.development.ts",
-                    "with": "apps/NEXT.Retail/src/environments/environment.ts"
-                  }
-                ],
                 "serviceWorker": "apps/NEXT.Retail/ngsw-config.json"
               },
               "development": {
                 "optimization": false,
                 "extractLicenses": false,
-                "sourceMap": true,
-                "fileReplacements": [
-                  {
-                    "replace": "apps/NEXT.Retail/src/environments/environment.ts",
-                    "with": "apps/NEXT.Retail/src/environments/environment.development.ts"
-                  }
-                ]
+                "sourceMap": true
               },
               "vi": {
                 "localize": [
@@ -44297,5 +44285,5 @@
   },
   "version": "6.0",
   "errors": [],
-  "computedAt": 1796877066039
+  "computedAt": 1797826330318
 }

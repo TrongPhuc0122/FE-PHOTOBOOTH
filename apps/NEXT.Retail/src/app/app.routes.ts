@@ -21,6 +21,8 @@ import { DashboardTable } from './pages/phototak/dashboard-table';
 import { SettingTable } from './pages/phototak/setting-table';
 import { PaymentTable } from './pages/phototak/payment-table';
 import { SettingHistoryTable } from './pages/phototak/setting-history-table';
+import { permissionGuard } from './guards/permission.guard';
+import { Permissions } from './utils/permissions';
 
 export const appRoutes: Route[] = [
   {
@@ -61,31 +63,31 @@ export const appRoutes: Route[] = [
   {
     path: 'account',
     runGuardsAndResolvers: 'always',
-    canActivateChild: [authenticationGuard],
+    canActivateChild: [authenticationGuard, permissionGuard],
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'list' },
-      { path: 'list', component: AccountTable, data: { title: navItems[0]!.children![0]!.label } },
+      { path: 'list', component: AccountTable, data: { title: navItems[0]!.children![0]!.label, permissions: [Permissions.UserRead] } },
     ],
   },
   // ===== PHOTOBOOTH (phải đăng nhập) =====
   {
     path: '',
     runGuardsAndResolvers: 'always',
-    canActivateChild: [authenticationGuard],
+    canActivateChild: [authenticationGuard, permissionGuard],
     children: [
-      { path: 'branch', component: BranchTable, data: { title: navItems[1]!.label } },
-      { path: 'booth', component: BoothTable, data: { title: navItems[2]!.label } },
-      { path: 'voucher', component: VoucherTable, data: { title: navItems[3]!.label } },
-      { path: 'invoice', component: PhototakInvoiceTable, data: { title: navItems[4]!.label } },
-      { path: 'dashboard', component: DashboardTable, data: { title: navItems[5]!.label } },
-      { path: 'payment', component: PaymentTable, data: { title: navItems[7]!.label } },
+      { path: 'branch', component: BranchTable, data: { title: navItems[1]!.label, permissions: [Permissions.BranchRead] } },
+      { path: 'booth', component: BoothTable, data: { title: navItems[2]!.label, permissions: [Permissions.BoothRead] } },
+      { path: 'voucher', component: VoucherTable, data: { title: navItems[3]!.label, permissions: [Permissions.VoucherRead] } },
+      { path: 'invoice', component: PhototakInvoiceTable, data: { title: navItems[4]!.label, permissions: [Permissions.InvoiceRead] } },
+      { path: 'dashboard', component: DashboardTable, data: { title: navItems[5]!.label, permissions: [Permissions.DashboardRead] } },
+      { path: 'payment', component: PaymentTable, data: { title: navItems[7]!.label, permissions: [Permissions.PaymentRead] } },
       {
         path: 'setting',
         children: [
-          { path: 'topic', component: TopicTable, data: { title: navItems[6]!.children![0]!.label } },
-          { path: 'frame', component: FrameTable, data: { title: navItems[6]!.children![1]!.label } },
-          { path: 'setting', component: SettingTable, data: { title: navItems[6]!.children![2]!.label } },
-          { path: 'history', component: SettingHistoryTable, data: { title: navItems[6]!.children![3]!.label } },
+          { path: 'topic', component: TopicTable, data: { title: navItems[6]!.children![0]!.label, permissions: [Permissions.TopicRead] } },
+          { path: 'frame', component: FrameTable, data: { title: navItems[6]!.children![1]!.label, permissions: [Permissions.FrameRead] } },
+          { path: 'setting', component: SettingTable, data: { title: navItems[6]!.children![2]!.label, permissions: [Permissions.SettingRead] } },
+          { path: 'history', component: SettingHistoryTable, data: { title: navItems[6]!.children![3]!.label, permissions: [Permissions.SettingRead] } },
         ],
       },
     ],

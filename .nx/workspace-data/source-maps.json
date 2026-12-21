@@ -424,10 +424,6 @@
       "apps/NEXT.Retail/project.json",
       "nx/core/project-json"
     ],
-    "targets.build.configurations.production.fileReplacements": [
-      "apps/NEXT.Retail/project.json",
-      "nx/core/project-json"
-    ],
     "targets.build.configurations.production.serviceWorker": [
       "apps/NEXT.Retail/project.json",
       "nx/core/project-json"
@@ -445,10 +441,6 @@
       "nx/core/project-json"
     ],
     "targets.build.configurations.development.sourceMap": [
-      "apps/NEXT.Retail/project.json",
-      "nx/core/project-json"
-    ],
-    "targets.build.configurations.development.fileReplacements": [
       "apps/NEXT.Retail/project.json",
       "nx/core/project-json"
     ],

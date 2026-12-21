@@ -11,7 +11,7 @@ import {
   RouterModule,
 } from '@angular/router';
 import { LocaleService } from '../services/locale.service';
-import { environment } from '../../environments/environment.development';
+import { environment } from '../../environments/environment';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { filter, map, startWith } from 'rxjs';
 import { UserProfile } from './user-profile';

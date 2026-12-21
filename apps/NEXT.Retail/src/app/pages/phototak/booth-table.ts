@@ -1,3 +1,5 @@
+import { AuthorizeDirective } from '@next.client/shared';
+import { Permissions } from '../../utils/permissions';
 import { AfterViewInit, Component, computed, DestroyRef, inject, signal, viewChild } from "@angular/core";
 import { PhototakBoothService } from "../../services/phototak-booth.service";
 import { Status, TableColumnTogglerComponent, TableSearchBarComponent } from "@next.client/shared";
@@ -10,7 +12,6 @@ import { MatPaginator, MatPaginatorModule, PageEvent } from "@angular/material/p
 import { MatDialog } from "@angular/material/dialog";
 import { PhototakBoothForm } from "../../components/phototak-booth-form";
 import { filter, take } from "rxjs";
-import { SummaryStripComponent } from "../../components/summery";
 import { CommonModule } from "@angular/common";
 import { DColumn, DTableModule } from "@next.client/d-mat-kit";
 import { MatIconModule } from "@angular/material/icon";
@@ -19,7 +20,6 @@ import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatInputModule } from "@angular/material/input";
 import { MatDialogModule, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { ValidationMessages, SelectSearchComponent } from '@next/d-mat-component';
 import { MatSelectModule } from "@angular/material/select";
 import { MatCheckboxModule } from "@angular/material/checkbox";
 import { MatMenuModule } from "@angular/material/menu";
@@ -30,10 +30,10 @@ import { BoothInvoicesTab } from "./booth-invoices";
 @Component({
     selector: 'booth',
     imports: [
+        AuthorizeDirective,
         BoothErrorTab,
         BoothInvoicesTab,
         TableSearchBarComponent,
-        SummaryStripComponent,
         CommonModule,
         DTableModule,
         MatCheckboxModule,
@@ -49,9 +49,7 @@ import { BoothInvoicesTab } from "./booth-invoices";
         MatInputModule,
         MatTabsModule,
         ReactiveFormsModule,
-        SelectSearchComponent,
         TableColumnTogglerComponent,
-        ValidationMessages,
         FormsModule,
     ],
     template: `
@@ -70,7 +68,7 @@ import { BoothInvoicesTab } from "./booth-invoices";
                             (toggled)="setDisplayedColumnsNames($event)"
                         ></table-column-toggler>
 
-                        <button mat-flat-button (click)="openBoothDialog()" aria-label="Add branch">
+                        <button *authBy="P.BoothWrite" mat-flat-button (click)="openBoothDialog()" aria-label="Add branch">
                             <mat-icon>add</mat-icon>
                             <span class="hidden sm:inline-block">Thêm booth</span>
                         </button>
@@ -115,7 +113,7 @@ import { BoothInvoicesTab } from "./booth-invoices";
 
                 <ng-container *dCellDef="'status'; let booth">
                     <span
-                        class="rounded-lg px-2 py-1 text-xs font-medium"
+                        class="whitespace-nowrap rounded-lg px-2 py-1 text-xs font-medium"
                         [ngClass]="{
                             'bg-green-50 text-green-700': (booth.status ?? Status.OFFLINE) === Status.ONLINE,
                             'bg-red-50 text-red-700': (booth.status ?? Status.OFFLINE) === Status.ERROR,
@@ -217,7 +215,7 @@ import { BoothInvoicesTab } from "./booth-invoices";
                                             <span class="font-medium">
                                                 {{ booth.paperCount ?? 0 }} / {{ booth.paperMax ?? 0 }}
                                             </span>
-                                            <button
+                                            <button *authBy="P.BoothMaintain"
                                                 mat-icon-button
                                                 class="!h-6 !w-6 !min-w-0 !p-0 !leading-6 ml-1"
                                                 [matMenuTriggerFor]="storageMenu"
@@ -261,7 +259,7 @@ import { BoothInvoicesTab } from "./booth-invoices";
                                     <!-- Action -->
                                     <div class="mt-4 flex justify-end gap-4">
 
-                                        <button
+                                        <button *authBy="P.BoothWrite"
                                             mat-button
                                             class="!text-[#003EBE]"
                                             (click)="openBoothDialog(booth)"
@@ -270,7 +268,7 @@ import { BoothInvoicesTab } from "./booth-invoices";
                                             Sửa
                                         </button>
 
-                                        <button
+                                        <button *authBy="P.BoothDelete"
                                             mat-button
                                             class="!text-red-600"
                                             (click)="deleteBooth(booth.infor.boothId, $event)"
@@ -314,6 +312,7 @@ import { BoothInvoicesTab } from "./booth-invoices";
     `,
 })
 export class BoothTable implements AfterViewInit{
+    readonly P = Permissions;
     // inject
     private readonly _boothService = inject(PhototakBoothService);
     private readonly _destroyRef = inject(DestroyRef);

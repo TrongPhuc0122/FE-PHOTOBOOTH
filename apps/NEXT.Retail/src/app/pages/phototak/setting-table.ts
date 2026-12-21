@@ -1,3 +1,5 @@
+import { AuthorizeDirective } from '@next.client/shared';
+import { Permissions } from '../../utils/permissions';
 import { Component, DestroyRef, inject, OnInit, signal } from "@angular/core";
 import { FormControl, FormGroup, ReactiveFormsModule } from "@angular/forms";
 import { MatFormFieldModule } from "@angular/material/form-field";
@@ -5,14 +7,11 @@ import { MatInputModule } from "@angular/material/input";
 import { MatSlideToggleModule } from "@angular/material/slide-toggle";
 import { MatButtonModule } from "@angular/material/button";
 import { MatIconModule } from "@angular/material/icon";
-import { MatDatepickerModule } from "@angular/material/datepicker";
-import { MatNativeDateModule } from "@angular/material/core";
 import { MatCheckboxModule } from "@angular/material/checkbox";
-import { MatExpansionModule } from "@angular/material/expansion";
-import { CommonModule } from "@angular/common";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { computed } from "@angular/core";
-import { forkJoin } from "rxjs";
+import { forkJoin, switchMap } from "rxjs";
+import { DNotification, DNotificationType } from "@next.client/d-mat-kit";
 import { PhototakSettingService } from "../../services/phototak-setting.service";
 import { PhototakBoothService } from "../../services/phototak-booth.service";
 import { PhototakBranchService } from "../../services/phototak-branch.service";
@@ -27,317 +26,351 @@ interface BranchGroup {
 @Component({
     selector: 'setting',
     imports: [
+        AuthorizeDirective,
         ReactiveFormsModule,
         MatFormFieldModule,
         MatInputModule,
         MatSlideToggleModule,
         MatButtonModule,
         MatIconModule,
-        MatDatepickerModule,
-        MatNativeDateModule,
         MatCheckboxModule,
-        MatExpansionModule,
-        CommonModule,
     ],
     template: `
-        <section class="flex flex-col gap-4 p-2 !pt-1 sm:p-4">
-            <h2 class="text-xl font-medium text-[var(--mat-sys-primary)]">Cấu hình Booth</h2>
+        <section class="page">
+            <header class="page-head">
+                <div>
+                    <h2 class="page-title">Cấu hình Booth</h2>
+                    <p class="page-sub">Chọn booth cần áp dụng, chỉnh thông số rồi lưu. Booth sẽ nhận cấu hình vào giờ áp dụng.</p>
+                </div>
+            </header>
 
-            <form [formGroup]="formGroup" class="flex flex-col gap-4">
-                <mat-accordion multi class="flex flex-col gap-3">
-                <mat-expansion-panel [expanded]="true">
-                    <mat-expansion-panel-header>
-                        <mat-panel-title>Áp dụng cho</mat-panel-title>
-                    </mat-expansion-panel-header>
-
-                    <mat-form-field class="mb-3">
-                        <mat-label>Giờ áp dụng</mat-label>
-                        <input matInput type="time" formControlName="settingTime" />
-                    </mat-form-field>
-
-                    <mat-checkbox
-                        [checked]="isAllChecked()"
-                        [indeterminate]="isAllIndeterminate()"
-                        (change)="toggleAll($event.checked)">
-                        <strong>Áp dụng cho tất cả Booth</strong>
-                    </mat-checkbox>
-
-                    <div class="flex flex-col gap-3">
-                        <div *ngFor="let group of branchGroups()" class="flex flex-col gap-1">
-                            <mat-checkbox
-                                [checked]="isBranchChecked(group)"
-                                [indeterminate]="isBranchIndeterminate(group)"
-                                (change)="toggleBranch(group, $event.checked)">
-                                {{ group.branch.branchName }}
-                            </mat-checkbox>
-
-                            <div class="pl-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1">
-                                <mat-checkbox
-                                    *ngFor="let booth of group.booths"
-                                    [checked]="isBoothChecked(booth.boothId)"
-                                    (change)="toggleBooth(booth.boothId, $event.checked)">
-                                    {{ booth.boothName }}
-                                </mat-checkbox>
-                            </div>
+            <form [formGroup]="formGroup" class="layout">
+                <!-- ===== Cột trái: chọn booth ===== -->
+                <aside class="card targets">
+                    <div class="card-head">
+                        <mat-icon class="card-icon">storefront</mat-icon>
+                        <div class="min-w-0">
+                            <h3 class="card-title">Áp dụng cho</h3>
+                            <p class="card-sub">{{ selectedBoothIds().length }} / {{ allBoothIds().length }} booth đã chọn</p>
                         </div>
                     </div>
-                </mat-expansion-panel>
 
-                <mat-expansion-panel>
-                    <mat-expansion-panel-header>
-                        <mat-panel-title>Máy ảnh</mat-panel-title>
-                    </mat-expansion-panel-header>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4" formGroupName="camera">
-                        <mat-form-field>
-                            <mat-label>AE</mat-label>
-                            <input matInput formControlName="ae" />
-                        </mat-form-field>
-
-                        <mat-form-field>
-                            <mat-label>ISO</mat-label>
-                            <input matInput formControlName="iso" />
-                        </mat-form-field>
-
-                        <mat-form-field>
-                            <mat-label>Tv (tốc độ màn trập)</mat-label>
-                            <input matInput formControlName="tv" />
-                        </mat-form-field>
-
-                        <mat-form-field>
-                            <mat-label>Av (khẩu độ)</mat-label>
-                            <input matInput formControlName="av" />
-                        </mat-form-field>
-
-                        <mat-form-field>
-                            <mat-label>Exposure</mat-label>
-                            <input matInput formControlName="exposure" />
-                        </mat-form-field>
-
-                        <mat-form-field>
-                            <mat-label>WB (cân bằng trắng)</mat-label>
-                            <input matInput formControlName="wb" />
-                        </mat-form-field>
-
-                        <mat-form-field>
-                            <mat-label>Metering</mat-label>
-                            <input matInput formControlName="metering" />
-                        </mat-form-field>
-
-                        <mat-form-field>
-                            <mat-label>Quality</mat-label>
-                            <input matInput formControlName="quality" />
-                        </mat-form-field>
-
-                        <mat-form-field>
-                            <mat-label>Flash</mat-label>
-                            <input matInput formControlName="flash" />
-                        </mat-form-field>
-
-                        <mat-form-field>
-                            <mat-label>AF Mode</mat-label>
-                            <input matInput formControlName="afMode" />
-                        </mat-form-field>
-
-                        <mat-form-field>
-                            <mat-label>Picture Style</mat-label>
-                            <input matInput formControlName="pictureStyle" />
-                        </mat-form-field>
-
-                        <mat-form-field>
-                            <mat-label>Drive Mode</mat-label>
-                            <input matInput formControlName="driveMode" />
-                        </mat-form-field>
+                    <div class="search">
+                        <mat-icon class="field-icon">search</mat-icon>
+                        <input
+                            type="search"
+                            placeholder="Tìm chi nhánh hoặc booth"
+                            [value]="search()"
+                            (input)="search.set($any($event.target).value)"
+                            aria-label="Tìm chi nhánh hoặc booth"
+                        />
                     </div>
-                </mat-expansion-panel>
 
-                <mat-expansion-panel>
-                    <mat-expansion-panel-header>
-                        <mat-panel-title>Máy in</mat-panel-title>
-                    </mat-expansion-panel-header>
+                    <div class="all-row">
+                        <mat-checkbox
+                            [checked]="isAllChecked()"
+                            [indeterminate]="isAllIndeterminate()"
+                            (change)="toggleAll($event.checked)">
+                            Tất cả booth
+                        </mat-checkbox>
+                        @if (selectedBoothIds().length) {
+                            <button mat-button type="button" class="link-btn" (click)="toggleAll(false)">Bỏ chọn</button>
+                        }
+                    </div>
 
-                    <div class="flex flex-col gap-3" formGroupName="printer">
-                        <mat-form-field>
+                    <div class="branch-list">
+                        @for (group of visibleGroups(); track group.branch.branchCode) {
+                            <div class="branch" [class.open]="isExpanded(group)">
+                                <div class="branch-row">
+                                    <mat-checkbox
+                                        class="min-w-0"
+                                        [checked]="isBranchChecked(group)"
+                                        [indeterminate]="isBranchIndeterminate(group)"
+                                        (change)="toggleBranch(group, $event.checked)">
+                                        <span class="branch-name">{{ group.branch.branchName }}</span>
+                                    </mat-checkbox>
+                                    <button
+                                        type="button"
+                                        class="branch-toggle"
+                                        (click)="toggleExpanded(group)"
+                                        [attr.aria-expanded]="isExpanded(group)"
+                                        [attr.aria-label]="(isExpanded(group) ? 'Thu gọn ' : 'Mở rộng ') + group.branch.branchName">
+                                        <span class="count" [class.active]="selectedCount(group) > 0">
+                                            {{ selectedCount(group) }}/{{ group.booths.length }}
+                                        </span>
+                                        <mat-icon class="chevron">expand_more</mat-icon>
+                                    </button>
+                                </div>
+
+                                @if (isExpanded(group)) {
+                                    <div class="booths">
+                                        @for (booth of group.booths; track booth.boothId) {
+                                            <mat-checkbox
+                                                [checked]="isBoothChecked(booth.boothId)"
+                                                (change)="toggleBooth(booth.boothId, $event.checked)">
+                                                <span class="booth-name">{{ booth.boothName }}</span>
+                                            </mat-checkbox>
+                                        }
+                                    </div>
+                                }
+                            </div>
+                        } @empty {
+                            <p class="empty">Không tìm thấy chi nhánh hoặc booth phù hợp.</p>
+                        }
+                    </div>
+                </aside>
+
+                <!-- ===== Cột phải: thông số ===== -->
+                <div class="sections">
+                    <section class="card" formGroupName="camera">
+                        <div class="card-head">
+                            <mat-icon class="card-icon">photo_camera</mat-icon>
+                            <div>
+                                <h3 class="card-title">Máy ảnh</h3>
+                                <p class="card-sub">Thông số chụp mặc định của máy ảnh</p>
+                            </div>
+                        </div>
+                        <div class="fields">
+                            @for (f of cameraFields; track f.key) {
+                                <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                                    <mat-label>{{ f.label }}</mat-label>
+                                    <input matInput [formControlName]="f.key" />
+                                </mat-form-field>
+                            }
+                        </div>
+                    </section>
+
+                    <section class="card" formGroupName="printer">
+                        <div class="card-head">
+                            <mat-icon class="card-icon">print</mat-icon>
+                            <div>
+                                <h3 class="card-title">Máy in</h3>
+                                <p class="card-sub">Driver và tuỳ chọn khi in ảnh</p>
+                            </div>
+                        </div>
+                        <mat-form-field appearance="outline" subscriptSizing="dynamic" class="w-full">
                             <mat-label>Tên driver máy in</mat-label>
                             <input matInput formControlName="printerDriverName" />
                         </mat-form-field>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                            <mat-slide-toggle formControlName="colorCorrection">Hiệu chỉnh màu</mat-slide-toggle>
-                            <mat-slide-toggle formControlName="autoRotate">Tự động xoay</mat-slide-toggle>
-                            <mat-slide-toggle formControlName="borderless">In không viền</mat-slide-toggle>
-                            <mat-slide-toggle formControlName="halfCut">Cắt nửa</mat-slide-toggle>
+                        <div class="toggles">
+                            @for (t of printerToggles; track t.key) {
+                                <mat-slide-toggle [formControlName]="t.key">{{ t.label }}</mat-slide-toggle>
+                            }
                         </div>
-                    </div>
-                </mat-expansion-panel>
+                    </section>
 
-                <mat-expansion-panel formGroupName="system">
-                    <mat-expansion-panel-header>
-                        <mat-panel-title>Hệ thống</mat-panel-title>
-                    </mat-expansion-panel-header>
-
-                    <div formGroupName="default" class="flex flex-col gap-2 mb-4">
-                        <span class="text-sm font-medium text-[var(--mat-sys-outline)]">Cài đặt mặc định</span>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4">
-                            <mat-form-field>
-                                <mat-label>Ngôn ngữ</mat-label>
-                                <input matInput formControlName="language" />
-                            </mat-form-field>
-
-                            <mat-form-field>
-                                <mat-label>Quốc gia</mat-label>
-                                <input matInput formControlName="country" />
-                            </mat-form-field>
-
-                            <mat-form-field>
-                                <mat-label>Chế độ chạy</mat-label>
-                                <input matInput formControlName="runMode" />
-                            </mat-form-field>
-
-                            <mat-form-field>
-                                <mat-label>Máy chủ</mat-label>
-                                <input matInput formControlName="server" />
-                            </mat-form-field>
-
-                            <mat-form-field>
-                                <mat-label>Địa chỉ máy chủ</mat-label>
-                                <input matInput formControlName="serverAddress" />
-                            </mat-form-field>
+                    <section class="card" formGroupName="system">
+                        <div class="card-head">
+                            <mat-icon class="card-icon">tune</mat-icon>
+                            <div>
+                                <h3 class="card-title">Hệ thống</h3>
+                                <p class="card-sub">Ngôn ngữ, máy chủ, thời gian chờ, chụp ảnh và âm thanh</p>
+                            </div>
                         </div>
-                    </div>
 
-                    <div formGroupName="timer" class="flex flex-col gap-2 mb-4">
-                        <span class="text-sm font-medium text-[var(--mat-sys-outline)]">Cài đặt bộ hẹn giờ (giây)</span>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4">
-                            <mat-form-field>
-                                <mat-label>Xem trước</mat-label>
-                                <input matInput type="number" formControlName="previewSeconds" />
-                            </mat-form-field>
-
-                            <mat-form-field>
-                                <mat-label>Màn hình chọn</mat-label>
-                                <input matInput type="number" formControlName="selectScreenSeconds" />
-                            </mat-form-field>
-
-                            <mat-form-field>
-                                <mat-label>Ảnh lựa chọn</mat-label>
-                                <input matInput type="number" formControlName="selectPhotoSeconds" />
-                            </mat-form-field>
-
-                            <mat-form-field>
-                                <mat-label>Chờ thanh toán</mat-label>
-                                <input matInput type="number" formControlName="paymentWaitSeconds" />
-                            </mat-form-field>
-
-                            <mat-form-field>
-                                <mat-label>Màn hình lỗi</mat-label>
-                                <input matInput type="number" formControlName="errorScreenSeconds" />
-                            </mat-form-field>
-
-                            <mat-form-field>
-                                <mat-label>Chọn bộ lọc</mat-label>
-                                <input matInput type="number" formControlName="selectFilterSeconds" />
-                            </mat-form-field>
-
-                            <mat-form-field>
-                                <mat-label>Phương thức thanh toán</mat-label>
-                                <input matInput type="number" formControlName="paymentMethodSeconds" />
-                            </mat-form-field>
-
-                            <mat-form-field>
-                                <mat-label>Thanh toán đơn giá</mat-label>
-                                <input matInput type="number" formControlName="unitPricePaymentSeconds" />
-                            </mat-form-field>
-
-                            <mat-form-field>
-                                <mat-label>Chọn mã giảm giá</mat-label>
-                                <input matInput type="number" formControlName="selectVoucherSeconds" />
-                            </mat-form-field>
-
-                            <mat-form-field>
-                                <mat-label>Chờ in</mat-label>
-                                <input matInput type="number" formControlName="printWaitSeconds" />
-                            </mat-form-field>
+                        <div class="sub" formGroupName="default">
+                            <h4 class="sub-title">Mặc định</h4>
+                            <div class="fields">
+                                @for (f of defaultFields; track f.key) {
+                                    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                                        <mat-label>{{ f.label }}</mat-label>
+                                        <input matInput [formControlName]="f.key" />
+                                    </mat-form-field>
+                                }
+                            </div>
                         </div>
-                    </div>
 
-                    <div formGroupName="capture" class="flex flex-col gap-2 mb-4">
-                        <span class="text-sm font-medium text-[var(--mat-sys-outline)]">Cài đặt chụp ảnh</span>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4">
-                            <mat-form-field>
-                                <mat-label>Tổng số lượt chụp</mat-label>
-                                <input matInput type="number" formControlName="totalShots" />
-                            </mat-form-field>
-
-                            <mat-form-field>
-                                <mat-label>Đếm ngược chụp tự động</mat-label>
-                                <input matInput type="number" formControlName="autoCaptureCountdown" />
-                            </mat-form-field>
-
-                            <mat-form-field>
-                                <mat-label>Số ảnh chụp đối với 4 cut</mat-label>
-                                <input matInput type="number" formControlName="shotsFor4Cut" />
-                            </mat-form-field>
-
-                            <mat-form-field>
-                                <mat-label>Số ảnh chụp đối với 8 cut</mat-label>
-                                <input matInput type="number" formControlName="shotsFor8Cut" />
-                            </mat-form-field>
-
-                            <mat-form-field>
-                                <mat-label>Số ảnh thu nhỏ tối đa</mat-label>
-                                <input matInput type="number" formControlName="maxThumbnails" />
-                            </mat-form-field>
-
-                            <mat-form-field>
-                                <mat-label>Khoảng thời gian EVF GC</mat-label>
-                                <input matInput type="number" formControlName="evfGcIntervalSeconds" />
-                            </mat-form-field>
-
-                            <mat-form-field>
-                                <mat-label>Khoảng tắt EVF (ms)</mat-label>
-                                <input matInput type="number" formControlName="evfOffMs" />
-                            </mat-form-field>
+                        <div class="sub" formGroupName="timer">
+                            <h4 class="sub-title">Thời gian chờ</h4>
+                            <div class="fields">
+                                @for (f of timerFields; track f.key) {
+                                    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                                        <mat-label>{{ f.label }}</mat-label>
+                                        <input matInput type="number" min="0" [formControlName]="f.key" />
+                                        <span matTextSuffix class="suffix">giây</span>
+                                    </mat-form-field>
+                                }
+                            </div>
                         </div>
-                    </div>
 
-                    <div formGroupName="audio" class="flex flex-col gap-2">
-                        <span class="text-sm font-medium text-[var(--mat-sys-outline)]">Cài đặt âm thanh</span>
-
-                        <mat-form-field>
-                            <mat-label>Âm lượng</mat-label>
-                            <input matInput type="number" formControlName="volume" />
-                        </mat-form-field>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                            <mat-slide-toggle formControlName="voiceGuide">Hướng dẫn giọng</mat-slide-toggle>
-                            <mat-slide-toggle formControlName="backgroundMusic">Nhạc nền</mat-slide-toggle>
-                            <mat-slide-toggle formControlName="printBackgroundMusic">Nhạc nền in</mat-slide-toggle>
+                        <div class="sub" formGroupName="capture">
+                            <h4 class="sub-title">Chụp ảnh</h4>
+                            <div class="fields">
+                                @for (f of captureFields; track f.key) {
+                                    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                                        <mat-label>{{ f.label }}</mat-label>
+                                        <input matInput type="number" min="0" [formControlName]="f.key" />
+                                        @if (f.suffix) {
+                                            <span matTextSuffix class="suffix">{{ f.suffix }}</span>
+                                        }
+                                    </mat-form-field>
+                                }
+                            </div>
                         </div>
-                    </div>
-                </mat-expansion-panel>
-                </mat-accordion>
 
-                <div class="flex justify-end">
-                    <button mat-flat-button (click)="submit()" type="button">
-                        <mat-icon>save</mat-icon>
-                        <span>Lưu cấu hình</span>
-                    </button>
+                        <div class="sub" formGroupName="audio">
+                            <h4 class="sub-title">Âm thanh</h4>
+                            <div class="fields">
+                                <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                                    <mat-label>Âm lượng</mat-label>
+                                    <input matInput type="number" min="0" formControlName="volume" />
+                                </mat-form-field>
+                            </div>
+                            <div class="toggles">
+                                @for (t of audioToggles; track t.key) {
+                                    <mat-slide-toggle [formControlName]="t.key">{{ t.label }}</mat-slide-toggle>
+                                }
+                            </div>
+                        </div>
+                    </section>
                 </div>
             </form>
+
+            <!-- ===== Thanh lưu ===== -->
+            <footer class="actions">
+                <span class="actions-info">
+                    @if (selectedBoothIds().length) {
+                        Áp dụng cho <b>{{ selectedBoothIds().length }}</b> booth
+                    } @else {
+                        Chưa chọn booth nào
+                    }
+                </span>
+                <button
+                    *authBy="P.SettingWrite"
+                    mat-flat-button
+                    type="button"
+                    [disabled]="!selectedBoothIds().length || saving()"
+                    (click)="submit()">
+                    <mat-icon>save</mat-icon>
+                    <span>{{ saving() ? 'Đang lưu…' : 'Lưu và áp dụng' }}</span>
+                </button>
+            </footer>
         </section>
     `,
     styles: `
         :host {
-            @apply block;
+            display: block;
+            --line: var(--mat-sys-outline-variant);
+            --muted: var(--mat-sys-on-surface-variant);
+            --card-bg: var(--mat-sys-surface-container-lowest, var(--mat-sys-surface));
+            --soft-bg: var(--mat-sys-surface-container-low);
         }
 
-        mat-form-field {
-            width: 100%;
+        .page { display: flex; flex-direction: column; gap: 16px; padding: 4px 8px 0; }
+        @media (min-width: 640px) { .page { padding: 8px 16px 0; } }
+
+        .page-title { font-size: 1.25rem; font-weight: 600; color: var(--mat-sys-on-surface); margin: 0; }
+        .page-sub { font-size: .875rem; color: var(--muted); margin: 4px 0 0; }
+
+        .layout { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+        @media (min-width: 1024px) {
+            .layout { grid-template-columns: minmax(300px, 360px) minmax(0, 1fr); }
+            .targets { position: sticky; top: 8px; max-height: calc(100vh - 140px); }
         }
+
+        .card {
+            display: flex; flex-direction: column; gap: 16px;
+            background: var(--card-bg);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 20px;
+        }
+        .card-head { display: flex; align-items: flex-start; gap: 12px; }
+        .card-icon {
+            flex: none; width: 40px; height: 40px; font-size: 22px; line-height: 40px; text-align: center;
+            border-radius: 12px; background: var(--soft-bg); color: var(--muted);
+        }
+        .card-title { font-size: 1rem; font-weight: 600; margin: 0; color: var(--mat-sys-on-surface); }
+        .card-sub { font-size: .8125rem; color: var(--muted); margin: 2px 0 0; }
+
+        .sections { display: flex; flex-direction: column; gap: 16px; }
+
+        .fields { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+        @media (min-width: 640px) { .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (min-width: 1280px) { .fields { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+        .toggles {
+            display: grid; gap: 12px 24px; grid-template-columns: minmax(0, 1fr);
+            padding: 14px 16px; border-radius: 12px; background: var(--soft-bg);
+        }
+        @media (min-width: 640px) { .toggles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+        .sub { display: flex; flex-direction: column; gap: 12px; padding-top: 16px; border-top: 1px solid var(--line); }
+        .sub-title {
+            margin: 0; font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
+        }
+        .suffix { color: var(--muted); font-size: .8125rem; }
+        .field-icon { color: var(--muted); }
+
+        /* ----- Chọn booth ----- */
+        .targets { gap: 12px; min-height: 0; }
+        .search {
+            display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px;
+            border: 1px solid var(--line); border-radius: 999px; background: var(--soft-bg);
+        }
+        .search:focus-within { border-color: var(--mat-sys-primary); }
+        .search input {
+            flex: 1; min-width: 0; border: 0; outline: 0; background: transparent;
+            font: inherit; font-size: .875rem; color: var(--mat-sys-on-surface);
+        }
+        .all-row {
+            display: flex; align-items: center; justify-content: space-between; gap: 8px;
+            padding-bottom: 8px; border-bottom: 1px solid var(--line); font-weight: 500;
+        }
+        .link-btn { color: var(--muted); }
+
+        .branch-list { display: flex; flex-direction: column; gap: 4px; overflow-y: auto; min-height: 0; margin: 0 -8px; padding: 0 8px; }
+        .branch { border-radius: 12px; }
+        .branch.open { background: var(--soft-bg); }
+        .branch-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-right: 4px; }
+        .branch-row mat-checkbox { flex: 1; min-width: 0; }
+        /* Cho nhãn checkbox co lại để tên dài hiện "…" thay vì đè lên số đếm */
+        .branch-row mat-checkbox ::ng-deep .mdc-form-field,
+        .booths mat-checkbox ::ng-deep .mdc-form-field { display: flex; min-width: 0; max-width: 100%; }
+        .branch-row mat-checkbox ::ng-deep label,
+        .booths mat-checkbox ::ng-deep label { min-width: 0; overflow: hidden; }
+        .booths mat-checkbox { min-width: 0; }
+        .branch-name, .booth-name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .branch-name { font-weight: 500; }
+        .branch-toggle {
+            display: flex; align-items: center; gap: 2px; flex: none;
+            border: 0; background: transparent; cursor: pointer; color: var(--muted);
+            padding: 4px 4px 4px 8px; border-radius: 999px; font: inherit;
+        }
+        .branch-toggle:hover { background: var(--mat-sys-surface-container-high); }
+        .branch-toggle:focus-visible { outline: 2px solid var(--mat-sys-primary); outline-offset: 1px; }
+        .chevron { transition: transform .2s; }
+        .branch.open .chevron { transform: rotate(180deg); }
+        .count {
+            font-size: .75rem; font-variant-numeric: tabular-nums; padding: 1px 8px; border-radius: 999px;
+            border: 1px solid var(--line);
+        }
+        .count.active { color: var(--mat-sys-primary); border-color: currentColor; }
+        .booths {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            padding: 0 8px 8px 28px;
+        }
+        .empty { font-size: .875rem; color: var(--muted); text-align: center; padding: 16px 0; margin: 0; }
+
+        /* ----- Thanh lưu ----- */
+        .actions {
+            position: sticky; bottom: 0; z-index: 2;
+            display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+            margin: 0 -8px; padding: 12px 16px;
+            background: color-mix(in srgb, var(--mat-sys-surface) 92%, transparent);
+            backdrop-filter: blur(6px);
+            border-top: 1px solid var(--line);
+        }
+        @media (min-width: 640px) { .actions { margin: 0 -16px; padding: 12px 24px; } }
+        .actions-info { font-size: .875rem; color: var(--muted); }
+        .actions-info b { color: var(--mat-sys-on-surface); font-weight: 600; }
+
+        @media (prefers-reduced-motion: reduce) { .chevron { transition: none; } }
     `,
 })
 export class SettingTable implements OnInit {
+    readonly P = Permissions;
     private readonly _service = inject(PhototakSettingService);
     private readonly _boothService = inject(PhototakBoothService);
     private readonly _branchService = inject(PhototakBranchService);
@@ -345,18 +378,105 @@ export class SettingTable implements OnInit {
 
     private branches = signal<BranchOptionDto[]>([]);
     private booths = signal<BoothOptionsDto[]>([]);
-    private selectedBoothIds = signal<string[]>([]);
+    readonly selectedBoothIds = signal<string[]>([]);
+    readonly saving = signal(false);
+    private readonly _notification = inject(DNotification);
 
-    branchGroups = computed<BranchGroup[]>(() =>
-        this.branches().map((branch) => ({
-            branch,
-            booths: this.booths().filter((b) => b.branchCode === branch.branchCode),
-        }))
-    );
+    // ===== Giao diện chọn booth =====
+    readonly search = signal('');
+    private readonly expanded = signal<Set<string>>(new Set());
+
+    /** Nhóm đang hiển thị theo ô tìm kiếm (khớp tên chi nhánh thì giữ cả chi nhánh). */
+    readonly visibleGroups = computed<BranchGroup[]>(() => {
+        const q = this.normalize(this.search());
+        if (!q) return this.branchGroups();
+        return this.branchGroups()
+            .map((g) =>
+                this.normalize(g.branch.branchName).includes(q)
+                    ? g
+                    : { ...g, booths: g.booths.filter((b) => this.normalize(b.boothName).includes(q)) }
+            )
+            .filter((g) => g.booths.length > 0);
+    });
+
+    // ===== Danh sách ô nhập (gọn template) =====
+    readonly cameraFields = [
+        { key: 'ae', label: 'AE' },
+        { key: 'iso', label: 'ISO' },
+        { key: 'tv', label: 'Tv (tốc độ màn trập)' },
+        { key: 'av', label: 'Av (khẩu độ)' },
+        { key: 'exposure', label: 'Exposure' },
+        { key: 'wb', label: 'WB (cân bằng trắng)' },
+        { key: 'metering', label: 'Metering' },
+        { key: 'quality', label: 'Quality' },
+        { key: 'flash', label: 'Flash' },
+        { key: 'afMode', label: 'AF Mode' },
+        { key: 'pictureStyle', label: 'Picture Style' },
+        { key: 'driveMode', label: 'Drive Mode' },
+    ];
+    readonly printerToggles = [
+        { key: 'colorCorrection', label: 'Hiệu chỉnh màu' },
+        { key: 'autoRotate', label: 'Tự động xoay' },
+        { key: 'borderless', label: 'In không viền' },
+        { key: 'halfCut', label: 'Cắt nửa' },
+    ];
+    readonly defaultFields = [
+        { key: 'language', label: 'Ngôn ngữ' },
+        { key: 'country', label: 'Quốc gia' },
+        { key: 'runMode', label: 'Chế độ chạy' },
+        { key: 'server', label: 'Máy chủ' },
+        { key: 'serverAddress', label: 'Địa chỉ máy chủ' },
+    ];
+    readonly timerFields = [
+        { key: 'previewSeconds', label: 'Xem trước' },
+        { key: 'selectScreenSeconds', label: 'Màn hình chọn' },
+        { key: 'selectPhotoSeconds', label: 'Chọn ảnh' },
+        { key: 'paymentWaitSeconds', label: 'Chờ thanh toán' },
+        { key: 'errorScreenSeconds', label: 'Màn hình lỗi' },
+        { key: 'selectFilterSeconds', label: 'Chọn bộ lọc' },
+        { key: 'paymentMethodSeconds', label: 'Phương thức thanh toán' },
+        { key: 'unitPricePaymentSeconds', label: 'Thanh toán đơn giá' },
+        { key: 'selectVoucherSeconds', label: 'Chọn mã giảm giá' },
+        { key: 'printWaitSeconds', label: 'Chờ in' },
+    ];
+    readonly captureFields: { key: string; label: string; suffix?: string }[] = [
+        { key: 'totalShots', label: 'Tổng số lượt chụp' },
+        { key: 'autoCaptureCountdown', label: 'Đếm ngược chụp tự động', suffix: 'giây' },
+        { key: 'shotsFor4Cut', label: 'Số ảnh chụp (4 cut)' },
+        { key: 'shotsFor8Cut', label: 'Số ảnh chụp (8 cut)' },
+        { key: 'maxThumbnails', label: 'Số ảnh thu nhỏ tối đa' },
+        { key: 'evfGcIntervalSeconds', label: 'Chu kỳ EVF GC', suffix: 'giây' },
+        { key: 'evfOffMs', label: 'Khoảng tắt EVF', suffix: 'ms' },
+    ];
+    readonly audioToggles = [
+        { key: 'voiceGuide', label: 'Hướng dẫn giọng' },
+        { key: 'backgroundMusic', label: 'Nhạc nền' },
+        { key: 'printBackgroundMusic', label: 'Nhạc nền khi in' },
+    ];
+
+    branchGroups = computed<BranchGroup[]>(() => {
+        const groups = this.branches()
+            .map((branch) => ({
+                branch,
+                booths: this.booths().filter((b) => b.branchCode === branch.branchCode),
+            }))
+            // Chi nhánh không có booth không ảnh hưởng ô "tất cả" và không cần hiển thị
+            .filter((g) => g.booths.length > 0);
+
+        // Booth có chi nhánh không nằm trong danh sách: vẫn phải chọn được, nếu không ô "tất cả" không bao giờ bật
+        const known = new Set(this.branches().map((b) => b.branchCode));
+        const orphans = this.booths().filter((b) => !known.has(b.branchCode));
+        if (orphans.length) {
+            groups.push({
+                branch: { branchCode: '', branchName: 'Chưa có chi nhánh' } as BranchOptionDto,
+                booths: orphans,
+            });
+        }
+        return groups;
+    });
 
     formGroup = new FormGroup({
         boothIds: new FormControl<string[]>([], { nonNullable: true }),
-        settingTime: new FormControl('', { nonNullable: true }),
         camera: new FormGroup({
             ae: new FormControl('', { nonNullable: true }),
             iso: new FormControl('', { nonNullable: true }),
@@ -431,8 +551,28 @@ export class SettingTable implements OnInit {
             });
     }
 
+    // ===== Chọn booth: một nguồn duy nhất là selectedBoothIds (đồng bộ sang formGroup.boothIds) =====
+
+    private readonly selectedSet = computed(() => new Set(this.selectedBoothIds()));
+
+    /** Toàn bộ boothId có thể chọn (mọi chi nhánh). */
+    readonly allBoothIds = computed<string[]>(() => this.booths().map((b) => b.boothId));
+
+    /** "Tất cả" chỉ bật khi MỌI booth đều được chọn. */
+    readonly isAllChecked = computed<boolean>(() => {
+        const all = this.allBoothIds();
+        const selected = this.selectedSet();
+        return all.length > 0 && all.every((id) => selected.has(id));
+    });
+
+    /** Chọn một phần: có ít nhất 1 booth được chọn nhưng chưa phải tất cả. */
+    readonly isAllIndeterminate = computed<boolean>(() => {
+        const selected = this.selectedSet();
+        return !this.isAllChecked() && this.allBoothIds().some((id) => selected.has(id));
+    });
+
     isBoothChecked(boothId: string): boolean {
-        return this.selectedBoothIds().includes(boothId);
+        return this.selectedSet().has(boothId);
     }
 
     isBranchChecked(group: BranchGroup): boolean {
@@ -444,97 +584,72 @@ export class SettingTable implements OnInit {
         return checkedCount > 0 && checkedCount < group.booths.length;
     }
 
+    toggleBooth(boothId: string, checked: boolean): void {
+        this.setSelected(checked ? [...this.selectedBoothIds(), boothId] : this.selectedBoothIds().filter((id) => id !== boothId));
+    }
+
     toggleBranch(group: BranchGroup, checked: boolean): void {
-        const branchBoothIds = group.booths.map((b) => b.boothId);
+        const branchBoothIds = new Set(group.booths.map((b) => b.boothId));
         const current = this.selectedBoothIds();
-        const next = checked
-            ? Array.from(new Set([...current, ...branchBoothIds]))
-            : current.filter((id) => !branchBoothIds.includes(id));
+        this.setSelected(checked ? [...current, ...branchBoothIds] : current.filter((id) => !branchBoothIds.has(id)));
+    }
+
+    toggleAll(checked: boolean): void {
+        this.setSelected(checked ? this.allBoothIds() : []);
+    }
+
+    selectedCount(group: BranchGroup): number {
+        return group.booths.filter((b) => this.isBoothChecked(b.boothId)).length;
+    }
+
+    /** Đang tìm kiếm thì mở hết nhóm khớp; không thì theo người dùng thu gọn/mở rộng. */
+    isExpanded(group: BranchGroup): boolean {
+        return !!this.search().trim() || this.expanded().has(group.branch.branchCode);
+    }
+
+    toggleExpanded(group: BranchGroup): void {
+        const next = new Set(this.expanded());
+        const code = group.branch.branchCode;
+        next.has(code) ? next.delete(code) : next.add(code);
+        this.expanded.set(next);
+    }
+
+    private normalize(value: string | null | undefined): string {
+        return (value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().trim();
+    }
+
+    private setSelected(ids: string[]): void {
+        const next = Array.from(new Set(ids));
         this.selectedBoothIds.set(next);
         this.formGroup.controls.boothIds.setValue(next);
     }
 
-    isBranchAllSelected(branchCode: string): boolean {
-        const boothsOfBranch = this.booths().filter(b => b.branchCode === branchCode).map(b => b.boothId);
-        const selected = this.formGroup.controls.boothIds.value;
-        return boothsOfBranch.length > 0 && boothsOfBranch.every(id => selected.includes(id));
-    }
-
-    toggleBranchSelectAll(branchCode: string, checked: boolean): void {
-        const boothsOfBranch = this.booths().filter(b => b.branchCode === branchCode).map(b => b.boothId);
-        const current = this.formGroup.controls.boothIds.value;
-
-        const next = checked
-            ? Array.from(new Set([...current, ...boothsOfBranch]))   // gộp thêm, tránh trùng
-            : current.filter(id => !boothsOfBranch.includes(id));     // bỏ hết booth của branch này
-
-        this.formGroup.controls.boothIds.setValue(next);
-    }
-
-    isBoothSelected(boothId: string): boolean {
-        return this.formGroup.controls.boothIds.value.includes(boothId);
-    }
-
-    toggleBooth(boothId: string, checked: boolean): void {
-        const current = this.formGroup.controls.boothIds.value;
-        const next = checked
-            ? [...current, boothId]
-            : current.filter(id => id !== boothId);
-        this.formGroup.controls.boothIds.setValue(next);
-    }
-
-    // Toàn bộ boothId hiện có (tất cả chi nhánh)
-    allBoothIds = computed<string[]>(() =>
-        this.booths().map(b => b.boothId)
-    );
-
-    // Có đang chọn hết tất cả booth không (dùng để hiển thị trạng thái checked của nút tổng)
-    isAllSelected = computed<boolean>(() => {
-        const all = this.allBoothIds();
-        const selected = this.formGroup.controls.boothIds.value;
-        return all.length > 0 && all.every(id => selected.includes(id));
-    });
-
-    // Có đang chọn 1 phần (để hiện trạng thái indeterminate nếu bạn dùng mat-checkbox)
-    isSomeSelected = computed<boolean>(() => {
-        const selected = this.formGroup.controls.boothIds.value;
-        return selected.length > 0 && !this.isAllSelected();
-    });
-
-    toggleSelectAll(checked: boolean): void {
-        this.formGroup.controls.boothIds.setValue(checked ? this.allBoothIds() : []);
-    }
-
-    isAllChecked(): boolean {
-        return this.branchGroups().every(group => this.isBranchChecked(group));
-    }
-
-    isAllIndeterminate(): boolean {
-        const groups = this.branchGroups();
-        const anyChecked = groups.some(group => this.isBranchChecked(group) || this.isBranchIndeterminate(group));
-        return anyChecked && !this.isAllChecked();
-    }
-
-    toggleAll(checked: boolean): void {
-        this.branchGroups().forEach(group => this.toggleBranch(group, checked));
-    }
-
+    /**
+     * Backend tách 2 bước: POST /api/Setting tạo bản cấu hình (không nhận boothIds),
+     * rồi POST /api/Setting/{id}/push gán cho booth và đẩy ngay qua WebSocket.
+     */
     submit(): void {
-        const { settingTime, camera, printer, system } = this.formGroup.getRawValue();
+        const boothIds = this.selectedBoothIds();
+        if (!boothIds.length || this.saving()) return;
+        const { camera, printer, system } = this.formGroup.getRawValue();
 
-        const body = {
-            camera,
-            printer,
-            system,
-            boothIds: this.selectedBoothIds(),
-            settingTime, // "HH:mm" - giờ trong ngày booth sẽ gọi API để lấy setting này
-        };
-
-        this._service.createSetting(body)
-            .pipe(takeUntilDestroyed(this._destroyRef))
+        this.saving.set(true);
+        this._service.createSetting({ camera, printer, system })
+            .pipe(
+                switchMap((created) => this._service.push(created.settingId, boothIds)),
+                takeUntilDestroyed(this._destroyRef),
+            )
             .subscribe({
-                next: () => console.log('Đã lưu cấu hình'),
-                error: (err) => console.error('Error saving setting', err),
+                next: (result) => {
+                    this.saving.set(false);
+                    this._notification.notify({
+                        type: DNotificationType.Success,
+                        title: 'Thông báo',
+                        message: `Đã lưu cấu hình #${result.settingId} và đẩy xuống ${result.boothIds?.length ?? boothIds.length} booth.`,
+                    });
+                },
+                // Lỗi HTTP đã được response interceptor hiển thị.
+                error: () => this.saving.set(false),
             });
     }
 }

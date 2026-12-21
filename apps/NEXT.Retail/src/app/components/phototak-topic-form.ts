@@ -8,7 +8,7 @@ import { MatIconModule } from "@angular/material/icon";
 import { MatInputModule } from "@angular/material/input";
 import { MatSelectModule } from "@angular/material/select";
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from "@angular/forms";
-import { SelectSearchComponent, ValidationMessages } from "@next/d-mat-component";
+import { ValidationMessages } from "@next/d-mat-component";
 //
 import { PhototakBranchService } from "../services/phototak-branch.service";
 import { IOption, LayoutType } from "@next.client/shared";
@@ -27,7 +27,6 @@ import { PhototakFrameService } from "../services/phototak-frame.service";
         MatInputModule,
         MatSelectModule,
         ReactiveFormsModule,
-        SelectSearchComponent,
         ValidationMessages,
     ],
     template: `
@@ -87,6 +86,17 @@ import { PhototakFrameService } from "../services/phototak-frame.service";
                     <mat-error d-validation-messages label="Frame"></mat-error>
                 </mat-form-field>
 
+                <div class="flex flex-col gap-1">
+                    <label class="text-sm font-medium">Ảnh đại diện (bắt buộc)</label>
+                    <input type="file" accept="image/png,image/jpeg" (change)="onAvatarSelected($event)" />
+                    @if (avatarError()) {
+                        <p class="m-0 text-xs text-[var(--mat-sys-error)]">{{ avatarError() }}</p>
+                    }
+                    @if (avatarPreview()) {
+                        <img [src]="avatarPreview()" alt="Ảnh đại diện" class="max-h-32 max-w-32 rounded border object-contain" />
+                    }
+                </div>
+
             </form>
         </mat-dialog-content>
 
@@ -134,11 +144,32 @@ export class PhototakTopicForm {
             validators: [Validators.required],
             nonNullable: true
         }),
-        frameIds: new FormControl<number[]>([], {
-            validators: [Validators.required, Validators.minLength(1)],
-            nonNullable: true,
-        }),
+        /** Tuỳ chọn: Topic không phụ thuộc Frame, có thể để trống. */
+        frameIds: new FormControl<number[]>([], { nonNullable: true }),
+        /** Base64 (không có tiền tố data:) — CreateTopicDto.Avatar là bắt buộc. */
+        avatar: new FormControl('', { validators: [Validators.required], nonNullable: true }),
     });
+
+    readonly avatarPreview = signal<string | null>(null);
+    readonly avatarError = signal<string | null>(null);
+
+    onAvatarSelected(event: Event): void {
+        const file = (event.target as HTMLInputElement).files?.[0];
+        if (!file) return;
+        if (!/^image\/(png|jpeg)$/.test(file.type)) {
+            this.avatarError.set('Chỉ nhận ảnh PNG hoặc JPEG.');
+            return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+            const dataUrl = reader.result as string;
+            this.avatarPreview.set(dataUrl);
+            this.avatarError.set(null);
+            this.formGroup.controls.avatar.setValue(dataUrl.split(',')[1] ?? '');
+        };
+        reader.onerror = () => this.avatarError.set('Không đọc được file ảnh.');
+        reader.readAsDataURL(file);
+    }
 
     constructor(){
         this._branchService.fetchOptions()
@@ -155,6 +186,7 @@ export class PhototakTopicForm {
     }
 
     submit(): void{
+        if (this.formGroup.controls.avatar.invalid) this.avatarError.set('Vui lòng chọn ảnh đại diện.');
         if(this.formGroup.invalid) return this.formGroup.markAllAsTouched();
 
         const formValue = this.formGroup.getRawValue();
@@ -163,6 +195,7 @@ export class PhototakTopicForm {
             branchCode: formValue.branchCode?.value,
             layoutType: formValue.layoutType,
             topicName: formValue.topicName,
+            avatar: formValue.avatar,
             frameIds: formValue.frameIds,
         };
 
@@ -178,7 +211,10 @@ export class PhototakTopicForm {
                 : null,
             layoutType: source.layoutType,
             topicName: source.topicName,
-            frameIds: source.frames?.map(f => f.frameId) ?? [],
-        })
+            frameIds: source.frames?.map(f => f.frameId).filter((id) => id != null) ?? [],
+            avatar: source.base64Avatar ?? '',
+        });
+        if (source.avatar || source.base64Avatar)
+            this.avatarPreview.set(source.base64Avatar ? `data:image/png;base64,${source.base64Avatar}` : source.avatar!);
     }
 }

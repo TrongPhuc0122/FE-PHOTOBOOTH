@@ -78,12 +78,12 @@ import { BoothOptionsDto } from '../../models/phototak/booth';
 
         <ng-container *dCellDef="'status'; let payment">
           <span
-            class="rounded-lg px-2 py-1 text-xs font-medium"
+            class="whitespace-nowrap rounded-lg px-2 py-1 text-xs font-medium"
             [ngClass]="{
               'bg-green-50 text-green-700': payment.status === PaymentStatus.Paid,
               'bg-amber-50 text-amber-700': payment.status === PaymentStatus.Pending || payment.status === PaymentStatus.Created,
               'bg-red-50 text-red-700': payment.status === PaymentStatus.Failed,
-              'bg-gray-100 text-gray-600': payment.status === PaymentStatus.Expired
+              'bg-gray-100 text-gray-600': payment.status === PaymentStatus.Expired || payment.status === PaymentStatus.Cancelled
             }"
           >
             {{ statusText(payment.status) }}
@@ -114,6 +114,7 @@ export class PaymentTable implements OnInit {
     PaymentStatus.Paid,
     PaymentStatus.Failed,
     PaymentStatus.Expired,
+    PaymentStatus.Cancelled,
   ];
 
   readonly dataSource = new MatTableDataSource<Payment>([]);

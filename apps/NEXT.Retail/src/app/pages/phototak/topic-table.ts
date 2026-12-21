@@ -1,3 +1,5 @@
+import { AuthorizeDirective } from '@next.client/shared';
+import { Permissions } from '../../utils/permissions';
 import { AfterViewInit, Component, computed, DestroyRef, inject, signal, viewChild } from "@angular/core";
 import { PhototakTopicService } from "../../services/phototak-topic.service";
 import { MatDialog, MatDialogModule } from "@angular/material/dialog";
@@ -15,8 +17,6 @@ import { MatIconModule } from "@angular/material/icon";
 import { MatInputModule } from "@angular/material/input";
 import { MatSelectModule } from "@angular/material/select";
 import { ReactiveFormsModule } from "@angular/forms";
-import { SelectSearchComponent, ValidationMessages } from "@next/d-mat-component";
-import { SummaryStripComponent } from "../../components/summery";
 import { ParamKey } from "../../models/shared/param-key";
 import { filter, take } from "rxjs";
 import { PhototakTopicForm } from "../../components/phototak-topic-form";
@@ -28,6 +28,7 @@ import { FrameTab } from "../../components/phototak-frame-tab";
 @Component({
     selector: 'topic',
     imports: [
+        AuthorizeDirective,
         CommonModule,
         DTableModule,
         FrameTab,
@@ -43,11 +44,8 @@ import { FrameTab } from "../../components/phototak-frame-tab";
         MatSelectModule,
         MatSortModule,
         ReactiveFormsModule,
-        SelectSearchComponent,
-        SummaryStripComponent,
         TableColumnTogglerComponent,
         TableSearchBarComponent,
-        ValidationMessages
     ],
     template: `
         <section class="flex flex-col gap-2 mb-2">
@@ -64,7 +62,7 @@ import { FrameTab } from "../../components/phototak-frame-tab";
                             (toggled)="setDisplayedColumnsNames($event)"
                         ></table-column-toggler>
                         
-                    <button mat-flat-button (click)="openTopicDialog()" aria-label="Add topic">
+                    <button *authBy="P.TopicWrite" mat-flat-button (click)="openTopicDialog()" aria-label="Add topic">
                         <mat-icon>add</mat-icon>
                         <span class="hidden sm:inline-block">Thêm chủ đề</span>
                     </button>
@@ -91,7 +89,7 @@ import { FrameTab } from "../../components/phototak-frame-tab";
 
                 <ng-container *dCellDef="'layoutType'; let topic">
                     <span
-                        class="rounded-lg px-2 py-1 text-xs font-medium"
+                        class="whitespace-nowrap rounded-lg px-2 py-1 text-xs font-medium"
                         [ngClass]="{
                             'bg-blue-50 text-blue-700': topic.layoutType === layout.FourCut,
                             'bg-purple-50 text-purple-700': topic.layoutType === layout.EightCut,
@@ -113,7 +111,7 @@ import { FrameTab } from "../../components/phototak-frame-tab";
                 <ng-container *dCellDef="'actions'; let topic">
                     <div class="mt-4 flex justify-start gap-4">
 
-                            <button
+                            <button *authBy="P.TopicWrite"
                                 mat-button
                                 class="!text-[#003EBE]"
                                 (click)="openTopicDialog(topic)"
@@ -122,7 +120,7 @@ import { FrameTab } from "../../components/phototak-frame-tab";
                                 Sửa
                             </button>
 
-                            <button
+                            <button *authBy="P.TopicDelete"
                                 mat-button
                                 class="!text-red-600"
                                 (click)="deleteTopic(topic.topicId, $event)"
@@ -190,6 +188,7 @@ import { FrameTab } from "../../components/phototak-frame-tab";
     `,
 })
 export class TopicTable implements AfterViewInit{
+    readonly P = Permissions;
     // inject 
     private readonly _topicService = inject(PhototakTopicService);
     private readonly _destroyRef = inject(DestroyRef);

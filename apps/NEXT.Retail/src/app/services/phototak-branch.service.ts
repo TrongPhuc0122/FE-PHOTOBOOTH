@@ -5,7 +5,7 @@ import { Observable } from "rxjs";
 import { SKIP_LOADING } from "@next/d-mat-component";
 import { ParamKey } from "../models/shared/param-key";
 import { BranchOptionDto, PhototakBranch } from "../models/company/phototak-branch";
-import { environment } from '../../environments/environment.development';
+import { environment } from '../../environments/environment';
 import { PhototakPagingService } from "./phototak-paging.service";
 
 @Injectable({

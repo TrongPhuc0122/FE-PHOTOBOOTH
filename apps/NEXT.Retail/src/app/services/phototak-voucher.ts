@@ -2,7 +2,7 @@ import { Injectable } from "@angular/core";
 import { PhototakPagingService } from "./phototak-paging.service";
 import { Voucher } from "../models/phototak/voucher";
 import { ParamKey } from "../models/shared/param-key";
-import { environment } from '../../environments/environment.development';
+import { environment } from '../../environments/environment';
 import { HttpContext } from "@angular/common/http";
 import { Observable } from "rxjs";
 
@@ -16,7 +16,8 @@ export class PhototakVoucherService extends PhototakPagingService<Voucher, Param
 
     createVoucher(
         body: {
-            branchCode?: string;
+            /** Rỗng = áp dụng mọi chi nhánh. */
+            branchCodes: string[];
             voucherCode: string;
             discountPercent: number;
             purpose: string;
@@ -37,7 +38,8 @@ export class PhototakVoucherService extends PhototakPagingService<Voucher, Param
     updateVoucher(
             id: number,
             body: {
-                branchCode?: string;
+                /** Rỗng = áp dụng mọi chi nhánh. */
+                branchCodes: string[];
                 voucherCode: string;
                 discountPercent: number;
                 purpose: string;

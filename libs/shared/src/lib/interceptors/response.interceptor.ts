@@ -80,10 +80,19 @@ export const responseInterceptor: HttpInterceptorFn = (req, next) => {
         // 401 được authorizeInterceptor xử lý (refresh token / đăng xuất), không báo lỗi ở đây
         if (response?.status === 401) return throwError(() => response);
 
+        // 403 do policy quyền / 429 do rate limit: backend trả body rỗng
+        const statusMessage =
+          response?.status === 403
+            ? $localize`:@@response.message.forbidden:Bạn không có quyền thực hiện thao tác này!`
+            : response?.status === 429
+            ? $localize`:@@response.message.tooManyRequests:Bạn thao tác quá nhiều lần. Vui lòng thử lại sau ít phút!`
+            : '';
+
         notification.notify({
           type: DNotificationType.Error,
           message:
             response?.error?.message ||
+            statusMessage ||
             errorMessage ||
             $localize`:@@response.message.error:Đã xảy ra lỗi không xác định. Vui lòng liên hệ quản trị viên để được hỗ trợ!`,
         });

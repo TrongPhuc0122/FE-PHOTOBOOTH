@@ -22,9 +22,10 @@ import {
   AuthService as IAuthService,
 } from '@next.client/shared';
 import { SKIP_LOADING } from '@next/d-mat-component';
-import { environment } from '../../environments/environment.development';
+import { environment } from '../../environments/environment';
 import { AuthenticationResult, AuthUser } from '../models/auth/auth-user';
 import { AccountDetail } from '../models/account/account';
+import { ALL_PERMISSIONS, Permission, permissionsOfRoles } from '../utils/permissions';
 
 export type LoginOutcome = 'authenticated' | 'two-factor';
 
@@ -51,9 +52,22 @@ export class AuthService implements IAuthService {
 
   /**
    * Backend kiểm tra quyền ở server (PermissionAuthorizationHandler) và không đưa quyền vào token,
-   * nên phía FE chưa có danh sách quyền: mọi mục yêu cầu quyền cụ thể sẽ bị ẩn.
+   * nên FE suy ra quyền từ vai trò lấy qua GET /api/Auth/Me (xem utils/permissions.ts).
+   * Chỉ dùng để ẩn/hiện giao diện.
    */
-  readonly permissions = computed<string[]>(() => []);
+  readonly permissions = computed<string[]>(() => {
+    if (!this._user()) return [];
+    const roles = this._user()?.roles;
+    // Chưa tải được vai trò (roles undefined, ví dụ /Me lỗi): chưa biết nên không chặn giao diện,
+    // backend vẫn trả 403. Đã tải mà không có vai trò nào được biết: không có quyền gì.
+    if (roles === undefined) return ALL_PERMISSIONS;
+    return permissionsOfRoles(roles);
+  });
+
+  hasPermission(...required: Permission[]): boolean {
+    const granted = this.permissions();
+    return required.every((p) => granted.includes(p));
+  }
 
   /** Request refresh đang chạy, dùng chung để nhiều request 401 cùng lúc chỉ refresh một lần. */
   private _refreshInFlight$: Observable<AuthUser> | null = null;
@@ -72,7 +86,7 @@ export class AuthService implements IAuthService {
   }
 
   isAnonymousAuthRequest(url: string): boolean {
-    return /\/api\/Auth\/(Login|Login2FA|Refresh|ResendLoginOtp|ForgotPasswordByEmail)/i.test(url);
+    return /\/api\/Auth\/(Login|Login2FA|Refresh|ResendLoginOtp|ForgotPasswordByEmail|ResetPassword)/i.test(url);
   }
 
   login(username: string, password: string, context?: HttpContext): Observable<LoginOutcome> {
@@ -97,7 +111,12 @@ export class AuthService implements IAuthService {
 
           this.setAuthUser(result, username);
           return 'authenticated' as const;
-        })
+        }),
+        switchMap((outcome) =>
+          outcome === 'authenticated'
+            ? this.loadRoles().pipe(map(() => outcome))
+            : of(outcome)
+        )
       );
   }
 
@@ -108,7 +127,10 @@ export class AuthService implements IAuthService {
         { userName: username, code },
         { context }
       )
-      .pipe(map((result) => this.setAuthUser(result, username)));
+      .pipe(
+        map((result) => this.setAuthUser(result, username)),
+        switchMap((user) => this.loadRoles().pipe(map(() => user)))
+      );
   }
 
   resendLoginOtp(username: string): Observable<unknown> {
@@ -138,13 +160,15 @@ export class AuthService implements IAuthService {
         return of(null);
       }
 
-      if (this.msUntilExpiry(stored.accessToken) > 0) {
-        this._user.set(stored);
-        return of(stored);
-      }
-
       this._user.set(stored);
-      return this.refreshUser();
+      const session$ =
+        this.msUntilExpiry(stored.accessToken) > 0 ? of(stored) : this.refreshUser();
+
+      // Cập nhật vai trò mỗi lần mở app (admin có thể đã đổi vai trò của tài khoản)
+      return session$.pipe(
+        switchMap(() => this.loadRoles()),
+        map(() => this._user())
+      );
     }).pipe(
       catchError(() => {
         this.removeAuthUser();
@@ -238,6 +262,26 @@ export class AuthService implements IAuthService {
     return this._http.put<unknown>(`${this.authUrl}/UpdateProfile`, body, { context });
   }
 
+  /**
+   * Lấy vai trò của người dùng (GET /api/Auth/Me) để suy ra quyền.
+   * Lỗi thì giữ vai trò đã lưu, không chặn đăng nhập.
+   */
+  loadRoles(): Observable<string[]> {
+    return this.getUser(
+      new HttpContext().set(ENABLE_ERROR_ALERT, false).set(SKIP_LOADING, true)
+    ).pipe(
+      map((account) => (account.roles ?? []).map((r) => r.name).filter(Boolean)),
+      tap((roles) => {
+        const current = this._user();
+        if (!current) return;
+        const user: AuthUser = { ...current, roles };
+        this._storage.setItem(this.AUTHENTICATED_USER_KEY, user);
+        this._user.set(user);
+      }),
+      catchError(() => of(this._user()?.roles ?? []))
+    );
+  }
+
   //#region Private Methods
   private setAuthUser(result: AuthenticationResult, fallbackUserName: string): AuthUser {
     const claims = this.decodeToken(result.accessToken) ?? {};
@@ -250,6 +294,10 @@ export class AuthService implements IAuthService {
       fullName: claims['fullname'] ?? '',
       accessToken: result.accessToken,
       refreshToken: result.refreshToken,
+      // Refresh token không trả vai trò: giữ vai trò của phiên hiện tại (undefined = chưa tải)
+      roles: this._user()?.roles,
+      // /api/Auth/Me chưa trả twoFactorEnabled; AuthenticationResult thì có
+      twoFactorEnabled: result.twoFactorEnabled ?? this._user()?.twoFactorEnabled,
     };
 
     this._storage.setItem(this.AUTHENTICATED_USER_KEY, user);

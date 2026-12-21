@@ -1,0 +1,123 @@
+
+ NX   --skip-nx-cache disables the connection to Nx Cloud for the current run.
+
+The remote cache will not be read from or written to during this run.
+
+
+ NX   Running target build for project NEXT.Retail and 1 task it depends on:
+
+
+
+> nx run d-mat-component:build:production
+
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+Building Angular Package
+
+------------------------------------------------------------------------------
+Building entry point '@duycaotu/d-mat-component'
+------------------------------------------------------------------------------
+- Compiling with Angular sources in Ivy partial compilation mode.
+Browserslist: browsers data (caniuse-lite) is 14 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+✔ Compiling with Angular sources in Ivy partial compilation mode.
+- Writing FESM bundles
+✔ Writing FESM bundles
+- Copying assets
+✔ Copying assets
+- Writing package manifest
+✔ Writing package manifest
+✔ Built @duycaotu/d-mat-component
+
+------------------------------------------------------------------------------
+Built Angular Package
+ - from: C:/Users/Acer/Desktop/NEXT.CLIENT-master/libs/d-mat-component
+ - to:   C:/Users/Acer/Desktop/NEXT.CLIENT-master/dist/libs/d-mat-component
+------------------------------------------------------------------------------
+
+Build at: 2026-12-11T03:31:33.744Z - Time: 3300ms
+
+
+> nx run NEXT.Retail:build:production
+
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+❯ Building...
+Browserslist: browsers data (caniuse-lite) is 14 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+✔ Building...
+Initial chunk files   | Names         |  Raw size | Estimated transfer size
+main-QMMER5LO.js      | main          |   3.60 MB |               789.84 kB
+scripts-5EYB4GVZ.js   | scripts       | 500.58 kB |               103.70 kB
+chunk-7WVEK4NI.js     | -             | 187.73 kB |                55.49 kB
+styles-P5S26DE5.css   | styles        | 135.42 kB |                16.93 kB
+polyfills-5BVCIYSO.js | polyfills     |  36.83 kB |                12.13 kB
+
+                      | Initial total |   4.46 MB |               978.08 kB
+
+Lazy chunk files      | Names         |  Raw size | Estimated transfer size
+chunk-MSHDWOWH.js     | browser       |  64.11 kB |                17.19 kB
+
+Application bundle generation complete. [24.680 seconds]
+
+▲ [WARNING] No translation found for "response.message.forbidden" ("Bạn không có quyền thực hiện thao tác này!").
+
+
+▲ [WARNING] No translation found for "response.message.tooManyRequests" ("Bạn thao tác quá nhiều lần. Vui lòng thử lại sau ít phút!").
+
+
+▲ [WARNING] No translation found for "nav.label.branch" ("Chi nhánh").
+
+
+▲ [WARNING] No translation found for "nav.label.booth" ("Booth").
+
+
+▲ [WARNING] No translation found for "nav.label.voucher" ("Voucher").
+
+
+▲ [WARNING] No translation found for "nav.label.invoice" ("Invoice").
+
+
+▲ [WARNING] No translation found for "nav.label.phototakDashboard" ("Trang chủ").
+
+
+▲ [WARNING] No translation found for "shared.label.setting" ("Setting").
+
+
+▲ [WARNING] No translation found for "nav.label.topic" ("Topic").
+
+
+▲ [WARNING] No translation found for "nav.label.frame" ("Frame").
+
+
+▲ [WARNING] No translation found for "nav.label.setting" ("Setting").
+
+
+▲ [WARNING] No translation found for "nav.label.settingHistory" ("Lịch sử cấu hình").
+
+
+▲ [WARNING] No translation found for "nav.label.payment" ("Thanh toán").
+
+
+▲ [WARNING] No translation found for "permission.message.denied" ("Bạn không có quyền truy cập trang này!").
+
+
+▲ [WARNING] No translation found for "validation.message.digitsOnly" ("chỉ được gồm chữ số (0-9).").
+
+
+▲ [WARNING] No translation found for "validation.message.max" ("vượt quá giá trị cho phép!").
+
+
+Output location: C:\Users\Acer\Desktop\NEXT.CLIENT-master\dist\apps\NEXT.Retail
+
+
+
+
+ NX   Successfully ran target build for project NEXT.Retail and 1 task it depends on
+
+

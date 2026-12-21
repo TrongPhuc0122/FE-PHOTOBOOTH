@@ -7,7 +7,7 @@ import { MatIconModule } from "@angular/material/icon";
 import { MatInputModule } from "@angular/material/input";
 import { MatSelectModule } from "@angular/material/select";
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from "@angular/forms";
-import { SelectSearchComponent, ValidationMessages } from "@next/d-mat-component";
+import { ValidationMessages } from "@next/d-mat-component";
 import { PhototakBranchService } from "../services/phototak-branch.service";
 import { IOption, LayoutType } from "@next.client/shared";
 import { map } from "rxjs";
@@ -29,7 +29,6 @@ type ImageField = 'subject' | 'background' | 'overlay';
         MatInputModule,
         MatSelectModule,
         ReactiveFormsModule,
-        SelectSearchComponent,
         ValidationMessages,
     ],
     template: `

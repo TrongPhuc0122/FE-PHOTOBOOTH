@@ -49,7 +49,7 @@ import { parseServerDate } from '../../utils/server-date';
               <mat-panel-title class="!flex !items-center !gap-2">
                 <span class="font-semibold">#{{ item.record.settingId }}</span>
                 @if (item.isLatest) {
-                  <span class="rounded-lg bg-green-50 px-2 py-0.5 text-xs font-medium text-green-700">Mới nhất</span>
+                  <span class="whitespace-nowrap rounded-lg bg-green-50 px-2 py-0.5 text-xs font-medium text-green-700">Mới nhất</span>
                 }
               </mat-panel-title>
               <mat-panel-description class="!justify-between">

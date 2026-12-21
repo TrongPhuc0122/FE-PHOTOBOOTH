@@ -19,7 +19,7 @@ import { MatIconModule } from "@angular/material/icon";
 
         <!-- Tiêu đề hóa đơn -->
         <p class="mb-4 text-base font-semibold text-[#003EBE]">
-            {{ invoice.infor.invoiceCode ?? '-' }}
+            {{ invoice.infor.invoiceCode || '-' }}
         </p>
 
         <div class="flex gap-10">
@@ -44,7 +44,7 @@ import { MatIconModule } from "@angular/material/icon";
                         Mã hóa đơn:
                     </span>
                     <span class="font-medium text-[#003EBE]">
-                        {{ invoice.infor.invoiceCode ?? '-' }}
+                        {{ invoice.infor.invoiceCode || '-' }}
                     </span>
                 </div>
 
@@ -53,7 +53,7 @@ import { MatIconModule } from "@angular/material/icon";
                         Chi nhánh:
                     </span>
                     <span class="font-medium">
-                        {{ invoice.infor.branchCode ?? '-' }}
+                        {{ invoice.infor.branchCode || '-' }}
                     </span>
                 </div>
 
@@ -62,7 +62,7 @@ import { MatIconModule } from "@angular/material/icon";
                         Booth:
                     </span>
                     <span class="font-medium">
-                        {{ invoice.infor.boothName ?? '-' }}
+                        {{ invoice.infor.boothName || '-' }}
                     </span>
                 </div>
 
@@ -112,7 +112,7 @@ import { MatIconModule } from "@angular/material/icon";
                         Ngày tạo:
                     </span>
                     <span class="font-medium">
-                        {{ invoice.createAt ?? '-' }}
+                        {{ invoice.createAt || '-' }}
                     </span>
                 </div>
 

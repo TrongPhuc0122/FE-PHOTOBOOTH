@@ -14,9 +14,7 @@ import { MatSort, MatSortModule, Sort } from "@angular/material/sort";
 import { MatButtonModule } from "@angular/material/button";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { ReactiveFormsModule } from "@angular/forms";
-import { SelectSearchComponent, ValidationMessages } from "@next/d-mat-component";
 import { TableSearchBarComponent } from "@next.client/shared";
-import { SummaryStripComponent } from "../../components/summery";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { ParamKey } from "../../models/shared/param-key";
 import { MatTabsModule } from "@angular/material/tabs";
@@ -25,8 +23,8 @@ import { MatMenuModule } from "@angular/material/menu";
 import { InvoiceDetail } from "./invoice-detail";
 import { PhototakBoothService } from "../../services/phototak-booth.service";
 import { PhototakBranchService } from "../../services/phototak-branch.service";
-import { PhototakBranch } from "../../models/company/phototak-branch";
-import { Booth } from "../../models/phototak/booth";
+import { BranchOptionDto } from "../../models/company/phototak-branch";
+import { BoothOptionsDto } from "../../models/phototak/booth";
 
 @Component({
     selector: 'invoice',
@@ -46,11 +44,8 @@ import { Booth } from "../../models/phototak/booth";
         MatSortModule,
         MatTabsModule,
         ReactiveFormsModule,
-        SelectSearchComponent,
-        SummaryStripComponent,
         TableColumnTogglerComponent,
         TableSearchBarComponent,
-        ValidationMessages,
     ],
     template: `
         <section class="flex flex-col gap-2 mb-2">
@@ -64,8 +59,8 @@ import { Booth } from "../../models/phototak/booth";
                     <mat-label>Chi nhánh</mat-label>
                     <mat-select [value]="selectedBranchId()" (selectionChange)="onBranchChange($event.value)">
                         <mat-option [value]="null">Tất cả</mat-option>
-                        <mat-option *ngFor="let branch of branchOptions()" [value]="branch.infor.id">
-                            {{ branch.infor.branchName }}
+                        <mat-option *ngFor="let branch of branchOptions()" [value]="branch.branchCode">
+                            {{ branch.branchName }}
                         </mat-option>
                     </mat-select>
                 </mat-form-field>
@@ -74,8 +69,8 @@ import { Booth } from "../../models/phototak/booth";
                     <mat-label>Booth</mat-label>
                     <mat-select [value]="selectedBoothId()" (selectionChange)="onBoothChange($event.value)">
                         <mat-option [value]="null">Tất cả</mat-option>
-                        <mat-option *ngFor="let booth of boothOptions()" [value]="booth.infor.boothId">
-                            {{ booth.infor.boothName }}
+                        <mat-option *ngFor="let booth of boothOptions()" [value]="booth.boothId">
+                            {{ booth.boothName }}
                         </mat-option>
                     </mat-select>
                 </mat-form-field>
@@ -111,6 +106,25 @@ import { Booth } from "../../models/phototak/booth";
                         <p class="my-10 text-[var(--mat-sys-outline-variant)]">Không tìm thấy dữ liệu</p>
                     </td>
                 </tr>
+
+                <ng-template #sortArrows let-name>
+                    <span class="sort-arrows" [class.sort-arrows--active]="sortActive() === name">
+                        <mat-icon [class.is-on]="sortActive() === name && sortDirection() === 'asc'">arrow_drop_up</mat-icon>
+                        <mat-icon [class.is-on]="sortActive() === name && sortDirection() === 'desc'">arrow_drop_down</mat-icon>
+                    </span>
+                </ng-template>
+
+                <ng-container *dHeaderCellDef="'price'">
+                    Giá <ng-container *ngTemplateOutlet="sortArrows; context: { $implicit: 'price' }"></ng-container>
+                </ng-container>
+
+                <ng-container *dHeaderCellDef="'finalPrice'">
+                    Thành tiền <ng-container *ngTemplateOutlet="sortArrows; context: { $implicit: 'finalPrice' }"></ng-container>
+                </ng-container>
+
+                <ng-container *dHeaderCellDef="'createdAt'">
+                    Ngày tạo <ng-container *ngTemplateOutlet="sortArrows; context: { $implicit: 'createdAt' }"></ng-container>
+                </ng-container>
 
                 <ng-container *dCellDef="'invoiceCode'; let invoice">
                     {{ invoice.invoiceCode }}
@@ -251,6 +265,32 @@ import { Booth } from "../../models/phototak/booth";
         :host {
             @apply p-2 !pt-1 sm:p-4;
         }
+
+        /* Ẩn mũi tên mặc định của mat-sort-header, dùng cặp mũi tên riêng */
+        :host ::ng-deep .mat-sort-header-arrow {
+            display: none !important;
+        }
+
+        .sort-arrows {
+            display: inline-flex;
+            flex-direction: column;
+            vertical-align: middle;
+            margin-left: 4px;
+            line-height: 0;
+        }
+
+        .sort-arrows mat-icon {
+            width: 18px;
+            height: 10px;
+            font-size: 18px;
+            line-height: 10px;
+            overflow: visible;
+            color: var(--mat-sys-outline-variant);
+        }
+
+        .sort-arrows mat-icon.is-on {
+            color: var(--mat-sys-primary);
+        }
     `,
 })
 export class PhototakInvoiceTable implements AfterViewInit{
@@ -266,10 +306,15 @@ export class PhototakInvoiceTable implements AfterViewInit{
     readonly paymentMethod = PaymentMethod;
     dataSource = new MatTableDataSource<PhototakInvoice>([]);
     readonly trackByInvoice = (_: number, invoice: PhototakInvoice) => invoice.invoiceCode ?? '';
-    branchOptions = signal<PhototakBranch[]>([]);
-    boothOptions = signal<Booth[]>([]);
-    selectedBranchId = signal<number | null>(null);
+    branchOptions = signal<BranchOptionDto[]>([]);
+    boothOptions = signal<BoothOptionsDto[]>([]);
+    /** Lọc theo mã chi nhánh (/api/Branches/options không trả id). */
+    selectedBranchId = signal<string | null>(null);
     selectedBoothId = signal<string | null>(null);
+
+    // sort
+    readonly sortActive = signal<string>('');
+    readonly sortDirection = signal<'asc' | 'desc' | ''>('');
 
     // page
     readonly totalCount = signal(0);
@@ -285,7 +330,7 @@ export class PhototakInvoiceTable implements AfterViewInit{
         { name: 'price', header: 'Giá', dataAccessor: (row) => `${row.infor.price}` , sort: true},
         { name: 'discountPercent', header: 'Giảm giá', dataAccessor: (row) => `${row.infor.discountPercent}%` },
         { name: 'finalPrice', header: 'Thành tiền', dataAccessor: (row) => `${row.infor.finalPrice}`, sort: true },
-        { name: 'createdAt', header: 'Ngày tạo', dataAccessor: (row) => row.createdAt },
+        { name: 'createdAt', header: 'Ngày tạo', dataAccessor: (row) => row.createdAt, sort: true },
     ];
 
     private readonly _lockedColumnNames = new Set(['invoiceCode', 'actions']);
@@ -325,6 +370,10 @@ export class PhototakInvoiceTable implements AfterViewInit{
     }
 
     fetchBySort(event: Sort) : void{
+        this.sortActive.set(event.direction ? event.active : '');
+        this.sortDirection.set(event.direction);
+        // Sắp xếp phía BE: sortBy = 'price' | 'finalPrice' | 'createdAt', sortDirection = 'asc' | 'desc'
+        this._invoiceService.setParam(ParamKey.PageIndex, 0);
         this._invoiceService.fetchBySort(event.active, event.direction)
             .pipe(takeUntilDestroyed(this._destroyRef))
             .subscribe({
@@ -333,6 +382,9 @@ export class PhototakInvoiceTable implements AfterViewInit{
                     this.totalCount.set(result.totalCount);
                     this.totalPages.set(result.totalPages);
                     this.pageIndex.set(result.index);
+
+                    this._matPaginator().length = result.totalCount;
+                    this._matPaginator().pageIndex = result.index;
                 },
                 error: (err) => console.error('Error sorting invoice', err),
             });
@@ -357,19 +409,20 @@ export class PhototakInvoiceTable implements AfterViewInit{
     }
 
     loadBranchOptions(): void {
-        this._branchService.fetch()
+        // Dùng /options: fetch() có phân trang nên dropdown chỉ có 10 mục đầu
+        this._branchService.fetchOptions()
             .pipe(takeUntilDestroyed(this._destroyRef))
             .subscribe({
-                next: (result) => this.branchOptions.set(result.data),
+                next: (options) => this.branchOptions.set(options ?? []),
                 error: (err) => console.error('Error loading branch options', err),
             });
     }
 
     loadBoothOptions(): void {
-        this._boothService.fetch()
+        this._boothService.fetchOption()
             .pipe(takeUntilDestroyed(this._destroyRef))
             .subscribe({
-                next: (result) => this.boothOptions.set(result.data),
+                next: (options) => this.boothOptions.set(options ?? []),
                 error: (err) => console.error('Error loading booth options', err),
             });
     }
@@ -394,12 +447,13 @@ export class PhototakInvoiceTable implements AfterViewInit{
             });
     }
 
-    onBranchChange(branchId: number | null): void {
-        this.selectedBranchId.set(branchId);
-        if (branchId != null) {
-            this._invoiceService.setParam(ParamKey.Branch, branchId);
+    onBranchChange(branchCode: string | null): void {
+        this.selectedBranchId.set(branchCode);
+        this._invoiceService.clearParams(ParamKey.Branch);
+        if (branchCode != null) {
+            this._invoiceService.setParam(ParamKey.BranchCode, branchCode);
         } else {
-            this._invoiceService.clearParams(ParamKey.Branch);
+            this._invoiceService.clearParams(ParamKey.BranchCode);
         }
         this._invoiceService.setParam(ParamKey.PageIndex, 0);
         this.loadInvoices();

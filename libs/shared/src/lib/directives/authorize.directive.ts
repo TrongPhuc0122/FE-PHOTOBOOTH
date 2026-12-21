@@ -33,6 +33,8 @@ export class AuthorizeDirective {
   private readonly _templateRef = inject(TemplateRef, { optional: true });
   private readonly _viewContainer = inject(ViewContainerRef);
 
+  private _hasView = false;
+
   private readonly _parentNode = signal(
     this._elementRef?.nativeElement.parentNode
   );
@@ -43,12 +45,21 @@ export class AuthorizeDirective {
   constructor() {
     effect(() => {
       // Check to clear/remove and create/append, in case user log in 2 difference accounts
-      if (this._authService.user()) {
-        if (this._templateRef) {
-          this.isValid()
-            ? this._viewContainer.createEmbeddedView(this._templateRef)
-            : this._viewContainer.clear();
-        } else if (this._parentNode()) {
+      const loggedIn = !!this._authService.user();
+      if (this._templateRef) {
+        // user() đổi object sau mỗi lần refresh token: chỉ tạo view khi chưa có, nếu không nút sẽ bị nhân đôi.
+        const show = loggedIn && this.isValid();
+        if (show && !this._hasView) {
+          this._viewContainer.createEmbeddedView(this._templateRef);
+          this._hasView = true;
+        } else if (!show && this._hasView) {
+          this._viewContainer.clear();
+          this._hasView = false;
+        }
+        return;
+      }
+      if (loggedIn) {
+        if (this._parentNode()) {
           this.isValid()
             ? this._nextSibling()
               ? this._renderer.insertBefore(

@@ -17,6 +17,7 @@ export enum ParamKey {
   Brands = 'brandIds',
   IsCombo = 'isCombo',
   Branch = 'branchId',
+  BranchCode = 'branchCode',
   Booth = 'boothId',
   Branches = 'branchIds',
   DeliveryStatus = 'deliveryStatus',

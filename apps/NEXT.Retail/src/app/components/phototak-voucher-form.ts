@@ -6,12 +6,17 @@ import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatIconModule } from "@angular/material/icon";
 import { MatInputModule } from "@angular/material/input";
 import { MatSelectModule } from "@angular/material/select";
-import { SelectSearchComponent, ValidationMessages } from "@next/d-mat-component";
+import { MatRadioModule } from "@angular/material/radio";
+import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
+import { ValidationMessages } from "@next/d-mat-component";
 import { PhototakVoucherService } from "../services/phototak-voucher";
 import { PhototakBranchService } from "../services/phototak-branch.service";
 import { IOption } from "@next.client/shared";
 import { Voucher } from "../models/phototak/voucher";
 import { map } from "rxjs";
+import { VOUCHER_CODE_MAX_LENGTH, voucherCodeValidator } from "../utils/validators";
+import { toDateTimeLocal, toServerDateInput } from '../utils/server-date';
+import { AuthService } from "../services/auth.service";
 
 @Component({
     selector: 'phototak-voucher-form',
@@ -22,8 +27,8 @@ import { map } from "rxjs";
         MatIconModule,
         MatInputModule,
         MatSelectModule,
+        MatRadioModule,
         ReactiveFormsModule,
-        SelectSearchComponent,
         ValidationMessages
     ],
     template: `
@@ -40,19 +45,40 @@ import { map } from "rxjs";
                 autocomplete="off"
                 [formGroup]="formGroup"
             >
-                <mat-form-field>
-                    <mat-label>Chi nhánh</mat-label>
-                    <mat-select formControlName="branchCode">
-                        @for (option of branchOptions(); track option.value) {
-                            <mat-option [value]="option">{{ option.text }}</mat-option>
-                        }
-                    </mat-select>
-                    <mat-error d-validation-messages label="Chi nhánh"></mat-error>
-                </mat-form-field>
+                <div class="flex flex-col gap-1">
+                    <span class="text-sm font-medium">Áp dụng cho</span>
+                    <mat-radio-group formControlName="branchScope" class="flex flex-wrap gap-x-4">
+                        <mat-radio-button value="all">Tất cả chi nhánh</mat-radio-button>
+                        <mat-radio-button value="selected">Chi nhánh cụ thể</mat-radio-button>
+                    </mat-radio-group>
+                </div>
+
+                @if (formGroup.controls.branchScope.value === 'selected') {
+                    <mat-form-field>
+                        <mat-label>Chi nhánh</mat-label>
+                        <mat-select formControlName="branchCodes" multiple>
+                            <mat-select-trigger>{{ selectedBranchSummary() }}</mat-select-trigger>
+                            @for (option of branchOptions(); track option.value) {
+                                <mat-option [value]="option.value">
+                                    {{ option.text }}
+                                    <span class="text-xs text-[var(--mat-sys-outline)]"> · {{ option.value }}</span>
+                                </mat-option>
+                            }
+                        </mat-select>
+                        <mat-hint>Đã chọn {{ formGroup.controls.branchCodes.value.length }} / {{ branchOptions().length }} chi nhánh</mat-hint>
+                        <mat-error d-validation-messages label="Chi nhánh"></mat-error>
+                    </mat-form-field>
+                }
 
                 <mat-form-field>
                     <mat-label>Mã voucher</mat-label>
-                    <input matInput formControlName="voucherCode" />
+                    <input
+                        matInput
+                        formControlName="voucherCode"
+                        inputmode="numeric"
+                        [attr.maxlength]="voucherCodeMaxLength"
+                    />
+                    <mat-hint align="end">Chỉ gồm chữ số, tối đa {{ voucherCodeMaxLength }} ký tự</mat-hint>
                     <mat-error
                         d-validation-messages
                         label="Mã voucher"
@@ -60,8 +86,8 @@ import { map } from "rxjs";
                 </mat-form-field>
 
                 <mat-form-field>
-                    <mat-label>Giảm giá</mat-label>
-                    <input matInput formControlName="discountPercent" />
+                    <mat-label>Giảm giá (%)</mat-label>
+                    <input matInput type="number" min="0" max="100" formControlName="discountPercent" />
                     <mat-error
                         d-validation-messages
                         label="Giảm giá"
@@ -79,7 +105,7 @@ import { map } from "rxjs";
 
                 <mat-form-field>
                     <mat-label>Ngày bắt đầu</mat-label>
-                    <input matInput formControlName="startDate" />
+                    <input matInput type="datetime-local" formControlName="startDate" />
                     <mat-error
                         d-validation-messages
                         label="Ngày bắt đầu"
@@ -88,7 +114,7 @@ import { map } from "rxjs";
 
                 <mat-form-field>
                     <mat-label>Ngày kết thúc</mat-label>
-                    <input matInput formControlName="endDate" />
+                    <input matInput type="datetime-local" formControlName="endDate" />
                     <mat-error
                         d-validation-messages
                         label="Ngày kết thúc"
@@ -97,7 +123,7 @@ import { map } from "rxjs";
 
                 <mat-form-field>
                     <mat-label>Giới hạn</mat-label>
-                    <input matInput formControlName="usageLimit" />
+                    <input matInput type="number" min="0" formControlName="usageLimit" />
                     <mat-error
                         d-validation-messages
                         label="Giới hạn"
@@ -128,6 +154,8 @@ export class PhototakVoucherForm {
     private _branchService = inject(PhototakBranchService);
     readonly branchOptions = signal<IOption[]>([]);
     readonly sourceValue: Voucher | null;
+    readonly voucherCodeMaxLength = VOUCHER_CODE_MAX_LENGTH;
+    private readonly _auth = inject(AuthService);
 
     get isEditing(){
         return !!this.sourceValue;
@@ -138,9 +166,15 @@ export class PhototakVoucherForm {
     }
 
     formGroup = new FormGroup({
-        branchCode: new FormControl<IOption | null>(null),
+        branchScope: new FormControl<'all' | 'selected'>('all', { nonNullable: true }),
+        /** Bắt buộc ≥ 1 khi chọn "Chi nhánh cụ thể" (xem constructor). */
+        branchCodes: new FormControl<string[]>([], { nonNullable: true }),
         voucherCode: new FormControl('', {
-            validators: [Validators.required],
+            validators: [
+                Validators.required,
+                Validators.maxLength(VOUCHER_CODE_MAX_LENGTH),
+                voucherCodeValidator,
+            ],
             nonNullable: true
         }),
         discountPercent: new FormControl<number>(0, {
@@ -156,11 +190,7 @@ export class PhototakVoucherForm {
             nonNullable: true
         }),
         endDate: new FormControl<string | null>(null),
-        usageLimit: new FormControl<number | null>(null),
-        usageCount: new FormControl<number>(0, {
-            validators: [Validators.required],
-            nonNullable: true
-        }),
+        usageLimit: new FormControl<number | null>(null, Validators.min(0)),
         creator: new FormControl('', {
             validators: [Validators.required],
             nonNullable: true
@@ -171,25 +201,43 @@ export class PhototakVoucherForm {
             .pipe(map(items => items.map(i => ({ text: i.branchName, value: i.branchCode }))))
             .subscribe(options => this.branchOptions.set(options));
 
+        // "Chi nhánh cụ thể" thì phải chọn ít nhất 1; "Tất cả" thì bỏ ràng buộc
+        this.formGroup.controls.branchScope.valueChanges
+            .pipe(takeUntilDestroyed())
+            .subscribe((scope) => {
+                const ctrl = this.formGroup.controls.branchCodes;
+                ctrl.setValidators(scope === 'selected' ? [Validators.required] : []);
+                ctrl.updateValueAndValidity();
+            });
+
         const source = inject(MAT_DIALOG_DATA) as Voucher | undefined;
         this.sourceValue = source || null;
         if (source) this.setFormValue(source);
+        else {
+            // Form không có ô "Người tạo": lấy tên tài khoản đang đăng nhập
+            this.formGroup.controls.creator.setValue(this.currentUserName());
+        }
     }
 
     submit(): void{
         if(this.formGroup.invalid) return this.formGroup.markAllAsTouched();
 
         const formValue = this.formGroup.getRawValue();
+        if (formValue.endDate && formValue.endDate < formValue.startDate) {
+            this.formGroup.controls.endDate.setErrors({ min: true });
+            return this.formGroup.markAllAsTouched();
+        }
 
         const requestBody = {
-            branchCode: formValue.branchCode?.value,
-            voucherCode: formValue.voucherCode,
-            discountPercent: formValue.discountPercent,
+            // Rỗng = áp dụng mọi chi nhánh
+            branchCodes: formValue.branchScope === 'selected' ? formValue.branchCodes : [],
+            voucherCode: formValue.voucherCode.trim(),
+            discountPercent: Number(formValue.discountPercent),
             purpose: formValue.purpose,
-            startDate: formValue.startDate,
-            endDate: formValue.endDate ?? undefined,
+            startDate: toServerDateInput(formValue.startDate)!, // required
+            endDate: toServerDateInput(formValue.endDate),
             usageLimit: formValue.usageLimit ?? undefined,
-            usageCount: formValue.usageCount,
+            // usageCount do backend tự tăng, không gửi lên
             creator: formValue.creator
         };
 
@@ -199,19 +247,30 @@ export class PhototakVoucherForm {
 
         respone$.subscribe((respone) => this._matDialogRef.close(respone));
     }
+    /** Nhãn trên ô chọn: tối đa 2 tên chi nhánh, còn lại gom "+N". */
+    selectedBranchSummary(): string {
+        const codes = this.formGroup.controls.branchCodes.value;
+        const names = codes.map((c) => this.branchOptions().find((o) => o.value === c)?.text ?? c);
+        return names.length > 2 ? `${names.slice(0, 2).join(', ')} +${names.length - 2}` : names.join(', ');
+    }
+
+    private currentUserName(): string {
+        const user = this._auth.user();
+        return user?.fullName || user?.username || '';
+    }
+
     private setFormValue(source: Voucher) : void{
         this.formGroup.setValue({
-            branchCode: source.branchCode 
-                ? { text: source.branchCode, value: source.branchCode}
-                : null,
+            branchScope: source.branches?.length ? 'selected' : 'all',
+            branchCodes: source.branches?.map((b) => b.branchCode) ?? [],
             voucherCode: source.infor.voucherCode,
             discountPercent: source.infor.discountPercent,
             purpose: source.purpose,
-            startDate: source.startDate,
-            endDate: source.endDate ?? null,
+            startDate: toDateTimeLocal(source.startDate),
+            endDate: toDateTimeLocal(source.endDate) || null,
             usageLimit: source.usageLimit ?? null,
-            usageCount: source.usageCount,
-            creator: source.creator,
+            // VoucherDto chưa trả creator: lấy người đang đăng nhập để form không bị invalid/crash
+            creator: source.creator || this.currentUserName(),
         })
     }
 }

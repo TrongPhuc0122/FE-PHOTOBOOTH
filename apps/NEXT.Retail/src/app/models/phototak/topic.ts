@@ -9,6 +9,9 @@ export type Topic = {
     layoutType: LayoutType;
     createAt: string;
     frames: TopicFrameDto[];
+    /** URL ảnh đại diện do backend lưu. */
+    avatar?: string;
+    base64Avatar?: string;
 }
 
 export type TopicOptions = {

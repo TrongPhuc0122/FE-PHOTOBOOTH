@@ -1,3 +1,5 @@
+import { AuthorizeDirective } from '@next.client/shared';
+import { Permissions } from '../../utils/permissions';
 import { AfterViewInit, Component, DestroyRef, inject, Input, signal, viewChild } from "@angular/core";
 import { PhototakBoothService } from "../../services/phototak-booth.service";
 import { MatTableDataSource } from "@angular/material/table";
@@ -17,6 +19,7 @@ import { ENABLE_ALERT, ENABLE_ERROR_ALERT } from "@next.client/shared";
 @Component({
     selector: 'booth-error-tab',
     imports: [
+        AuthorizeDirective,
         ServerDatePipe,
         CommonModule,
         MatButtonModule,
@@ -56,7 +59,7 @@ import { ENABLE_ALERT, ENABLE_ERROR_ALERT } from "@next.client/shared";
 
             <ng-container *dCellDef="'isFixed'; let error">
                 <span
-                    class="rounded-lg px-2 py-1 text-xs font-medium"
+                    class="whitespace-nowrap rounded-lg px-2 py-1 text-xs font-medium"
                     [ngClass]="error.isFixed
                         ? 'bg-green-50 text-green-700'
                         : 'bg-red-50 text-red-700'"
@@ -67,7 +70,7 @@ import { ENABLE_ALERT, ENABLE_ERROR_ALERT } from "@next.client/shared";
 
             <ng-container *dCellDef="'actions'; let error">
                 @if (!error.isFixed) {
-                    <button
+                    <button *authBy="P.BoothMaintain"
                         mat-icon-button
                         class="!text-green-700"
                         matTooltip="Đánh dấu đã xử lý"
@@ -91,6 +94,7 @@ import { ENABLE_ALERT, ENABLE_ERROR_ALERT } from "@next.client/shared";
     `,
 })
 export class BoothErrorTab implements AfterViewInit{
+    readonly P = Permissions;
     @Input({ required: true }) boothId: string;
     // inject 
     private readonly _service = inject(PhototakBoothService);
