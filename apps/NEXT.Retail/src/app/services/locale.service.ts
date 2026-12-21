@@ -39,6 +39,19 @@ export class LocaleService {
       : 'en-US,en;q=0.9,vi;q=0.8';
   }
 
+  getLocalizedUrl(currentLocale: string, targetLocale: string): string {
+    const basePath = new URL(document.baseURI).pathname
+      .replace(/\/(vi|en)\/?$/, '')
+      .replace(/\/$/, '');
+    const currentLocalePath = `${basePath}/${currentLocale}`;
+    const pathname = window.location.pathname;
+    const currentUri = pathname.startsWith(currentLocalePath)
+      ? pathname.slice(currentLocalePath.length)
+      : pathname.replace(/^\/(vi|en)(?=\/|$)/, '');
+
+    return `${basePath}/${targetLocale}${currentUri}${window.location.search}${window.location.hash}`;
+  }
+
   private getPreferredLocale(): string {
     const storedLocale = this.storage.getItem<string>(PREFERED_LOCALE_KEY);
     if (storedLocale && this.isValidLocale(storedLocale)) {
@@ -60,7 +73,7 @@ export class LocaleService {
   }
 
   private getLocaleFromPath(): string | null {
-    const pathMatch = window.location.pathname.match(/^\/(vi|en)/);
+    const pathMatch = window.location.pathname.match(/(?:^|\/)(vi|en)(?:\/|$)/);
     return pathMatch ? pathMatch[1] : null;
   }
 

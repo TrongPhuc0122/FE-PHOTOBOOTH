@@ -1,4 +1,4 @@
-FROM node:alpine  AS build
+FROM node:22-bookworm-slim AS build
 
 ARG APP_NAME
 
@@ -14,7 +14,7 @@ COPY . .
 
 RUN npx nx build $APP_NAME --baseHref $BASE_HREF
 
-FROM nginx:latest AS runtime
+FROM nginx:stable-alpine AS runtime
 
 ARG APP_NAME
 
@@ -24,7 +24,8 @@ COPY --from=build /app/apps/$APP_NAME/nginx.template.conf /etc/nginx/templates/n
 
 COPY --from=build /app/apps/$APP_NAME/entrypoint.sh /entrypoint.sh
 
-RUN chmod +x /entrypoint.sh
+RUN sed -i 's/\r$//' /entrypoint.sh /etc/nginx/templates/nginx.template.conf \
+	&& chmod +x /entrypoint.sh
 
 ENTRYPOINT ["/entrypoint.sh"]
 
