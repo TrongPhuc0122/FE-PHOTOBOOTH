@@ -37,9 +37,9 @@ interface RawPagedResult<T> {
                     <td [attr.colspan]="columns.length" class="text-center">
                         <p class="my-10 text-[var(--mat-sys-outline-variant)]">
                             @if (loading()) {
-                                Đang tải...
+                                <ng-container i18n="@@photobooth.loading">Đang tải...</ng-container>
                             } @else {
-                                Không tìm thấy dữ liệu
+                                <ng-container i18n="@@photobooth.noDataFound">Không tìm thấy dữ liệu</ng-container>
                             }
                         </p>
                     </td>
@@ -92,9 +92,9 @@ export class BoothsInBranchTable implements OnInit {
 
     readonly columns: DColumn<Booth>[] = [
         { name: 'boothName', header: 'Booth' },
-        { name: 'monthlyRevenue', header: 'Doanh thu tháng'},
+        { name: 'monthlyRevenue', header: $localize`:@@photobooth.monthlyRevenue:Doanh thu tháng`},
         { name: 'boothIp', header: 'IP' },
-        { name: 'status', header: 'Trạng thái' },
+        { name: 'status', header: $localize`:@@photobooth.status:Trạng thái` },
     ];
 
     readonly trackByBooth = (_: number, booth: Booth) => booth.infor.boothId;
@@ -140,9 +140,9 @@ export class BoothsInBranchTable implements OnInit {
 
     statusToText(status: Status): string {
         switch (status) {
-            case Status.ERROR: return 'Lỗi';
-            case Status.OFFLINE: return 'Tạm ngưng';
-            case Status.ONLINE: return 'Hoạt động';
+            case Status.ERROR: return $localize`:@@photobooth.error:Lỗi`;
+            case Status.OFFLINE: return $localize`:@@photobooth.inactive:Tạm ngưng`;
+            case Status.ONLINE: return $localize`:@@photobooth.active:Hoạt động`;
             default: return 'Undefined';
         }
     }

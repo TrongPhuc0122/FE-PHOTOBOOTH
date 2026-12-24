@@ -1,0 +1,34 @@
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[33m❯[39m Building...
+Browserslist: browsers data (caniuse-lite) is 14 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[32m✔[39m Building...
+[37m[1mInitial chunk files[22m  [2m | [22m[1mNames[22m        [2m | [22m [1mRaw size[22m[2m | [22m[1mEstimated transfer size[22m[39m
+[37m[32mmain-UHGAJUZO.js[39m[37m     [2m | [22m[2mmain[22m         [2m | [22m  [36m3.65 MB[39m[37m[2m | [22m              [36m796.97 kB[39m[37m[39m
+[37m[32mscripts-5EYB4GVZ.js[39m[37m  [2m | [22m[2mscripts[22m      [2m | [22m[36m500.58 kB[39m[37m[2m | [22m              [36m103.70 kB[39m[37m[39m
+[37m[32mchunk-YLXQDHAW.js[39m[37m    [2m | [22m[2m-[22m            [2m | [22m[36m187.53 kB[39m[37m[2m | [22m               [36m55.49 kB[39m[37m[39m
+[37m[32mstyles-K2Q6QPCY.css[39m[37m  [2m | [22m[2mstyles[22m       [2m | [22m[36m135.59 kB[39m[37m[2m | [22m               [36m16.95 kB[39m[37m[39m
+[37m[32mpolyfills-K6L5WASP.js[39m[37m[2m | [22m[2mpolyfills[22m    [2m | [22m [36m36.83 kB[39m[37m[2m | [22m               [36m12.12 kB[39m[37m[39m
+[37m[39m
+[37m[1m [22m                    [2m | [22m[1mInitial total[22m[2m | [22m  [1m4.51 MB[22m[2m | [22m              [1m985.23 kB[22m[39m
+[37m[39m
+[37m[1mLazy chunk files[22m     [2m | [22m[1mNames[22m        [2m | [22m [1mRaw size[22m[2m | [22m[1mEstimated transfer size[22m[39m
+[37m[32mchunk-6HVWLPXF.js[39m[37m    [2m | [22m[2mbrowser[22m      [2m | [22m [36m64.11 kB[39m[37m[2m | [22m               [36m17.20 kB[39m[37m[39m
+[37m[39m
+[37mApplication bundle generation complete. [36.510 seconds][39m
+[37m[39m
+[37mOutput location: C:\Users\Acer\Desktop\NEXT.CLIENT-master\dist\apps\NEXT.Retail[39m
+[37m[39m

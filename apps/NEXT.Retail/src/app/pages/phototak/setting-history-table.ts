@@ -20,12 +20,10 @@ import { parseServerDate } from '../../utils/server-date';
   imports: [MatButtonModule, MatExpansionModule, MatIconModule, MatPaginatorModule, SpinnerComponent, BoothSettingView],
   template: `
     <section class="mb-2 flex items-center justify-between gap-2">
-      <p class="m-0 text-sm text-[var(--mat-sys-on-surface-variant)]">
-        {{ records().length }} bản cấu hình · mới nhất ở trên
-      </p>
+      <p i18n="@@photobooth.configurationVersionsNewestFirst" class="m-0 text-sm text-[var(--mat-sys-on-surface-variant)]">{{ records().length }} bản cấu hình · mới nhất ở trên</p>
       <button mat-stroked-button (click)="load()" [disabled]="loading()">
         <mat-icon>refresh</mat-icon>
-        Tải lại
+        <ng-container i18n="@@photobooth.reload">Tải lại</ng-container>
       </button>
     </section>
 
@@ -39,7 +37,7 @@ import { parseServerDate } from '../../utils/server-date';
       <spinner [hidden]="!loading()"></spinner>
 
       @if (!loading() && !errorMessage() && records().length === 0) {
-        <p class="my-10 text-center text-[var(--mat-sys-outline-variant)]">Chưa có bản cấu hình nào</p>
+        <p i18n="@@photobooth.noConfigurationVersionsYet" class="my-10 text-center text-[var(--mat-sys-outline-variant)]">Chưa có bản cấu hình nào</p>
       }
 
       <mat-accordion multi>
@@ -49,16 +47,16 @@ import { parseServerDate } from '../../utils/server-date';
               <mat-panel-title class="!flex !items-center !gap-2">
                 <span class="font-semibold">#{{ item.record.settingId }}</span>
                 @if (item.isLatest) {
-                  <span class="whitespace-nowrap rounded-lg bg-green-50 px-2 py-0.5 text-xs font-medium text-green-700">Mới nhất</span>
+                  <span i18n="@@photobooth.latest" class="whitespace-nowrap rounded-lg bg-green-50 px-2 py-0.5 text-xs font-medium text-green-700">Mới nhất</span>
                 }
               </mat-panel-title>
               <mat-panel-description class="!justify-between">
                 <span>{{ item.record.settingTime || item.record.updateAt || '-' }}</span>
                 <span class="text-xs">
                   @if (item.previous) {
-                    {{ item.changedCount }} thay đổi
+                    <ng-container i18n="@@photobooth.changed">{{ item.changedCount }} thay đổi</ng-container>
                   } @else {
-                    Bản đầu tiên
+                    <ng-container i18n="@@photobooth.firstVersion">Bản đầu tiên</ng-container>
                   }
                 </span>
               </mat-panel-description>
@@ -136,7 +134,7 @@ export class SettingHistoryTable implements OnInit {
           this.loading.set(false);
           if (error.status !== 404)
             this.errorMessage.set(
-              error.status === 0 ? 'Không kết nối được máy chủ.' : error.error?.message || 'Không tải được lịch sử cấu hình.'
+              error.status === 0 ? $localize`:@@photobooth.couldNotConnectToTheServer:Không kết nối được máy chủ.` : error.error?.message || $localize`:@@photobooth.couldNotLoadTheConfigurationHistory:Không tải được lịch sử cấu hình.`
             );
         },
       });

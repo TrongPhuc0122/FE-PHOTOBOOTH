@@ -37,7 +37,7 @@ import { ENABLE_ALERT, ENABLE_ERROR_ALERT } from "@next.client/shared";
         >
             <tr *matNoDataRow>
                 <td [attr.colspan]="columns.length" class="text-center">
-                    <p class="my-10 text-[var(--mat-sys-outline-variant)]">Không tìm thấy dữ liệu</p>
+                    <p i18n="@@photobooth.noDataFound" class="my-10 text-[var(--mat-sys-outline-variant)]">Không tìm thấy dữ liệu</p>
                 </td>
             </tr>
 
@@ -64,7 +64,11 @@ import { ENABLE_ALERT, ENABLE_ERROR_ALERT } from "@next.client/shared";
                         ? 'bg-green-50 text-green-700'
                         : 'bg-red-50 text-red-700'"
                 >
-                    {{ error.isFixed ? 'Đã xử lý' : 'Chưa xử lý' }}
+                    @if (error.isFixed) {
+                      <ng-container i18n="@@photobooth.resolved">Đã xử lý</ng-container>
+                    } @else {
+                      <ng-container i18n="@@photobooth.unresolved">Chưa xử lý</ng-container>
+                    }
                 </span>
             </ng-container>
 
@@ -73,7 +77,7 @@ import { ENABLE_ALERT, ENABLE_ERROR_ALERT } from "@next.client/shared";
                     <button *authBy="P.BoothMaintain"
                         mat-icon-button
                         class="!text-green-700"
-                        matTooltip="Đánh dấu đã xử lý"
+                        i18n-matTooltip="@@photobooth.markAsResolved" matTooltip="Đánh dấu đã xử lý"
                         [disabled]="fixingId() === error.errorId"
                         (click)="fix(error)"
                     >
@@ -111,12 +115,12 @@ export class BoothErrorTab implements AfterViewInit{
     private _currentSortDirection?: string;
 
     readonly columns: DColumn<BoothError>[] = [
-        { name: 'errorCode', header: 'Mã lỗi', dataAccessor: (row) => row.errorCode ?? '-' },
-        { name: 'cause', header: 'Nguyên nhân', dataAccessor: (row) => row.cause ?? '-' },
-        { name: 'solution', header: 'Giải pháp', dataAccessor: (row) => row.solution ?? '-' },
-        { name: 'resolvedBy', header: 'Người xử lý', dataAccessor: (row) => row.resolvedBy ?? '-' },
-        { name: 'isFixed', header: 'Trạng thái', dataAccessor: (row) => row.isFixed ? 'Đã xử lý' : 'Chưa xử lý' },
-        { name: 'createAt', header: 'Thời gian', dataAccessor: (row) => row.createAt ?? '-' },
+        { name: 'errorCode', header: $localize`:@@photobooth.errorCode:Mã lỗi`, dataAccessor: (row) => row.errorCode ?? '-' },
+        { name: 'cause', header: $localize`:@@photobooth.cause:Nguyên nhân`, dataAccessor: (row) => row.cause ?? '-' },
+        { name: 'solution', header: $localize`:@@photobooth.solution:Giải pháp`, dataAccessor: (row) => row.solution ?? '-' },
+        { name: 'resolvedBy', header: $localize`:@@photobooth.resolvedBy:Người xử lý`, dataAccessor: (row) => row.resolvedBy ?? '-' },
+        { name: 'isFixed', header: $localize`:@@photobooth.status:Trạng thái`, dataAccessor: (row) => row.isFixed ? $localize`:@@photobooth.resolved:Đã xử lý` : $localize`:@@photobooth.unresolved:Chưa xử lý` },
+        { name: 'createAt', header: $localize`:@@photobooth.time:Thời gian`, dataAccessor: (row) => row.createAt ?? '-' },
         { name: 'actions', header: '' },
     ];
 
@@ -155,7 +159,7 @@ export class BoothErrorTab implements AfterViewInit{
 
     /** PUT /api/Booths/error/fix — backend xác định lỗi theo nguyên nhân (cause). */
     fix(error: BoothError): void {
-        if (!confirm(`Đánh dấu lỗi "${error.cause}" là đã xử lý?`)) return;
+        if (!confirm($localize`:@@photobooth.markErrorAsResolved:Đánh dấu lỗi "${error.cause}:cause:" là đã xử lý?`)) return;
         this.fixingId.set(error.errorId);
         this._service
             .fixError(this.boothId, error.cause, new HttpContext().set(ENABLE_ALERT, true).set(ENABLE_ERROR_ALERT, true))

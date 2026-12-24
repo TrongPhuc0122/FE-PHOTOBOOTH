@@ -35,7 +35,7 @@ import { AuthService } from '../../services/auth.service';
       <table-search-bar (search)="search($event)"></table-search-bar>
       <button *authBy="P.UserWrite" mat-flat-button (click)="openForm()">
         <mat-icon>add</mat-icon>
-        <span class="max-sm:hidden">Thêm tài khoản</span>
+        <span i18n="@@photobooth.addAccount" class="max-sm:hidden">Thêm tài khoản</span>
       </button>
     </section>
 
@@ -51,14 +51,14 @@ import { AuthService } from '../../services/auth.service';
       <d-table [columns]="columns" [dataSource]="dataSource" trackBy="id">
         <tr *matNoDataRow>
           <td [attr.colspan]="columns.length" class="text-center">
-            <p class="my-10 text-[var(--mat-sys-outline-variant)]">Không tìm thấy dữ liệu</p>
+            <p i18n="@@photobooth.noDataFound" class="my-10 text-[var(--mat-sys-outline-variant)]">Không tìm thấy dữ liệu</p>
           </td>
         </tr>
 
         <ng-container *dCellDef="'userName'; let account">
           <span class="font-medium">{{ account.userName }}</span>
           @if (account.id === currentUserId()) {
-            <span class="ml-1 text-xs text-[var(--mat-sys-primary)]">(bạn)</span>
+            <span i18n="@@photobooth.you" class="ml-1 text-xs text-[var(--mat-sys-primary)]">(bạn)</span>
           }
         </ng-container>
 
@@ -66,7 +66,7 @@ import { AuthService } from '../../services/auth.service';
           @if (account.email) {
             {{ account.email }}
             @if (account.emailConfirmed) {
-              <mat-icon class="!h-4 !w-4 !text-base align-middle text-green-600" matTooltip="Đã xác nhận email">verified</mat-icon>
+              <mat-icon class="!h-4 !w-4 !text-base align-middle text-green-600" i18n-matTooltip="@@photobooth.emailConfirmed" matTooltip="Đã xác nhận email">verified</mat-icon>
             }
           } @else {
             -
@@ -85,7 +85,7 @@ import { AuthService } from '../../services/auth.service';
           <button *authBy="P.UserDelete"
             mat-icon-button
             class="!text-red-600"
-            matTooltip="Xóa tài khoản"
+            i18n-matTooltip="@@photobooth.deleteAccount" matTooltip="Xóa tài khoản"
             [disabled]="account.id === currentUserId() || deletingId() === account.id"
             (click)="delete(account)"
           >
@@ -121,10 +121,10 @@ export class AccountTable implements OnInit {
   private _search = '';
 
   readonly columns: DColumn<Account>[] = [
-    { name: 'userName', header: 'Tên đăng nhập' },
-    { name: 'fullName', header: 'Họ và tên', dataAccessor: (row) => row.fullName || '-' },
+    { name: 'userName', header: $localize`:@@photobooth.username:Tên đăng nhập` },
+    { name: 'fullName', header: $localize`:@@photobooth.fullName:Họ và tên`, dataAccessor: (row) => row.fullName || '-' },
     { name: 'email', header: 'Email' },
-    { name: 'roles', header: 'Vai trò' },
+    { name: 'roles', header: $localize`:@@photobooth.role:Vai trò` },
     { name: 'actions', header: '' },
   ];
 
@@ -153,7 +153,7 @@ export class AccountTable implements OnInit {
   }
 
   delete(account: Account): void {
-    if (!confirm(`Xóa tài khoản "${account.userName}"? Thao tác này không hoàn tác được.`)) return;
+    if (!confirm($localize`:@@photobooth.deleteAccountThisCannotBeUndone:Xóa tài khoản "${account.userName}:userName:"? Thao tác này không hoàn tác được.`)) return;
 
     this.deletingId.set(account.id);
     this._service
@@ -166,7 +166,7 @@ export class AccountTable implements OnInit {
         },
         error: (error: HttpErrorResponse) => {
           this.deletingId.set(null);
-          this.errorMessage.set(this.describeError(error, 'Không xóa được tài khoản.'));
+          this.errorMessage.set(this.describeError(error, $localize`:@@photobooth.couldNotDeleteTheAccount:Không xóa được tài khoản.`));
         },
       });
   }
@@ -192,14 +192,14 @@ export class AccountTable implements OnInit {
           this.loading.set(false);
           // Backend trả 404 khi danh sách rỗng.
           if (error.status !== 404)
-            this.errorMessage.set(this.describeError(error, 'Không tải được danh sách tài khoản.'));
+            this.errorMessage.set(this.describeError(error, $localize`:@@photobooth.couldNotLoadTheAccountList:Không tải được danh sách tài khoản.`));
         },
       });
   }
 
   private describeError(error: HttpErrorResponse, fallback: string): string {
-    if (error.status === 0) return 'Không kết nối được máy chủ.';
-    if (error.status === 403) return 'Tài khoản của bạn không có quyền quản lý tài khoản (cần vai trò Admin).';
+    if (error.status === 0) return $localize`:@@photobooth.couldNotConnectToTheServer:Không kết nối được máy chủ.`;
+    if (error.status === 403) return $localize`:@@photobooth.youDoNotHavePermissionTo2:Tài khoản của bạn không có quyền quản lý tài khoản (cần vai trò Admin).`;
     return error.error?.message || fallback;
   }
 }

@@ -64,7 +64,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
               <input matInput formControlName="fullName" />
               <mat-error
                 d-validation-messages
-                i18m-label="@@account.label.fullName"
+                i18n-label="@@account.label.fullName"
                 label="Tên hiển thị"
               ></mat-error>
             </mat-form-field>
@@ -152,7 +152,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
               </button>
               <mat-error
                 d-validation-messages
-                i18n="@@account.label.newPassword"
+                i18n-label="@@account.label.newPassword"
                 label="Mật khẩu mới"
               ></mat-error>
             </mat-form-field>
@@ -180,7 +180,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
                 </mat-icon>
               </button>
               <mat-error
-                i18n="@@account.label.confirmationPassword"
+                i18n-label="@@account.label.confirmationPassword"
                 label="Mật khẩu xác nhận"
               ></mat-error>
             </mat-form-field>

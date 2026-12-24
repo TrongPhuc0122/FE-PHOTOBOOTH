@@ -35,7 +35,7 @@ import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
             
             <tr *matNoDataRow>
                 <td [attr.colspan]="columns.length" class="text-center">
-                    <p class="my-10 text-[var(--mat-sys-outline-variant)]">Không tìm thấy dữ liệu</p>
+                    <p i18n="@@photobooth.noDataFound" class="my-10 text-[var(--mat-sys-outline-variant)]">Không tìm thấy dữ liệu</p>
                 </td>
             </tr>
         </d-table>
@@ -63,10 +63,10 @@ export class FrameTab implements AfterViewInit{
     private _currentSortDirection?: string;
 
     readonly columns: DColumn<Frame>[] = [
-        { name: 'preview', header: 'Ảnh', dataAccessor: () => '',},
+        { name: 'preview', header: $localize`:@@photobooth.image:Ảnh`, dataAccessor: () => '',},
         { name: 'framename', header: 'Frame', dataAccessor: (row) => row.frameName },
-        { name: 'branchCode', header: 'Chi nhánh', dataAccessor: (row) => row.branchCode ?? '_'},
-        { name: 'createAt', header: 'Ngày tạo', dataAccessor: (row) => row.createdAt ?? row.createAt ?? '-'},
+        { name: 'branchCode', header: $localize`:@@photobooth.branch:Chi nhánh`, dataAccessor: (row) => row.branchCode ?? '_'},
+        { name: 'createAt', header: $localize`:@@photobooth.createdAt:Ngày tạo`, dataAccessor: (row) => row.createdAt ?? row.createAt ?? '-'},
     ];
 
     ngAfterViewInit(): void {

@@ -50,7 +50,7 @@ import { MatTooltipModule } from "@angular/material/tooltip";
         <section class="flex flex-col gap-2 mb-2">
             <div class="flex flex-wrap-reverse justify-end gap-2">
                 <table-search-bar
-                    placeholder="Tìm kiếm frame..."
+                    i18n-placeholder="@@photobooth.searchFrames" placeholder="Tìm kiếm frame..."
                     (search)="onSearchInput($event)"
                 ></table-search-bar>
 
@@ -64,7 +64,7 @@ import { MatTooltipModule } from "@angular/material/tooltip";
 
                         <button *authBy="P.FrameWrite" mat-flat-button (click)="openFrameDialog()" aria-label="Add branch">
                             <mat-icon>add</mat-icon>
-                            <span class="hidden sm:inline-block">Thêm frame</span>
+                            <span i18n="@@photobooth.addFrame" class="hidden sm:inline-block">Thêm frame</span>
                         </button>
                     </div>
 
@@ -81,7 +81,7 @@ import { MatTooltipModule } from "@angular/material/tooltip";
             >
                 <tr *matNoDataRow>
                     <td [attr.colspan]="column().length" class="text-center">
-                        <p class="my-10 text-[var(--mat-sys-outline-variant)]">Không tìm thấy dữ liệu</p>
+                        <p i18n="@@photobooth.noDataFound" class="my-10 text-[var(--mat-sys-outline-variant)]">Không tìm thấy dữ liệu</p>
                     </td>
                 </tr>
 
@@ -128,13 +128,13 @@ import { MatTooltipModule } from "@angular/material/tooltip";
 
                 <ng-container *dHeaderCellDef="'layoutType'">
                     <div class="flex items-center gap-1">
-                        <span>Bố cục</span>
+                        <span i18n="@@photobooth.layout">Bố cục</span>
                         <button
                             mat-icon-button
                             class="!h-6 !w-6 !min-w-0 !p-0 !leading-6 flex items-center justify-center"
                             [matMenuTriggerFor]="statusMenu"
                             (click)="$event.stopPropagation()"
-                            aria-label="Lọc trạng thái"
+                            i18n-aria-label="@@photobooth.filterByStatus" aria-label="Lọc trạng thái"
                         >
                             <mat-icon
                                 class="!text-base"
@@ -145,7 +145,7 @@ import { MatTooltipModule } from "@angular/material/tooltip";
                         </button>
 
                         <mat-menu #statusMenu="matMenu">
-                            <button mat-menu-item (click)="selectLayoutFilter(undefined)">Tất cả</button>
+                            <button i18n="@@photobooth.all" mat-menu-item (click)="selectLayoutFilter(undefined)">Tất cả</button>
                             <button mat-menu-item (click)="selectLayoutFilter(layout.FourCut)">4-cut</button>
                             <button mat-menu-item (click)="selectLayoutFilter(layout.EightCut)">8-cut</button>
                             <button mat-menu-item (click)="selectLayoutFilter(layout.MultiCut)">n-cut</button>
@@ -175,9 +175,7 @@ import { MatTooltipModule } from "@angular/material/tooltip";
                             <div class="flex-1 divide-y divide-[#E5E5E5] text-sm">
 
                                 <div class="flex py-2.5">
-                                    <span class="w-32 shrink-0 text-[var(--mat-sys-outline)]">
-                                        Chủ đề:
-                                    </span>
+                                    <span i18n="@@photobooth.topic2" class="w-32 shrink-0 text-[var(--mat-sys-outline)]">Chủ đề:</span>
                                     <div class="topic-chips">
                                     @for (topic of visibleTopics(frame, 99); track topic.topicId) {
                                         <span class="topic-chip" [attr.data-layout]="topic.layoutType" [matTooltip]="layoutToText(topic.layoutType)">
@@ -197,9 +195,7 @@ import { MatTooltipModule } from "@angular/material/tooltip";
                                 </div>
 
                                 <div class="flex py-2.5">
-                                    <span class="w-32 shrink-0 text-[var(--mat-sys-outline)]">
-                                        Bố cục:
-                                    </span>
+                                    <span i18n="@@photobooth.layout2" class="w-32 shrink-0 text-[var(--mat-sys-outline)]">Bố cục:</span>
                                     <!-- Cùng kiểu badge với cột "Bố cục" của bảng -->
                                     <div class="flex flex-wrap items-center gap-1">
                                         @for (layoutType of getUniqueLayouts(frame); track layoutType) {
@@ -220,9 +216,7 @@ import { MatTooltipModule } from "@angular/material/tooltip";
                                 </div>
 
                                 <div class="flex py-2.5">
-                                    <span class="w-32 shrink-0 text-[var(--mat-sys-outline)]">
-                                        Chi nhánh:
-                                    </span>
+                                    <span i18n="@@photobooth.branch2" class="w-32 shrink-0 text-[var(--mat-sys-outline)]">Chi nhánh:</span>
                                     <span class="font-medium">
                                         {{ frame.branchName ?? '-' }}
                                     </span>
@@ -238,7 +232,7 @@ import { MatTooltipModule } from "@angular/material/tooltip";
                                     (click)="openFrameDialog(frame)"
                                 >
                                     <mat-icon>edit</mat-icon>
-                                    Sửa
+                                    <ng-container i18n="@@photobooth.edit">Sửa</ng-container>
                                 </button>
 
                                 <button *authBy="P.FrameDelete"
@@ -247,7 +241,7 @@ import { MatTooltipModule } from "@angular/material/tooltip";
                                     (click)="deleteFrame(frame.frameId, $event)"
                                 >
                                     <mat-icon>delete</mat-icon>
-                                    Xóa
+                                    <ng-container i18n="@@photobooth.delete">Xóa</ng-container>
                                 </button>
 
                             </div>
@@ -338,9 +332,9 @@ export class FrameTable implements AfterViewInit{
 
     readonly _allColumns: DColumn<Frame>[] = [
         { name: 'frameName', header: 'Frame', dataAccessor: (row) => row.frameName },
-        { name: 'topicName', header: 'Chủ đề', dataAccessor: (row) => this.getTopicNames(row) },
-        { name: 'layoutType', header: 'Bố cục', dataAccessor: (row) => this.getLayoutTexts(row) },
-        { name: 'branchName', header: 'Chi nhánh', dataAccessor: (row) => row.branchName ?? '_' },
+        { name: 'topicName', header: $localize`:@@photobooth.topic:Chủ đề`, dataAccessor: (row) => this.getTopicNames(row) },
+        { name: 'layoutType', header: $localize`:@@photobooth.layout:Bố cục`, dataAccessor: (row) => this.getLayoutTexts(row) },
+        { name: 'branchName', header: $localize`:@@photobooth.branch:Chi nhánh`, dataAccessor: (row) => row.branchName ?? '_' },
     ];
 
     private readonly _lockedColumnNames = new Set(['frameName']);

@@ -34,7 +34,7 @@ import { BoothOptionsDto } from '../../models/phototak/booth';
         {{ selectedBoothName() }}
       </button>
       <mat-menu #boothMenu="matMenu">
-        <button mat-menu-item (click)="selectBooth(undefined)">Tất cả booth</button>
+        <button i18n="@@photobooth.allBooths" mat-menu-item (click)="selectBooth(undefined)">Tất cả booth</button>
         @for (booth of booths(); track booth.boothId) {
           <button mat-menu-item (click)="selectBooth(booth)">{{ booth.boothName }}</button>
         }
@@ -42,16 +42,16 @@ import { BoothOptionsDto } from '../../models/phototak/booth';
 
       <button mat-stroked-button [matMenuTriggerFor]="statusMenu">
         <mat-icon>filter_list</mat-icon>
-        {{ status() ? statusLabel[status()!] : 'Mọi trạng thái' }}
+        {{ status() ? statusLabel[status()!] : allStatusesLabel }}
       </button>
       <mat-menu #statusMenu="matMenu">
-        <button mat-menu-item (click)="selectStatus(undefined)">Mọi trạng thái</button>
+        <button i18n="@@photobooth.allStatuses" mat-menu-item (click)="selectStatus(undefined)">Mọi trạng thái</button>
         @for (s of statuses; track s) {
           <button mat-menu-item (click)="selectStatus(s)">{{ statusLabel[s] }}</button>
         }
       </mat-menu>
 
-      <button mat-icon-button (click)="load()" aria-label="Tải lại">
+      <button mat-icon-button (click)="load()" i18n-aria-label="@@photobooth.reload" aria-label="Tải lại">
         <mat-icon>refresh</mat-icon>
       </button>
     </section>
@@ -68,7 +68,7 @@ import { BoothOptionsDto } from '../../models/phototak/booth';
       <d-table [columns]="columns" [dataSource]="dataSource" trackBy="paymentId">
         <tr *matNoDataRow>
           <td [attr.colspan]="columns.length" class="text-center">
-            <p class="my-10 text-[var(--mat-sys-outline-variant)]">Không tìm thấy dữ liệu</p>
+            <p i18n="@@photobooth.noDataFound" class="my-10 text-[var(--mat-sys-outline-variant)]">Không tìm thấy dữ liệu</p>
           </td>
         </tr>
 
@@ -108,6 +108,7 @@ export class PaymentTable implements OnInit {
 
   readonly PaymentStatus = PaymentStatus;
   readonly statusLabel = PAYMENT_STATUS_LABEL;
+  readonly allStatusesLabel = $localize`:@@photobooth.allStatuses:Mọi trạng thái`;
   readonly statuses = [
     PaymentStatus.Created,
     PaymentStatus.Pending,
@@ -120,7 +121,7 @@ export class PaymentTable implements OnInit {
   readonly dataSource = new MatTableDataSource<Payment>([]);
   readonly booths = signal<BoothOptionsDto[]>([]);
   readonly boothId = signal<string | undefined>(undefined);
-  readonly selectedBoothName = signal('Tất cả booth');
+  readonly selectedBoothName = signal($localize`:@@photobooth.allBooths:Tất cả booth`);
   readonly status = signal<PaymentStatus | undefined>(undefined);
   readonly loading = signal(false);
   readonly errorMessage = signal<string | null>(null);
@@ -129,13 +130,13 @@ export class PaymentTable implements OnInit {
   readonly pageSize = signal(10);
 
   readonly columns: DColumn<Payment>[] = [
-    { name: 'paymentId', header: 'Mã GD' },
+    { name: 'paymentId', header: $localize`:@@photobooth.transactionId:Mã GD` },
     { name: 'boothName', header: 'Booth', dataAccessor: (row) => row.boothName || '-' },
-    { name: 'amount', header: 'Số tiền' },
-    { name: 'status', header: 'Trạng thái' },
-    { name: 'message', header: 'Ghi chú', dataAccessor: (row) => row.message || '-' },
-    { name: 'createAt', header: 'Tạo lúc', dataAccessor: (row) => row.createAt || '-' },
-    { name: 'recieveAt', header: 'Nhận tiền lúc', dataAccessor: (row) => row.recieveAt || '-' },
+    { name: 'amount', header: $localize`:@@photobooth.amount:Số tiền` },
+    { name: 'status', header: $localize`:@@photobooth.status:Trạng thái` },
+    { name: 'message', header: $localize`:@@photobooth.note:Ghi chú`, dataAccessor: (row) => row.message || '-' },
+    { name: 'createAt', header: $localize`:@@photobooth.createdAt3:Tạo lúc`, dataAccessor: (row) => row.createAt || '-' },
+    { name: 'recieveAt', header: $localize`:@@photobooth.receivedAt:Nhận tiền lúc`, dataAccessor: (row) => row.recieveAt || '-' },
   ];
 
   statusText(status: PaymentStatus): string {
@@ -152,7 +153,7 @@ export class PaymentTable implements OnInit {
 
   selectBooth(booth: BoothOptionsDto | undefined): void {
     this.boothId.set(booth?.boothId);
-    this.selectedBoothName.set(booth?.boothName ?? 'Tất cả booth');
+    this.selectedBoothName.set(booth?.boothName ?? $localize`:@@photobooth.allBooths:Tất cả booth`);
     this.pageIndex.set(0);
     this.load();
   }
@@ -195,7 +196,7 @@ export class PaymentTable implements OnInit {
           this.loading.set(false);
           if (error.status !== 404)
             this.errorMessage.set(
-              error.status === 0 ? 'Không kết nối được máy chủ.' : error.error?.message || 'Không tải được danh sách thanh toán.'
+              error.status === 0 ? $localize`:@@photobooth.couldNotConnectToTheServer:Không kết nối được máy chủ.` : error.error?.message || $localize`:@@photobooth.couldNotLoadThePaymentList:Không tải được danh sách thanh toán.`
             );
         },
       });

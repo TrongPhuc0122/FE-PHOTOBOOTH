@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, DestroyRef, effect, ElementRef, inject, signal, untracked, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, DestroyRef, effect, ElementRef, inject, LOCALE_ID, signal, untracked, ViewChild } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { ReactiveFormsModule, FormControl } from "@angular/forms";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
@@ -16,7 +16,6 @@ import { BoothRevenue, CustomRevenue, PaymentMethodRevenue, TodayRevenue } from 
 type ChartKey = 'line' | 'bar' | 'pie';
 
 /** Rút gọn số trên trục: 100000 -> 100 N, 1200000 -> 1,2 Tr */
-const compact = new Intl.NumberFormat('vi-VN', { notation: 'compact', maximumFractionDigits: 1 });
 
 @Component({
     selector: 'dashboard',
@@ -51,8 +50,8 @@ const compact = new Intl.NumberFormat('vi-VN', { notation: 'compact', maximumFra
                 <!-- Doanh thu hôm nay -->
                 <div class="flex flex-col gap-3 bg-[var(--mat-sys-surface-container-low)] rounded-3xl p-4">
                     <div>
-                        <p class="text-xl font-bold">KẾT QUẢ BÁN HÀNG HÔM NAY</p>
-                        <p class="text-[var(--mat-sys-on-surface-variant)] text-sm">TẤT CẢ CHI NHÁNH</p>
+                        <p i18n="@@photobooth.todaysSales" class="text-xl font-bold">KẾT QUẢ BÁN HÀNG HÔM NAY</p>
+                        <p i18n="@@photobooth.allBranches2" class="text-[var(--mat-sys-on-surface-variant)] text-sm">TẤT CẢ CHI NHÁNH</p>
                     </div>
 
                     <div class="grid gap-3">
@@ -63,7 +62,7 @@ const compact = new Intl.NumberFormat('vi-VN', { notation: 'compact', maximumFra
                             <p class="font-medium text-2xl sm:text-3xl text-[--mat-sys-primary]">
                                 {{ (today()?.finalPrice ?? 0) | number }}
                             </p>
-                            <p class="text-[var(--mat-sys-on-surface-variant)]">Doanh thu</p>
+                            <p i18n="@@photobooth.revenue" class="text-[var(--mat-sys-on-surface-variant)]">Doanh thu</p>
                         </div>
 
                         <div class="grid grid-cols-[60px_1fr] items-center gap-y-1 p-4 rounded-2xl !bg-emerald-300/20">
@@ -73,7 +72,7 @@ const compact = new Intl.NumberFormat('vi-VN', { notation: 'compact', maximumFra
                             <p class="font-medium text-2xl sm:text-3xl text-emerald-500">
                                 {{ (today()?.transactionCount ?? 0) | number }}
                             </p>
-                            <p class="text-[var(--mat-sys-on-surface-variant)]">Số giao dịch</p>
+                            <p i18n="@@photobooth.transactions" class="text-[var(--mat-sys-on-surface-variant)]">Số giao dịch</p>
                         </div>
 
                         <div class="grid grid-cols-[60px_1fr] items-center gap-y-1 p-4 rounded-2xl !bg-fuchsia-300/20">
@@ -83,7 +82,7 @@ const compact = new Intl.NumberFormat('vi-VN', { notation: 'compact', maximumFra
                             <p class="font-medium text-2xl sm:text-3xl text-fuchsia-500">
                                 {{ (today()?.yesterdayFinalPrice ?? 0) | number }}
                             </p>
-                            <p class="text-[var(--mat-sys-on-surface-variant)]">Doanh thu hôm qua</p>
+                            <p i18n="@@photobooth.yesterdaysRevenue" class="text-[var(--mat-sys-on-surface-variant)]">Doanh thu hôm qua</p>
                         </div>
 
                         <div class="grid grid-cols-[60px_1fr] items-center gap-y-1 p-4 rounded-2xl !bg-orange-300/20">
@@ -95,7 +94,7 @@ const compact = new Intl.NumberFormat('vi-VN', { notation: 'compact', maximumFra
                             <p class="font-medium text-2xl sm:text-3xl text-orange-500">
                                 {{ (today()?.comparePercent ?? 0) | number:'1.0-1' }}%
                             </p>
-                            <p class="text-[var(--mat-sys-on-surface-variant)]">Tăng trưởng</p>
+                            <p i18n="@@photobooth.growth" class="text-[var(--mat-sys-on-surface-variant)]">Tăng trưởng</p>
                         </div>
                     </div>
                 </div>
@@ -103,7 +102,7 @@ const compact = new Intl.NumberFormat('vi-VN', { notation: 'compact', maximumFra
                 <!-- line chart -->
                 <div class="rounded-3xl bg-[var(--mat-sys-surface-container-low)] p-5">
                     <div class="flex items-center justify-between mb-4">
-                        <p class="text-xl font-bold">DOANH THU THUẦN TỪ TẤT CẢ CHI NHÁNH</p>
+                        <p i18n="@@photobooth.netRevenueFromAllBranches" class="text-xl font-bold">DOANH THU THUẦN TỪ TẤT CẢ CHI NHÁNH</p>
                     </div>
 
                     <ng-container *ngTemplateOutlet="rangeTabs; context: { $implicit: 'line' }" />
@@ -130,7 +129,7 @@ const compact = new Intl.NumberFormat('vi-VN', { notation: 'compact', maximumFra
                 <!-- pie chart -->
                 <div class="rounded-3xl bg-[var(--mat-sys-surface-container-low)] p-5">
                     <div class="flex items-center justify-between mb-4">
-                        <p class="text-xl font-bold">PHƯƠNG THỨC THANH TOÁN</p>
+                        <p i18n="@@photobooth.paymentMethods" class="text-xl font-bold">PHƯƠNG THỨC THANH TOÁN</p>
                     </div>
 
                     <ng-container *ngTemplateOutlet="rangeTabs; context: { $implicit: 'pie' }" />
@@ -151,7 +150,7 @@ const compact = new Intl.NumberFormat('vi-VN', { notation: 'compact', maximumFra
                         @if (customFrom[key].value && customTo[key].value) {
                             <span>{{ customFrom[key].value | date:'dd/MM/yyyy' }} - {{ customTo[key].value | date:'dd/MM/yyyy' }}</span>
                         } @else {
-                            <span class="text-[var(--mat-sys-on-surface-variant)]">Chọn khoảng thời gian</span>
+                            <span i18n="@@photobooth.selectADateRange" class="text-[var(--mat-sys-on-surface-variant)]">Chọn khoảng thời gian</span>
                         }
                     </button>
 
@@ -177,19 +176,21 @@ export class DashboardTable implements AfterViewInit {
     // inject
     private readonly _service = inject(PhototakDashboardService);
     private readonly _destroyRef = inject(DestroyRef);
+    private readonly _localeId = inject(LOCALE_ID);
+    private readonly _compact = new Intl.NumberFormat(this._localeId, { notation: 'compact', maximumFractionDigits: 1 });
     private readonly _host = inject<ElementRef<HTMLElement>>(ElementRef);
     private readonly _themeState = inject(ThemeState);
 
     // object
     readonly DashBoardQuery = DashBoardQuery;
     readonly rangeOptions: { value: DashBoardQuery; label: string }[] = [
-        { value: DashBoardQuery.Today, label: 'Hôm nay' },
-        { value: DashBoardQuery.Last7Days, label: '7 ngày' },
-        { value: DashBoardQuery.Last30Days, label: '30 ngày' },
-        { value: DashBoardQuery.ThisMonth, label: 'Tháng này' },
-        { value: DashBoardQuery.Last6Months, label: '6 tháng' },
-        { value: DashBoardQuery.ThisYear, label: 'Năm nay' },
-        { value: DashBoardQuery.Custom, label: 'Tùy chỉnh' },
+        { value: DashBoardQuery.Today, label: $localize`:@@photobooth.today:Hôm nay` },
+        { value: DashBoardQuery.Last7Days, label: $localize`:@@photobooth.7Days:7 ngày` },
+        { value: DashBoardQuery.Last30Days, label: $localize`:@@photobooth.30Days:30 ngày` },
+        { value: DashBoardQuery.ThisMonth, label: $localize`:@@photobooth.thisMonth:Tháng này` },
+        { value: DashBoardQuery.Last6Months, label: $localize`:@@photobooth.6Months:6 tháng` },
+        { value: DashBoardQuery.ThisYear, label: $localize`:@@photobooth.thisYear:Năm nay` },
+        { value: DashBoardQuery.Custom, label: $localize`:@@photobooth.custom:Tùy chỉnh` },
     ];
 
     readonly today = signal<TodayRevenue | null>(null);
@@ -351,7 +352,7 @@ export class DashboardTable implements AfterViewInit {
                 backgroundColor: c.tooltipBg,
                 borderColor: c.grid,
                 textStyle: { color: c.text },
-                valueFormatter: (value) => Number(value).toLocaleString('vi-VN'),
+                valueFormatter: (value) => Number(value).toLocaleString(this._localeId),
             },
             xAxis: {
                 type: 'category',
@@ -365,11 +366,11 @@ export class DashboardTable implements AfterViewInit {
                 splitLine: { lineStyle: { type: 'dashed', color: c.grid } },
                 axisLine: { show: false },
                 axisTick: { show: false },
-                axisLabel: { color: c.textMuted, hideOverlap: true, formatter: (v: number) => compact.format(v) },
+                axisLabel: { color: c.textMuted, hideOverlap: true, formatter: (v: number) => this._compact.format(v) },
             },
             series: [
                 {
-                    name: 'Doanh thu',
+                    name: $localize`:@@photobooth.revenue:Doanh thu`,
                     type: 'line',
                     data: points.map(p => Number(p.finalPrice)),
                     smooth: true,
@@ -404,14 +405,14 @@ export class DashboardTable implements AfterViewInit {
                 backgroundColor: c.tooltipBg,
                 borderColor: c.grid,
                 textStyle: { color: c.text },
-                valueFormatter: (value) => Number(value).toLocaleString('vi-VN'),
+                valueFormatter: (value) => Number(value).toLocaleString(this._localeId),
             },
             xAxis: {
                 type: 'value',
                 splitLine: { lineStyle: { type: 'dashed', color: c.grid } },
                 axisLine: { show: false },
                 axisTick: { show: false },
-                axisLabel: { color: c.textMuted, hideOverlap: true, formatter: (v: number) => compact.format(v) },
+                axisLabel: { color: c.textMuted, hideOverlap: true, formatter: (v: number) => this._compact.format(v) },
             },
             yAxis: {
                 type: 'category',
@@ -464,7 +465,7 @@ export class DashboardTable implements AfterViewInit {
                 backgroundColor: c.tooltipBg,
                 borderColor: c.grid,
                 textStyle: { color: c.text },
-                valueFormatter: (value) => Number(value).toLocaleString('vi-VN'),
+                valueFormatter: (value) => Number(value).toLocaleString(this._localeId),
             },
             legend: {
                 bottom: 0,
@@ -492,8 +493,8 @@ export class DashboardTable implements AfterViewInit {
 
     paymentMethodToText(method: PaymentMethod): string {
         switch (method) {
-            case PaymentMethod.Cash: return 'Tiền mặt';
-            case PaymentMethod.Banking: return 'Chuyển khoản';
+            case PaymentMethod.Cash: return $localize`:@@photobooth.cash:Tiền mặt`;
+            case PaymentMethod.Banking: return $localize`:@@photobooth.bankTransfer:Chuyển khoản`;
             case PaymentMethod.Momo: return 'Momo';
             case PaymentMethod.VNPT: return 'VNPT Pay';
             default: return '';

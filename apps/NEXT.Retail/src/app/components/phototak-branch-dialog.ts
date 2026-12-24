@@ -44,54 +44,54 @@ import { PhototakBranch } from '../models/company/phototak-branch';
         [formGroup]="formGroup"
       >
         <mat-form-field>
-          <mat-label>Tên chi nhánh</mat-label>
+          <mat-label i18n="@@photobooth.branchName">Tên chi nhánh</mat-label>
           <input matInput formControlName="branchName" />
           <mat-error
             d-validation-messages
-            label="Tên chi nhánh"
+            i18n-label="@@photobooth.branchName" label="Tên chi nhánh"
           ></mat-error>
         </mat-form-field>
 
         <mat-form-field>
-          <mat-label>Mã chi nhánh</mat-label>
+          <mat-label i18n="@@photobooth.branchCode">Mã chi nhánh</mat-label>
           <input matInput formControlName="branchCode" />
           <mat-error
             d-validation-messages
-            label="Mã chi nhánh"
+            i18n-label="@@photobooth.branchCode" label="Mã chi nhánh"
           ></mat-error>
         </mat-form-field>
 
         <mat-form-field>
-          <mat-label>Quản lý</mat-label>
+          <mat-label i18n="@@photobooth.manager">Quản lý</mat-label>
           <input matInput formControlName="managerName" />
           <mat-error
             d-validation-messages
-            label="Quản lý"
+            i18n-label="@@photobooth.manager" label="Quản lý"
           ></mat-error>
         </mat-form-field>
 
         <mat-form-field>
-          <mat-label>Địa chỉ</mat-label>
+          <mat-label i18n="@@photobooth.address">Địa chỉ</mat-label>
           <input matInput formControlName="address" />
           <mat-error
             d-validation-messages
-            label="Địa chỉ"
+            i18n-label="@@photobooth.address" label="Địa chỉ"
           ></mat-error>
         </mat-form-field>
 
         <mat-form-field>
-          <mat-label>Số điện thoại</mat-label>
+          <mat-label i18n="@@photobooth.phoneNumber">Số điện thoại</mat-label>
           <input matInput formControlName="phoneNumber" />
           <mat-error
             d-validation-messages
-            label="Số điện thoại"
+            i18n-label="@@photobooth.phoneNumber" label="Số điện thoại"
           ></mat-error>
         </mat-form-field>
       </form>
     </mat-dialog-content>
 
     <mat-dialog-actions>
-      <button mat-button mat-dialog-close>Đóng</button>
+      <button i18n="@@photobooth.close" mat-button mat-dialog-close>Đóng</button>
 
       <button
         mat-button
@@ -100,7 +100,7 @@ import { PhototakBranch } from '../models/company/phototak-branch';
         (click)="submit()"
       >
         <mat-icon>save</mat-icon>
-        <span>Lưu</span>
+        <span i18n="@@photobooth.save">Lưu</span>
       </button>
     </mat-dialog-actions>
   `,
@@ -116,7 +116,7 @@ export class PhototakBranchFormDialog {
   }
 
   get title() {
-    return this.isEditing ? 'Chỉnh sửa chi nhánh' : 'Thêm chi nhánh';
+    return this.isEditing ? $localize`:@@photobooth.editBranch:Chỉnh sửa chi nhánh` : $localize`:@@photobooth.addBranch:Thêm chi nhánh`;
   }
 
   formGroup = new FormGroup({

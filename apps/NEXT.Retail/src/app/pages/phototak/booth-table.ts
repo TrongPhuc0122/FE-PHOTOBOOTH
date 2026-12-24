@@ -56,7 +56,7 @@ import { BoothInvoicesTab } from "./booth-invoices";
         <section class="flex flex-col gap-2 mb-2">
             <div class="flex flex-wrap-reverse justify-end gap-2">
                 <table-search-bar
-                    placeholder="Tìm kiếm booth..."
+                    i18n-placeholder="@@photobooth.searchBooths" placeholder="Tìm kiếm booth..."
                     (search)="onSearchInput($event)"
                 ></table-search-bar>
 
@@ -70,7 +70,7 @@ import { BoothInvoicesTab } from "./booth-invoices";
 
                         <button *authBy="P.BoothWrite" mat-flat-button (click)="openBoothDialog()" aria-label="Add branch">
                             <mat-icon>add</mat-icon>
-                            <span class="hidden sm:inline-block">Thêm booth</span>
+                            <span i18n="@@photobooth.addBooth" class="hidden sm:inline-block">Thêm booth</span>
                         </button>
                     </div>
 
@@ -87,7 +87,7 @@ import { BoothInvoicesTab } from "./booth-invoices";
             >
                 <tr *matNoDataRow>
                     <td [attr.colspan]="column().length" class="text-center">
-                        <p class="my-10 text-[var(--mat-sys-outline-variant)]">Không tìm thấy dữ liệu</p>
+                        <p i18n="@@photobooth.noDataFound" class="my-10 text-[var(--mat-sys-outline-variant)]">Không tìm thấy dữ liệu</p>
                     </td>
                 </tr>
 
@@ -126,13 +126,13 @@ import { BoothInvoicesTab } from "./booth-invoices";
 
                 <ng-container *dHeaderCellDef="'status'">
                     <div class="flex items-center gap-1">
-                        <span>Trạng thái</span>
+                        <span i18n="@@photobooth.status">Trạng thái</span>
                         <button
                             mat-icon-button
                             class="!h-6 !w-6 !min-w-0 !p-0 !leading-6 flex items-center justify-center"
                             [matMenuTriggerFor]="statusMenu"
                             (click)="$event.stopPropagation()"
-                            aria-label="Lọc trạng thái"
+                            i18n-aria-label="@@photobooth.filterByStatus" aria-label="Lọc trạng thái"
                         >
                             <mat-icon
                                 class="!text-base"
@@ -142,10 +142,10 @@ import { BoothInvoicesTab } from "./booth-invoices";
                             </mat-icon>
                         </button>
                         <mat-menu #statusMenu="matMenu">
-                            <button mat-menu-item (click)="selectStatusFilter(undefined)">Tất cả</button>
-                            <button mat-menu-item (click)="selectStatusFilter(Status.ONLINE)">Hoạt động</button>
-                            <button mat-menu-item (click)="selectStatusFilter(Status.OFFLINE)">Tạm ngưng</button>
-                            <button mat-menu-item (click)="selectStatusFilter(Status.ERROR)">Lỗi</button>
+                            <button i18n="@@photobooth.all" mat-menu-item (click)="selectStatusFilter(undefined)">Tất cả</button>
+                            <button i18n="@@photobooth.active" mat-menu-item (click)="selectStatusFilter(Status.ONLINE)">Hoạt động</button>
+                            <button i18n="@@photobooth.inactive" mat-menu-item (click)="selectStatusFilter(Status.OFFLINE)">Tạm ngưng</button>
+                            <button i18n="@@photobooth.error" mat-menu-item (click)="selectStatusFilter(Status.ERROR)">Lỗi</button>
                         </mat-menu>
                     </div>
                 </ng-container>
@@ -153,7 +153,7 @@ import { BoothInvoicesTab } from "./booth-invoices";
                 <ng-container *dExpandableRowDef="let booth">
                     <article class="m-3 border border-[var(--mat-sys-outline-variant)] rounded-xl overflow-hidden bg-[var(--mat-sys-surface-container-lowest)]">
                         <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="start">
-                            <mat-tab label="Thông tin booth">
+                            <mat-tab i18n-label="@@photobooth.boothInformation" label="Thông tin booth">
                                 <div class="px-6 py-5">
                                     <p class="mb-4 text-base font-semibold text-[#003EBE]">
                                         {{ booth.infor?.boothName ?? '-' }}
@@ -177,27 +177,21 @@ import { BoothInvoicesTab } from "./booth-invoices";
                                     <div class="flex-1 divide-y divide-[#E5E5E5] text-sm">
 
                                         <div class="flex py-2.5">
-                                            <span class="w-36 shrink-0 text-[var(--mat-sys-outline)]">
-                                                Địa chỉ IP:
-                                            </span>
+                                            <span i18n="@@photobooth.ipAddress2" class="w-36 shrink-0 text-[var(--mat-sys-outline)]">Địa chỉ IP:</span>
                                             <span class="font-medium">
                                                 {{ booth.boothIp ?? '-' }}
                                             </span>
                                         </div>
 
                                         <div class="flex py-2.5">
-                                            <span class="w-36 shrink-0 text-[var(--mat-sys-outline)]">
-                                                Chi nhánh:
-                                            </span>
+                                            <span i18n="@@photobooth.branch2" class="w-36 shrink-0 text-[var(--mat-sys-outline)]">Chi nhánh:</span>
                                             <span class="font-medium">
                                                 {{ booth.branchName ?? '-' }}
                                             </span>
                                         </div>
 
                                         <div class="flex py-2.5">
-                                            <span class="w-36 shrink-0 text-[var(--mat-sys-outline)]">
-                                                Mã chi nhánh:
-                                            </span>
+                                            <span i18n="@@photobooth.branchCode2" class="w-36 shrink-0 text-[var(--mat-sys-outline)]">Mã chi nhánh:</span>
                                             <span class="font-medium">
                                                 {{ booth.branchCode ?? '-' }}
                                             </span>
@@ -209,9 +203,7 @@ import { BoothInvoicesTab } from "./booth-invoices";
                                     <div class="flex-1 divide-y divide-[#E5E5E5] text-sm">
 
                                         <div class="flex py-2.5 items-center">
-                                            <span class="w-32 shrink-0 text-[var(--mat-sys-outline)]">
-                                                Giấy:
-                                            </span>
+                                            <span i18n="@@photobooth.paper" class="w-32 shrink-0 text-[var(--mat-sys-outline)]">Giấy:</span>
                                             <span class="font-medium">
                                                 {{ booth.paperCount ?? 0 }} / {{ booth.paperMax ?? 0 }}
                                             </span>
@@ -220,16 +212,14 @@ import { BoothInvoicesTab } from "./booth-invoices";
                                                 class="!h-6 !w-6 !min-w-0 !p-0 !leading-6 ml-1"
                                                 [matMenuTriggerFor]="storageMenu"
                                                 (click)="openStorageEditor(booth)"
-                                                aria-label="Chỉnh sửa sức chứa"
+                                                i18n-aria-label="@@photobooth.editCapacity" aria-label="Chỉnh sửa sức chứa"
                                             >
                                                 <mat-icon class="!text-base">edit</mat-icon>
                                             </button>
                                         </div>
 
                                         <div class="flex py-2.5 items-center">
-                                            <span class="w-32 shrink-0 text-[var(--mat-sys-outline)]">
-                                                Mực:
-                                            </span>
+                                            <span i18n="@@photobooth.ink" class="w-32 shrink-0 text-[var(--mat-sys-outline)]">Mực:</span>
                                             <span class="font-medium">
                                                 {{ booth.ribbonCount ?? 0 }} / {{ booth.ribbonMax ?? 0 }}
                                             </span>
@@ -238,18 +228,16 @@ import { BoothInvoicesTab } from "./booth-invoices";
                                         <mat-menu #storageMenu="matMenu">
                                             <div class="flex flex-col gap-2 p-3 w-56" (click)="$event.stopPropagation()">
                                                 <mat-form-field appearance="outline">
-                                                    <mat-label>Giấy tối đa</mat-label>
+                                                    <mat-label i18n="@@photobooth.paperCapacity">Giấy tối đa</mat-label>
                                                     <input matInput type="number" [(ngModel)]="paperMaxInput">
                                                 </mat-form-field>
 
                                                 <mat-form-field appearance="outline">
-                                                    <mat-label>Mực tối đa</mat-label>
+                                                    <mat-label i18n="@@photobooth.inkCapacity">Mực tối đa</mat-label>
                                                     <input matInput type="number" [(ngModel)]="ribbonMaxInput">
                                                 </mat-form-field>
 
-                                                <button mat-flat-button (click)="confirmStorage(booth.infor.boothId)">
-                                                    Lưu
-                                                </button>
+                                                <button i18n="@@photobooth.save" mat-flat-button (click)="confirmStorage(booth.infor.boothId)">Lưu</button>
                                             </div>
                                         </mat-menu>
 
@@ -265,7 +253,7 @@ import { BoothInvoicesTab } from "./booth-invoices";
                                             (click)="openBoothDialog(booth)"
                                         >
                                             <mat-icon>edit</mat-icon>
-                                            Sửa
+                                            <ng-container i18n="@@photobooth.edit">Sửa</ng-container>
                                         </button>
 
                                         <button *authBy="P.BoothDelete"
@@ -274,7 +262,7 @@ import { BoothInvoicesTab } from "./booth-invoices";
                                             (click)="deleteBooth(booth.infor.boothId, $event)"
                                         >
                                             <mat-icon>delete</mat-icon>
-                                            Xóa
+                                            <ng-container i18n="@@photobooth.delete">Xóa</ng-container>
                                         </button>
 
                                     </div>
@@ -282,12 +270,12 @@ import { BoothInvoicesTab } from "./booth-invoices";
                                 </div>
                             </mat-tab>
 
-                            <mat-tab label="Lịch sử lỗi">
+                            <mat-tab i18n-label="@@photobooth.errorHistory" label="Lịch sử lỗi">
                                 <booth-error-tab
                                     [boothId]="booth.infor.boothId"
                                     ></booth-error-tab>
                             </mat-tab>
-                            <mat-tab label="Đơn hàng">
+                            <mat-tab i18n-label="@@photobooth.orders" label="Đơn hàng">
                                 <booth-invoices-tab
                                     [boothId]="booth.infor.boothId"
                                 ></booth-invoices-tab>
@@ -338,15 +326,15 @@ export class BoothTable implements AfterViewInit{
     readonly selectedStatus = signal<Status | undefined>(undefined);
 
     readonly _allColumns: DColumn<Booth>[] = [
-        { name: 'boothName', header: 'Tên booth', dataAccessor: (row) => row.infor.boothName },
-        { name: 'boothIp', header: 'Địa chỉ IP', dataAccessor: (row) => row.boothIp },
-        { name: 'branchName', header: 'Chi nhánh', dataAccessor: (row) => row.branchName },
-        { name: 'branchCode', header: 'Mã CN', dataAccessor: (row) => row.branchCode },
-        { name: 'creator', header: 'Người tạo', dataAccessor: (row) => row.creator ?? '-' },
-        { name: 'paperCount', header: 'Giấy', dataAccessor: (row) => `${row.paperCount}/${row.paperMax}` },
-        { name: 'ribbonCount', header: 'Mực', dataAccessor: (row) => `${row.ribbonCount}/${row.ribbonMax}` },
-        { name: 'monthlyRevenue', header: 'Doanh thu tháng', dataAccessor: (row) => `${row.monthlyRevenue ?? 0}` },
-        { name: 'status', header: 'Trạng thái', dataAccessor: (row) => this.statusToText(row.status) },
+        { name: 'boothName', header: $localize`:@@photobooth.boothName:Tên booth`, dataAccessor: (row) => row.infor.boothName },
+        { name: 'boothIp', header: $localize`:@@photobooth.ipAddress:Địa chỉ IP`, dataAccessor: (row) => row.boothIp },
+        { name: 'branchName', header: $localize`:@@photobooth.branch:Chi nhánh`, dataAccessor: (row) => row.branchName },
+        { name: 'branchCode', header: $localize`:@@photobooth.branchCode3:Mã CN`, dataAccessor: (row) => row.branchCode },
+        { name: 'creator', header: $localize`:@@photobooth.createdBy:Người tạo`, dataAccessor: (row) => row.creator ?? '-' },
+        { name: 'paperCount', header: $localize`:@@photobooth.paper2:Giấy`, dataAccessor: (row) => `${row.paperCount}/${row.paperMax}` },
+        { name: 'ribbonCount', header: $localize`:@@photobooth.ink2:Mực`, dataAccessor: (row) => `${row.ribbonCount}/${row.ribbonMax}` },
+        { name: 'monthlyRevenue', header: $localize`:@@photobooth.monthlyRevenue:Doanh thu tháng`, dataAccessor: (row) => `${row.monthlyRevenue ?? 0}` },
+        { name: 'status', header: $localize`:@@photobooth.status:Trạng thái`, dataAccessor: (row) => this.statusToText(row.status) },
     ];
     
     private readonly _lockedColumnNames = new Set(['boothName', 'actions']);
@@ -468,9 +456,9 @@ export class BoothTable implements AfterViewInit{
 
     statusToText(status: Status): string {
         switch (status) {
-            case Status.ERROR: return 'Lỗi';
-            case Status.OFFLINE: return 'Tạm ngưng';
-            case Status.ONLINE: return 'Hoạt động';
+            case Status.ERROR: return $localize`:@@photobooth.error:Lỗi`;
+            case Status.OFFLINE: return $localize`:@@photobooth.inactive:Tạm ngưng`;
+            case Status.ONLINE: return $localize`:@@photobooth.active:Hoạt động`;
             default: return 'Undefined';
         }
     }

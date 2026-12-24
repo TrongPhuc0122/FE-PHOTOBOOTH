@@ -1,0 +1,25 @@
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[33m❯[39m Building...
+Browserslist: browsers data (caniuse-lite) is 14 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[32m✔[39m Building...
+[37m[1mInitial chunk files[22m  [2m | [22m[1mNames[22m        [2m | [22m [1mRaw size[22m[39m
+[37m[32mmain-SHTGSGM6.js[39m[37m     [2m | [22m[2mmain[22m         [2m | [22m [36m11.28 MB[39m[37m[2m | [22m[39m
+[37m[32mchunk-LUZK27RK.js[39m[37m    [2m | [22m[2m-[22m            [2m | [22m[36m900.81 kB[39m[37m[2m | [22m[39m
+[37m[32mscripts-EWXDHQ2H.js[39m[37m  [2m | [22m[2mscripts[22m      [2m | [22m[36m821.09 kB[39m[37m[2m | [22m[39m
+[37m[32mstyles-X7SEHOTH.css[39m[37m  [2m | [22m[2mstyles[22m       [2m | [22m[36m152.12 kB[39m[37m[2m | [22m[39m
+[37m[32mpolyfills-EAAKSVAB.js[39m[37m[2m | [22m[2mpolyfills[22m    [2m | [22m [36m93.54 kB[39m[37m[2m | [22m[39m
+[37m[39m
+[37m[1m [22m                    [2m | [22m[1mInitial total[22m[2m | [22m [1m13.25 MB[22m[39m
+[37m[39m
+[37m[1mLazy chunk files[22m     [2m | [22m[1mNames[22m        [2m | [22m [1mRaw size[22m[39m
+[37m[32mchunk-PQZES5MK.js[39m[37m    [2m | [22m[2mbrowser[22m      [2m | [22m[36m147.79 kB[39m[37m[2m | [22m[39m
+[37m[39m
+[37mApplication bundle generation complete. [14.298 seconds][39m
+[37m[39m
+[37mExtraction Complete. (Messages: 687)[39m

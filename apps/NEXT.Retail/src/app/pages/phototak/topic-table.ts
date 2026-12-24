@@ -51,7 +51,7 @@ import { FrameTab } from "../../components/phototak-frame-tab";
         <section class="flex flex-col gap-2 mb-2">
             <div class="flex flex-wrap-reverse justify-end gap-2">
                 <table-search-bar
-                    placeholder="Tìm kiếm chủ đề..."
+                    i18n-placeholder="@@photobooth.searchTopics" placeholder="Tìm kiếm chủ đề..."
                     (search)="onSearchInput($event)"
                 ></table-search-bar>
 
@@ -64,7 +64,7 @@ import { FrameTab } from "../../components/phototak-frame-tab";
                         
                     <button *authBy="P.TopicWrite" mat-flat-button (click)="openTopicDialog()" aria-label="Add topic">
                         <mat-icon>add</mat-icon>
-                        <span class="hidden sm:inline-block">Thêm chủ đề</span>
+                        <span i18n="@@photobooth.addTopic" class="hidden sm:inline-block">Thêm chủ đề</span>
                     </button>
                 </div>
             </div>
@@ -79,7 +79,7 @@ import { FrameTab } from "../../components/phototak-frame-tab";
             >
                 <tr *matNoDataRow>
                     <td [attr.colspan]="column().length" class="text-center">
-                        <p class="my-10 text-[var(--mat-sys-outline-variant)]">Không tìm thấy dữ liệu</p>
+                        <p i18n="@@photobooth.noDataFound" class="my-10 text-[var(--mat-sys-outline-variant)]">Không tìm thấy dữ liệu</p>
                     </td>
                 </tr>
 
@@ -117,7 +117,7 @@ import { FrameTab } from "../../components/phototak-frame-tab";
                                 (click)="openTopicDialog(topic)"
                             >
                                 <mat-icon>edit</mat-icon>
-                                Sửa
+                                <ng-container i18n="@@photobooth.edit">Sửa</ng-container>
                             </button>
 
                             <button *authBy="P.TopicDelete"
@@ -126,7 +126,7 @@ import { FrameTab } from "../../components/phototak-frame-tab";
                                 (click)="deleteTopic(topic.topicId, $event)"
                             >
                                 <mat-icon>delete</mat-icon>
-                                Xóa
+                                <ng-container i18n="@@photobooth.delete">Xóa</ng-container>
                             </button>
 
                         </div>
@@ -135,13 +135,13 @@ import { FrameTab } from "../../components/phototak-frame-tab";
                 
                 <ng-container *dHeaderCellDef="'layoutType'">
                     <div class="flex items-center gap-1">
-                        <span>Bố cục</span>
+                        <span i18n="@@photobooth.layout">Bố cục</span>
                         <button
                             mat-icon-button
                             class="!h-6 !w-6 !min-w-0 !p-0 !leading-6 flex items-center justify-center"
                             [matMenuTriggerFor]="statusMenu"
                             (click)="$event.stopPropagation()"
-                            aria-label="Lọc trạng thái"
+                            i18n-aria-label="@@photobooth.filterByStatus" aria-label="Lọc trạng thái"
                         >
                             <mat-icon
                                 class="!text-base"
@@ -151,7 +151,7 @@ import { FrameTab } from "../../components/phototak-frame-tab";
                             </mat-icon>
                         </button>
                         <mat-menu #statusMenu="matMenu">
-                            <button mat-menu-item (click)="selectLayoutFilter(undefined)">Tất cả</button>
+                            <button i18n="@@photobooth.all" mat-menu-item (click)="selectLayoutFilter(undefined)">Tất cả</button>
                             <button mat-menu-item (click)="selectLayoutFilter(layout.FourCut)">4-cut</button>
                             <button mat-menu-item (click)="selectLayoutFilter(layout.EightCut)">8-cut</button>
                             <button mat-menu-item (click)="selectLayoutFilter(layout.MultiCut)">n-cut</button>
@@ -162,7 +162,7 @@ import { FrameTab } from "../../components/phototak-frame-tab";
                 <ng-container *dExpandableRowDef="let topic">
                     <article class="m-3 border border-[var(--mat-sys-outline-variant)] rounded-xl overflow-hidden bg-[var(--mat-sys-surface-container-lowest)]">
                         <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="start">
-                            <mat-tab label="Các Frame thuộc chủ đề">
+                            <mat-tab i18n-label="@@photobooth.framesInThisTopic" label="Các Frame thuộc chủ đề">
                                 <div class="px-6 py-5">
                                     <frame-tab
                                         [topicId]=topic.topicId
@@ -208,11 +208,11 @@ export class TopicTable implements AfterViewInit{
     private readonly _matSort = viewChild.required(MatSort);
 
     readonly _allColumns: DColumn<Topic>[] = [
-        { name: 'topicName', header: 'Chủ đề', dataAccessor: (row) => row.topicName },
-        { name: 'layoutType', header: 'Bố cục', dataAccessor: (row) => this.layoutToText(row.layoutType) },
-        { name: 'branchCode', header: 'Chi nhánh', dataAccessor: (row) => row.branchCode ?? '_' },
-        { name: 'createAt', header: 'Ngày tạo', dataAccessor: (row) => row.createAt },
-        { name: 'frameCount', header: 'Số lượng frame', dataAccessor: (row) => `${row.frameCount}` },
+        { name: 'topicName', header: $localize`:@@photobooth.topic:Chủ đề`, dataAccessor: (row) => row.topicName },
+        { name: 'layoutType', header: $localize`:@@photobooth.layout:Bố cục`, dataAccessor: (row) => this.layoutToText(row.layoutType) },
+        { name: 'branchCode', header: $localize`:@@photobooth.branch:Chi nhánh`, dataAccessor: (row) => row.branchCode ?? '_' },
+        { name: 'createAt', header: $localize`:@@photobooth.createdAt:Ngày tạo`, dataAccessor: (row) => row.createAt },
+        { name: 'frameCount', header: $localize`:@@photobooth.frames:Số lượng frame`, dataAccessor: (row) => `${row.frameCount}` },
         { name: 'actions', header: '', dataAccessor: () => '' },
     ];
 

@@ -1,6 +1,6 @@
 import { computed, effect, inject, Injectable, signal } from '@angular/core';
 import { StorageService } from './storage.service';
-import { ENVIRONMENT, NAV_SHORTCUT_ITEMS } from '../tokens';
+import { ENVIRONMENT, NAV_ITEMS, NAV_SHORTCUT_ITEMS } from '../tokens';
 import { SelectionModel } from '@angular/cdk/collections';
 import { NavItem, NavShortcut } from '../models/nav-item';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -15,6 +15,7 @@ export class SidenavService {
   private readonly _storage = inject(StorageService);
   private readonly _defaultShortcuts =
     inject(NAV_SHORTCUT_ITEMS, { optional: true }) || [];
+  private readonly _navItems = inject(NAV_ITEMS, { optional: true }) || [];
 
   readonly SHORTCUTS_KEY = `${inject(ENVIRONMENT).appName}/nav-shortcuts`;
   readonly COLLAPSE_KEY = `${inject(ENVIRONMENT).appName}/nav-collapsed`;
@@ -73,10 +74,25 @@ export class SidenavService {
     );
     if (storedShortcuts) {
       this._shortcutsSelection.clear();
-      this._shortcutsSelection.setSelection(...storedShortcuts);
+      this._shortcutsSelection.setSelection(
+        ...storedShortcuts.map((shortcut) => this._withCurrentLabel(shortcut))
+      );
     }
 
     effect(() => this._storage.setItem(this.COLLAPSE_KEY, this.isCollapsed()));
+  }
+
+  /** Lối tắt lưu trong storage giữ nhãn của lần ghim: lấy lại nhãn hiện tại theo ngôn ngữ đang dùng. */
+  private _withCurrentLabel(shortcut: NavShortcut): NavShortcut {
+    const current = this._navItems
+      .flatMap((item: NavItem) => [item, ...(item.children ?? [])])
+      .find((item) =>
+        shortcut.routerLink
+          ? item.routerLink === shortcut.routerLink
+          : !item.routerLink && item.icon === shortcut.icon
+      );
+
+    return current ? { ...shortcut, label: current.label } : shortcut;
   }
 
   setSidenavContent(content: MatSidenavContent) {

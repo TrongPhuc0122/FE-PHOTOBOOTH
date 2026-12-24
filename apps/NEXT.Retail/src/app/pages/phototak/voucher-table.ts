@@ -1,6 +1,6 @@
 import { AuthorizeDirective } from '@next.client/shared';
 import { Permissions } from '../../utils/permissions';
-import { AfterViewInit, Component, DestroyRef, inject, signal, viewChild, computed } from "@angular/core";
+import { AfterViewInit, Component, DestroyRef, inject, LOCALE_ID, signal, viewChild, computed } from "@angular/core";
 import { PhototakVoucherService } from "../../services/phototak-voucher";
 import { MatDialog, MatDialogModule } from "@angular/material/dialog";
 import { MatPaginator, MatPaginatorModule, PageEvent } from "@angular/material/paginator";
@@ -56,7 +56,7 @@ import { Router } from "@angular/router";
         <section class="flex flex-col gap-2 mb-2">
             <div class="flex flex-wrap-reverse justify-end gap-2">
                 <table-search-bar
-                    placeholder="Tìm kiếm voucher..."
+                    i18n-placeholder="@@photobooth.searchVouchers" placeholder="Tìm kiếm voucher..."
                     (search)="onSearchInput($event)"
                 ></table-search-bar>
 
@@ -70,7 +70,7 @@ import { Router } from "@angular/router";
 
                         <button *authBy="P.VoucherWrite" mat-flat-button (click)="openVoucherDialog()" aria-label="Add branch">
                             <mat-icon>add</mat-icon>
-                            <span class="hidden sm:inline-block">Thêm voucher</span>
+                            <span i18n="@@photobooth.addVoucher" class="hidden sm:inline-block">Thêm voucher</span>
                         </button>
                     </div>
 
@@ -87,7 +87,7 @@ import { Router } from "@angular/router";
             >
                 <tr *matNoDataRow>
                     <td [attr.colspan]="column().length" class="text-center">
-                        <p class="my-10 text-[var(--mat-sys-outline-variant)]">Không tìm thấy dữ liệu</p>
+                        <p i18n="@@photobooth.noDataFound" class="my-10 text-[var(--mat-sys-outline-variant)]">Không tìm thấy dữ liệu</p>
                     </td>
                 </tr>
 
@@ -101,7 +101,7 @@ import { Router } from "@angular/router";
 
                 <ng-container *dCellDef="'branchCode'; let voucher">
                     @if (!voucher.branches?.length) {
-                        <span class="whitespace-nowrap rounded-lg bg-[var(--mat-sys-secondary-container)] px-2 py-0.5 text-xs font-medium">Tất cả</span>
+                        <span i18n="@@photobooth.all" class="whitespace-nowrap rounded-lg bg-[var(--mat-sys-secondary-container)] px-2 py-0.5 text-xs font-medium">Tất cả</span>
                     } @else {
                         <span class="whitespace-nowrap" [matTooltip]="branchTooltip(voucher)" matTooltipClass="whitespace-pre-line">
                             {{ voucher.branches[0].branchCode }}
@@ -142,7 +142,7 @@ import { Router } from "@angular/router";
                 <ng-container *dExpandableRowDef="let voucher">
                     <article class="m-3 border border-[var(--mat-sys-outline-variant)] rounded-xl overflow-hidden bg-[var(--mat-sys-surface-container-lowest)]">
                         <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="start">
-                            <mat-tab label="Thông tin voucher">
+                            <mat-tab i18n-label="@@photobooth.voucherInformation" label="Thông tin voucher">
                                 <div class="px-6 py-5">
 
                                     <!-- Tiêu đề voucher -->
@@ -168,27 +168,21 @@ import { Router } from "@angular/router";
                                         <div class="flex-1 divide-y divide-[#E5E5E5] text-sm">
 
                                             <div class="flex py-2.5">
-                                                <span class="w-36 shrink-0 text-[var(--mat-sys-outline)]">
-                                                    Mã voucher:
-                                                </span>
+                                                <span i18n="@@photobooth.voucherCode2" class="w-36 shrink-0 text-[var(--mat-sys-outline)]">Mã voucher:</span>
                                                 <span class="font-medium text-[#003EBE]">
                                                     {{ voucher.infor?.voucherCode ?? '-' }}
                                                 </span>
                                             </div>
 
                                             <div class="flex py-2.5">
-                                                <span class="w-36 shrink-0 text-[var(--mat-sys-outline)]">
-                                                    Giảm giá:
-                                                </span>
+                                                <span i18n="@@photobooth.discount3" class="w-36 shrink-0 text-[var(--mat-sys-outline)]">Giảm giá:</span>
                                                 <span class="font-medium">
                                                     {{ formatPercent(voucher.infor?.discountPercent) }}
                                                 </span>
                                             </div>
 
                                             <div class="flex py-2.5">
-                                                <span class="w-36 shrink-0 text-[var(--mat-sys-outline)]">
-                                                    Chi nhánh:
-                                                </span>
+                                                <span i18n="@@photobooth.branch2" class="w-36 shrink-0 text-[var(--mat-sys-outline)]">Chi nhánh:</span>
                                                 <div class="flex flex-wrap gap-1">
                                                     @for (branch of voucher.branches ?? []; track branch.branchCode) {
                                                         <button
@@ -198,15 +192,13 @@ import { Router } from "@angular/router";
                                                             (click)="$event.stopPropagation(); goToBranch(branch.branchCode)"
                                                         >{{ branch.branchCode }}</button>
                                                     } @empty {
-                                                        <span class="font-medium">Tất cả chi nhánh</span>
+                                                        <span i18n="@@photobooth.allBranches" class="font-medium">Tất cả chi nhánh</span>
                                                     }
                                                 </div>
                                             </div>
 
                                             <div class="flex py-2.5">
-                                                <span class="w-36 shrink-0 text-[var(--mat-sys-outline)]">
-                                                    Mục đích:
-                                                </span>
+                                                <span i18n="@@photobooth.purpose2" class="w-36 shrink-0 text-[var(--mat-sys-outline)]">Mục đích:</span>
                                                 <span class="font-medium">
                                                     {{ voucher.purpose ?? '-' }}
                                                 </span>
@@ -218,27 +210,21 @@ import { Router } from "@angular/router";
                                         <div class="flex-1 divide-y divide-[#E5E5E5] text-sm">
 
                                             <div class="flex py-2.5">
-                                                <span class="w-32 shrink-0 text-[var(--mat-sys-outline)]">
-                                                    Ngày bắt đầu:
-                                                </span>
+                                                <span i18n="@@photobooth.startDate2" class="w-32 shrink-0 text-[var(--mat-sys-outline)]">Ngày bắt đầu:</span>
                                                 <span class="font-medium">
                                                     {{ voucher.startDate ?? '-' }}
                                                 </span>
                                             </div>
 
                                             <div class="flex py-2.5">
-                                                <span class="w-32 shrink-0 text-[var(--mat-sys-outline)]">
-                                                    Ngày kết thúc:
-                                                </span>
+                                                <span i18n="@@photobooth.endDate2" class="w-32 shrink-0 text-[var(--mat-sys-outline)]">Ngày kết thúc:</span>
                                                 <span class="font-medium">
                                                     {{ voucher.endDate ?? '-' }}
                                                 </span>
                                             </div>
 
                                             <div class="flex py-2.5">
-                                                <span class="w-32 shrink-0 text-[var(--mat-sys-outline)]">
-                                                    Số lần sử dụng:
-                                                </span>
+                                                <span i18n="@@photobooth.timesUsed" class="w-32 shrink-0 text-[var(--mat-sys-outline)]">Số lần sử dụng:</span>
                                                 <span class="font-medium">
                                                     {{ voucher.usageCount ?? 0 }}
                                                     /
@@ -247,9 +233,7 @@ import { Router } from "@angular/router";
                                             </div>
 
                                             <div class="flex py-2.5">
-                                                <span class="w-32 shrink-0 text-[var(--mat-sys-outline)]">
-                                                    Người tạo:
-                                                </span>
+                                                <span i18n="@@photobooth.createdBy2" class="w-32 shrink-0 text-[var(--mat-sys-outline)]">Người tạo:</span>
                                                 <span class="font-medium">
                                                     {{ voucher.creator ?? '-' }}
                                                 </span>
@@ -268,7 +252,7 @@ import { Router } from "@angular/router";
                                             (click)="openVoucherDialog(voucher)"
                                         >
                                             <mat-icon>edit</mat-icon>
-                                            Sửa
+                                            <ng-container i18n="@@photobooth.edit">Sửa</ng-container>
                                         </button>
 
                                         <button *authBy="P.VoucherDelete"
@@ -277,7 +261,7 @@ import { Router } from "@angular/router";
                                             (click)="deleteVoucher(voucher.infor.voucherId, $event)"
                                         >
                                             <mat-icon>delete</mat-icon>
-                                            Xóa
+                                            <ng-container i18n="@@photobooth.delete">Xóa</ng-container>
                                         </button>
 
                                     </div>
@@ -285,7 +269,7 @@ import { Router } from "@angular/router";
                                 </div>
                             </mat-tab>
 
-                            <mat-tab label="Hóa đơn">
+                            <mat-tab i18n-label="@@photobooth.invoices" label="Hóa đơn">
                                 <voucher-invoices-tab
                                     [voucherId]="voucher.infor.voucherId"
                                 ></voucher-invoices-tab>
@@ -336,16 +320,16 @@ export class VoucherTable implements AfterViewInit{
     readonly selectedStatus = signal<usedStatus | undefined>(undefined);
 
     readonly _allColumns: DColumn<Voucher>[] = [
-        { name: 'voucherCode', header: 'Mã voucher', dataAccessor: (row) => row.infor.voucherCode },
-        { name: 'discountPercent', header: 'Giảm', dataAccessor: (row) => this.formatPercent(row.infor.discountPercent) },
-        { name: 'branchCode', header: 'Chi nhánh', dataAccessor: (row) => row.branches?.length ? row.branches.map((b) => b.branchCode).join(', ') : 'Tất cả' },
-        { name: 'purpose', header: 'Mục đích', dataAccessor: (row) => row.purpose },
+        { name: 'voucherCode', header: $localize`:@@photobooth.voucherCode:Mã voucher`, dataAccessor: (row) => row.infor.voucherCode },
+        { name: 'discountPercent', header: $localize`:@@photobooth.discount4:Giảm`, dataAccessor: (row) => this.formatPercent(row.infor.discountPercent) },
+        { name: 'branchCode', header: $localize`:@@photobooth.branch:Chi nhánh`, dataAccessor: (row) => row.branches?.length ? row.branches.map((b) => b.branchCode).join(', ') : $localize`:@@photobooth.all:Tất cả` },
+        { name: 'purpose', header: $localize`:@@photobooth.purpose:Mục đích`, dataAccessor: (row) => row.purpose },
         // Gộp ngày bắt đầu + kết thúc; giữ tên 'startDate' để sắp xếp theo ngày bắt đầu
-        { name: 'startDate', header: 'Thời hạn', dataAccessor: (row) => this.periodText(row) },
+        { name: 'startDate', header: $localize`:@@photobooth.validity:Thời hạn`, dataAccessor: (row) => this.periodText(row) },
         // Gộp đã dùng / giới hạn; sắp xếp theo số lần đã dùng
-        { name: 'usageCount', header: 'Lượt dùng', dataAccessor: (row) => `${row.usageCount ?? 0} / ${row.usageLimit ?? '∞'}` },
-        { name: 'beUsed', header: 'Trạng thái', dataAccessor: (row) => this.statusToText(row.beUsed) },
-        { name: 'creator', header: 'Người tạo', dataAccessor: (row) => row.creator },
+        { name: 'usageCount', header: $localize`:@@photobooth.uses:Lượt dùng`, dataAccessor: (row) => `${row.usageCount ?? 0} / ${row.usageLimit ?? '∞'}` },
+        { name: 'beUsed', header: $localize`:@@photobooth.status:Trạng thái`, dataAccessor: (row) => this.statusToText(row.beUsed) },
+        { name: 'creator', header: $localize`:@@photobooth.createdBy:Người tạo`, dataAccessor: (row) => row.creator },
     ];    
 
     private readonly _lockedColumnNames = new Set(['boothName', 'actions']);
@@ -357,10 +341,12 @@ export class VoucherTable implements AfterViewInit{
         new Set(this._allColumns.map((c) => c.name).filter((n) => !this._hiddenByDefault.has(n)))
     );
 
+    private readonly _localeId = inject(LOCALE_ID);
+
     /** 30.000002 → "30%", 12.5 → "12,5%" (backend lưu float nên có sai số). */
     formatPercent(value: number | null | undefined): string {
         if (value == null) return '-';
-        return `${(Math.round(value * 10) / 10).toLocaleString('vi-VN')}%`;
+        return `${(Math.round(value * 10) / 10).toLocaleString(this._localeId)}%`;
     }
 
     /** "03/01 – 18/01/2027" (cùng năm) hoặc "19/10/2026 – 18/11/2027"; không có ngày kết thúc: "Từ 03/01/2027". */
@@ -369,7 +355,7 @@ export class VoucherTable implements AfterViewInit{
         const end = parseServerDate(voucher.endDate);
         const full = (d: Date) => formatDate(d, 'dd/MM/yyyy', 'en-US');
         if (!start) return '-';
-        if (!end) return `Từ ${full(start)}`;
+        if (!end) return $localize`:@@photobooth.from:Từ ${full(start)}:date:`;
         const startText = start.getFullYear() === end.getFullYear() ? formatDate(start, 'dd/MM', 'en-US') : full(start);
         return `${startText} – ${full(end)}`;
     }
@@ -379,7 +365,10 @@ export class VoucherTable implements AfterViewInit{
     }
 
     periodTooltip(voucher: Voucher): string {
-        return `Bắt đầu: ${voucher.startDate ?? '-'}\nKết thúc: ${voucher.endDate ?? 'không giới hạn'}`;
+        const start = $localize`:@@photobooth.starts:Bắt đầu: ${voucher.startDate ?? '-'}:date:`;
+        const endDate = voucher.endDate ?? $localize`:@@photobooth.noLimit:không giới hạn`;
+        const end = $localize`:@@photobooth.ends:Kết thúc: ${endDate}:date:`;
+        return `${start}\n${end}`;
     }
 
     readonly visibleColumnNamesArray = computed(() => Array.from(this.visibleColumnNames()));
@@ -522,13 +511,13 @@ export class VoucherTable implements AfterViewInit{
     statusToText(status: usedStatus): string {
         switch (status) {
             case usedStatus.UpComing:
-                return 'Sắp diễn ra';
+                return $localize`:@@photobooth.upcoming:Sắp diễn ra`;
             case usedStatus.Active:
-                return 'Đang hoạt động';
+                return $localize`:@@photobooth.active2:Đang hoạt động`;
             case usedStatus.Expired:
-                return 'Đã hết hạn';
+                return $localize`:@@photobooth.expired2:Đã hết hạn`;
             case usedStatus.NoVoucher:
-                return 'Không có voucher';
+                return $localize`:@@photobooth.noVoucher:Không có voucher`;
             default:
                 return '';
         }          

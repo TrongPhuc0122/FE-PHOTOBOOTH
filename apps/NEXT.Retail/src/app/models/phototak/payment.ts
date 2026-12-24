@@ -9,12 +9,12 @@ export enum PaymentStatus {
 }
 
 export const PAYMENT_STATUS_LABEL: Record<PaymentStatus, string> = {
-  [PaymentStatus.Created]: 'Mới tạo',
-  [PaymentStatus.Pending]: 'Chờ thanh toán',
-  [PaymentStatus.Paid]: 'Đã thanh toán',
-  [PaymentStatus.Failed]: 'Thất bại',
-  [PaymentStatus.Expired]: 'Hết hạn',
-  [PaymentStatus.Cancelled]: 'Đã huỷ',
+  [PaymentStatus.Created]: $localize`:@@photobooth.created:Mới tạo`,
+  [PaymentStatus.Pending]: $localize`:@@photobooth.awaitingPayment:Chờ thanh toán`,
+  [PaymentStatus.Paid]: $localize`:@@photobooth.paid:Đã thanh toán`,
+  [PaymentStatus.Failed]: $localize`:@@photobooth.failed:Thất bại`,
+  [PaymentStatus.Expired]: $localize`:@@photobooth.expired:Hết hạn`,
+  [PaymentStatus.Cancelled]: $localize`:@@photobooth.cancelled:Đã huỷ`,
 };
 
 /** PaymentFEDto (GET /api/Payment). Ngày dạng "dd/MM/yyyy HH:mm:ss". */

@@ -40,18 +40,14 @@ import { MatIconModule } from "@angular/material/icon";
             <div class="flex-1 divide-y divide-[#E5E5E5] text-sm">
 
                 <div class="flex py-2.5">
-                    <span class="w-36 shrink-0 text-[var(--mat-sys-outline)]">
-                        Mã hóa đơn:
-                    </span>
+                    <span i18n="@@photobooth.invoiceCode2" class="w-36 shrink-0 text-[var(--mat-sys-outline)]">Mã hóa đơn:</span>
                     <span class="font-medium text-[#003EBE]">
                         {{ invoice.infor.invoiceCode || '-' }}
                     </span>
                 </div>
 
                 <div class="flex py-2.5">
-                    <span class="w-36 shrink-0 text-[var(--mat-sys-outline)]">
-                        Chi nhánh:
-                    </span>
+                    <span i18n="@@photobooth.branch2" class="w-36 shrink-0 text-[var(--mat-sys-outline)]">Chi nhánh:</span>
                     <span class="font-medium">
                         {{ invoice.infor.branchCode || '-' }}
                     </span>
@@ -67,9 +63,7 @@ import { MatIconModule } from "@angular/material/icon";
                 </div>
 
                 <div class="flex py-2.5">
-                    <span class="w-36 shrink-0 text-[var(--mat-sys-outline)]">
-                        Mã voucher:
-                    </span>
+                    <span i18n="@@photobooth.voucherCode2" class="w-36 shrink-0 text-[var(--mat-sys-outline)]">Mã voucher:</span>
                     <span class="font-medium">
                         {{ invoice.payment.voucherCode ?? '-' }}
                     </span>
@@ -81,36 +75,28 @@ import { MatIconModule } from "@angular/material/icon";
             <div class="flex-1 divide-y divide-[#E5E5E5] text-sm">
 
                 <div class="flex py-2.5">
-                    <span class="w-32 shrink-0 text-[var(--mat-sys-outline)]">
-                        Giá:
-                    </span>
+                    <span i18n="@@photobooth.price2" class="w-32 shrink-0 text-[var(--mat-sys-outline)]">Giá:</span>
                     <span class="font-medium">
                         {{ invoice.payment.price | number }} đ
                     </span>
                 </div>
 
                 <div class="flex py-2.5">
-                    <span class="w-32 shrink-0 text-[var(--mat-sys-outline)]">
-                        Giảm giá:
-                    </span>
+                    <span i18n="@@photobooth.discount3" class="w-32 shrink-0 text-[var(--mat-sys-outline)]">Giảm giá:</span>
                     <span class="font-medium">
                         {{ invoice.payment.discountPercent ?? 0 }}%
                     </span>
                 </div>
 
                 <div class="flex py-2.5">
-                    <span class="w-32 shrink-0 text-[var(--mat-sys-outline)]">
-                        Thành tiền:
-                    </span>
+                    <span i18n="@@photobooth.total2" class="w-32 shrink-0 text-[var(--mat-sys-outline)]">Thành tiền:</span>
                     <span class="font-semibold text-[#003EBE]">
                         {{ invoice.payment.finalPrice | number }} đ
                     </span>
                 </div>
 
                 <div class="flex py-2.5">
-                    <span class="w-32 shrink-0 text-[var(--mat-sys-outline)]">
-                        Ngày tạo:
-                    </span>
+                    <span i18n="@@photobooth.createdAt2" class="w-32 shrink-0 text-[var(--mat-sys-outline)]">Ngày tạo:</span>
                     <span class="font-medium">
                         {{ invoice.createAt || '-' }}
                     </span>
@@ -134,15 +120,15 @@ export class InvoiceDetail implements OnInit{
     readonly detail = signal<DetailInvoice | null>(null);
 
     readonly columns: DColumn<DetailInvoice>[] = [
-        { name: 'invoiceCode', header: 'Mã hóa đơn', dataAccessor: (row) => row.infor.invoiceCode },
-        { name: 'branchCode', header: 'Mã chi nhánh', dataAccessor: (row) => row.infor.branchCode },
-        { name: 'boothName', header: 'Tên booth', dataAccessor: (row) => row.infor.boothName },
-        { name: 'price', header: 'Giá', dataAccessor: (row) => `${row.payment.price}` },
-        { name: 'voucherCode', header: 'Mã voucher', dataAccessor: (row) => row.payment.voucherCode ?? '-' },
-        { name: 'discountPercent', header: 'Giảm giá', dataAccessor: (row) => row.payment.discountPercent ? `${row.payment.discountPercent}%` : '-' },
-        { name: 'finalPrice', header: 'Thành tiền', dataAccessor: (row) => `${row.payment.finalPrice}` },
-        { name: 'paymentMethod', header: 'Phương thức TT', dataAccessor: (row) => `${row.payment.paymentMethod}` },
-        { name: 'createAt', header: 'Ngày tạo', dataAccessor: (row) => row.createAt },
+        { name: 'invoiceCode', header: $localize`:@@photobooth.invoiceCode:Mã hóa đơn`, dataAccessor: (row) => row.infor.invoiceCode },
+        { name: 'branchCode', header: $localize`:@@photobooth.branchCode:Mã chi nhánh`, dataAccessor: (row) => row.infor.branchCode },
+        { name: 'boothName', header: $localize`:@@photobooth.boothName:Tên booth`, dataAccessor: (row) => row.infor.boothName },
+        { name: 'price', header: $localize`:@@photobooth.price:Giá`, dataAccessor: (row) => `${row.payment.price}` },
+        { name: 'voucherCode', header: $localize`:@@photobooth.voucherCode:Mã voucher`, dataAccessor: (row) => row.payment.voucherCode ?? '-' },
+        { name: 'discountPercent', header: $localize`:@@photobooth.discount2:Giảm giá`, dataAccessor: (row) => row.payment.discountPercent ? `${row.payment.discountPercent}%` : '-' },
+        { name: 'finalPrice', header: $localize`:@@photobooth.total:Thành tiền`, dataAccessor: (row) => `${row.payment.finalPrice}` },
+        { name: 'paymentMethod', header: $localize`:@@photobooth.paymentMethod:Phương thức TT`, dataAccessor: (row) => `${row.payment.paymentMethod}` },
+        { name: 'createAt', header: $localize`:@@photobooth.createdAt:Ngày tạo`, dataAccessor: (row) => row.createAt },
     ];
 
     ngOnInit(): void {

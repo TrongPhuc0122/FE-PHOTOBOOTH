@@ -51,14 +51,14 @@ import { BoothOptionsDto } from "../../models/phototak/booth";
         <section class="flex flex-col gap-2 mb-2">
             <div class="flex flex-wrap-reverse justify-end gap-2">
                 <table-search-bar
-                    placeholder="Tìm kiếm hóa đơn..."
+                    i18n-placeholder="@@photobooth.searchInvoices" placeholder="Tìm kiếm hóa đơn..."
                     (search)="onSearchInput($event)"
                 ></table-search-bar>
                 
                 <mat-form-field class="min-w-[180px]">
-                    <mat-label>Chi nhánh</mat-label>
+                    <mat-label i18n="@@photobooth.branch">Chi nhánh</mat-label>
                     <mat-select [value]="selectedBranchId()" (selectionChange)="onBranchChange($event.value)">
-                        <mat-option [value]="null">Tất cả</mat-option>
+                        <mat-option i18n="@@photobooth.all" [value]="null">Tất cả</mat-option>
                         <mat-option *ngFor="let branch of branchOptions()" [value]="branch.branchCode">
                             {{ branch.branchName }}
                         </mat-option>
@@ -68,7 +68,7 @@ import { BoothOptionsDto } from "../../models/phototak/booth";
                 <mat-form-field class="min-w-[180px]">
                     <mat-label>Booth</mat-label>
                     <mat-select [value]="selectedBoothId()" (selectionChange)="onBoothChange($event.value)">
-                        <mat-option [value]="null">Tất cả</mat-option>
+                        <mat-option i18n="@@photobooth.all" [value]="null">Tất cả</mat-option>
                         <mat-option *ngFor="let booth of boothOptions()" [value]="booth.boothId">
                             {{ booth.boothName }}
                         </mat-option>
@@ -85,7 +85,7 @@ import { BoothOptionsDto } from "../../models/phototak/booth";
 
                         <button mat-flat-button aria-label="Export Excel">
                             <mat-icon>file_download</mat-icon>
-                            <span class="hidden sm:inline-block">Xuất Excel</span>
+                            <span i18n="@@photobooth.exportExcel" class="hidden sm:inline-block">Xuất Excel</span>
                         </button>
                     </div>
 
@@ -103,7 +103,7 @@ import { BoothOptionsDto } from "../../models/phototak/booth";
             >
                 <tr *matNoDataRow>
                     <td [attr.colspan]="column().length" class="text-center">
-                        <p class="my-10 text-[var(--mat-sys-outline-variant)]">Không tìm thấy dữ liệu</p>
+                        <p i18n="@@photobooth.noDataFound" class="my-10 text-[var(--mat-sys-outline-variant)]">Không tìm thấy dữ liệu</p>
                     </td>
                 </tr>
 
@@ -115,15 +115,15 @@ import { BoothOptionsDto } from "../../models/phototak/booth";
                 </ng-template>
 
                 <ng-container *dHeaderCellDef="'price'">
-                    Giá <ng-container *ngTemplateOutlet="sortArrows; context: { $implicit: 'price' }"></ng-container>
+                    <ng-container i18n="@@photobooth.price">Giá</ng-container> <ng-container *ngTemplateOutlet="sortArrows; context: { $implicit: 'price' }"></ng-container>
                 </ng-container>
 
                 <ng-container *dHeaderCellDef="'finalPrice'">
-                    Thành tiền <ng-container *ngTemplateOutlet="sortArrows; context: { $implicit: 'finalPrice' }"></ng-container>
+                    <ng-container i18n="@@photobooth.total">Thành tiền</ng-container> <ng-container *ngTemplateOutlet="sortArrows; context: { $implicit: 'finalPrice' }"></ng-container>
                 </ng-container>
 
                 <ng-container *dHeaderCellDef="'createdAt'">
-                    Ngày tạo <ng-container *ngTemplateOutlet="sortArrows; context: { $implicit: 'createdAt' }"></ng-container>
+                    <ng-container i18n="@@photobooth.createdAt">Ngày tạo</ng-container> <ng-container *ngTemplateOutlet="sortArrows; context: { $implicit: 'createdAt' }"></ng-container>
                 </ng-container>
 
                 <ng-container *dCellDef="'invoiceCode'; let invoice">
@@ -154,7 +154,7 @@ import { BoothOptionsDto } from "../../models/phototak/booth";
                 <ng-container *dExpandableRowDef="let invoice">
                     <article class="m-3 border border-[var(--mat-sys-outline-variant)] rounded-xl overflow-hidden bg-[var(--mat-sys-surface-container-lowest)]">
                         <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="start">
-                            <mat-tab label="Thông tin hóa đơn">
+                            <mat-tab i18n-label="@@photobooth.invoiceInformation" label="Thông tin hóa đơn">
                                 <div class="px-6 py-5">
 
                                     <!-- Tiêu đề hóa đơn -->
@@ -180,27 +180,21 @@ import { BoothOptionsDto } from "../../models/phototak/booth";
                                         <div class="flex-1 divide-y divide-[#E5E5E5] text-sm">
 
                                             <div class="flex py-2.5">
-                                                <span class="w-36 shrink-0 text-[var(--mat-sys-outline)]">
-                                                    Mã hóa đơn:
-                                                </span>
+                                                <span i18n="@@photobooth.invoiceCode2" class="w-36 shrink-0 text-[var(--mat-sys-outline)]">Mã hóa đơn:</span>
                                                 <span class="font-medium text-[#003EBE]">
                                                     {{ invoice.invoiceCode ?? '-' }}
                                                 </span>
                                             </div>
 
                                             <div class="flex py-2.5">
-                                                <span class="w-36 shrink-0 text-[var(--mat-sys-outline)]">
-                                                    Mã voucher:
-                                                </span>
+                                                <span i18n="@@photobooth.voucherCode2" class="w-36 shrink-0 text-[var(--mat-sys-outline)]">Mã voucher:</span>
                                                 <span class="font-medium">
                                                     {{ invoice.voucherCode ?? '-' }}
                                                 </span>
                                             </div>
 
                                             <div class="flex py-2.5">
-                                                <span class="w-36 shrink-0 text-[var(--mat-sys-outline)]">
-                                                    Giá:
-                                                </span>
+                                                <span i18n="@@photobooth.price2" class="w-36 shrink-0 text-[var(--mat-sys-outline)]">Giá:</span>
                                                 <span class="font-medium">
                                                     {{ invoice.infor?.price | number }} đ
                                                 </span>
@@ -212,27 +206,21 @@ import { BoothOptionsDto } from "../../models/phototak/booth";
                                         <div class="flex-1 divide-y divide-[#E5E5E5] text-sm">
 
                                             <div class="flex py-2.5">
-                                                <span class="w-32 shrink-0 text-[var(--mat-sys-outline)]">
-                                                    Giảm giá:
-                                                </span>
+                                                <span i18n="@@photobooth.discount3" class="w-32 shrink-0 text-[var(--mat-sys-outline)]">Giảm giá:</span>
                                                 <span class="font-medium">
                                                     {{ invoice.infor?.discountPercent ?? 0 }}%
                                                 </span>
                                             </div>
 
                                             <div class="flex py-2.5">
-                                                <span class="w-32 shrink-0 text-[var(--mat-sys-outline)]">
-                                                    Thành tiền:
-                                                </span>
+                                                <span i18n="@@photobooth.total2" class="w-32 shrink-0 text-[var(--mat-sys-outline)]">Thành tiền:</span>
                                                 <span class="font-semibold text-[#003EBE]">
                                                     {{ invoice.infor?.finalPrice | number }} đ
                                                 </span>
                                             </div>
 
                                             <div class="flex py-2.5">
-                                                <span class="w-32 shrink-0 text-[var(--mat-sys-outline)]">
-                                                    Ngày tạo:
-                                                </span>
+                                                <span i18n="@@photobooth.createdAt2" class="w-32 shrink-0 text-[var(--mat-sys-outline)]">Ngày tạo:</span>
                                                 <span class="font-medium">
                                                     {{ invoice.createdAt ?? '-' }}
                                                 </span>
@@ -245,7 +233,7 @@ import { BoothOptionsDto } from "../../models/phototak/booth";
                                 </div>
                             </mat-tab>
 
-                            <mat-tab label="Chi tiết">
+                            <mat-tab i18n-label="@@photobooth.details" label="Chi tiết">
                                 <invoice-detail [invoiceId]="invoice.infor.invoiceId"></invoice-detail>
                             </mat-tab>
                         </mat-tab-group>
@@ -325,12 +313,12 @@ export class PhototakInvoiceTable implements AfterViewInit{
     private readonly _matSort = viewChild.required(MatSort);
 
     readonly _allColumns: DColumn<PhototakInvoice>[] = [
-        { name: 'invoiceCode', header: 'Mã hóa đơn', dataAccessor: (row) => row.invoiceCode },
-        { name: 'voucherCode', header: 'Mã voucher', dataAccessor: (row) => row.voucherCode ?? '-' },
-        { name: 'price', header: 'Giá', dataAccessor: (row) => `${row.infor.price}` , sort: true},
-        { name: 'discountPercent', header: 'Giảm giá', dataAccessor: (row) => `${row.infor.discountPercent}%` },
-        { name: 'finalPrice', header: 'Thành tiền', dataAccessor: (row) => `${row.infor.finalPrice}`, sort: true },
-        { name: 'createdAt', header: 'Ngày tạo', dataAccessor: (row) => row.createdAt, sort: true },
+        { name: 'invoiceCode', header: $localize`:@@photobooth.invoiceCode:Mã hóa đơn`, dataAccessor: (row) => row.invoiceCode },
+        { name: 'voucherCode', header: $localize`:@@photobooth.voucherCode:Mã voucher`, dataAccessor: (row) => row.voucherCode ?? '-' },
+        { name: 'price', header: $localize`:@@photobooth.price:Giá`, dataAccessor: (row) => `${row.infor.price}` , sort: true},
+        { name: 'discountPercent', header: $localize`:@@photobooth.discount2:Giảm giá`, dataAccessor: (row) => `${row.infor.discountPercent}%` },
+        { name: 'finalPrice', header: $localize`:@@photobooth.total:Thành tiền`, dataAccessor: (row) => `${row.infor.finalPrice}`, sort: true },
+        { name: 'createdAt', header: $localize`:@@photobooth.createdAt:Ngày tạo`, dataAccessor: (row) => row.createdAt, sort: true },
     ];
 
     private readonly _lockedColumnNames = new Set(['invoiceCode', 'actions']);

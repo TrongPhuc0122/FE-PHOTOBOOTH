@@ -1,0 +1,46 @@
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[33m❯[39m Building...
+Browserslist: browsers data (caniuse-lite) is 14 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[32m✔[39m Building...
+[37m[1mInitial chunk files[22m  [2m | [22m[1mNames[22m        [2m | [22m [1mRaw size[22m[2m | [22m[1mEstimated transfer size[22m[39m
+[37m[32mmain-3HMSSOT5.js[39m[37m     [2m | [22m[2mmain[22m         [2m | [22m  [36m3.63 MB[39m[37m[2m | [22m              [36m794.65 kB[39m[37m[39m
+[37m[32mscripts-5EYB4GVZ.js[39m[37m  [2m | [22m[2mscripts[22m      [2m | [22m[36m500.58 kB[39m[37m[2m | [22m              [36m103.70 kB[39m[37m[39m
+[37m[32mchunk-HM5LMMKT.js[39m[37m    [2m | [22m[2m-[22m            [2m | [22m[36m187.73 kB[39m[37m[2m | [22m               [36m55.48 kB[39m[37m[39m
+[37m[32mstyles-K2Q6QPCY.css[39m[37m  [2m | [22m[2mstyles[22m       [2m | [22m[36m135.59 kB[39m[37m[2m | [22m               [36m16.95 kB[39m[37m[39m
+[37m[32mpolyfills-7BE362OZ.js[39m[37m[2m | [22m[2mpolyfills[22m    [2m | [22m [36m36.83 kB[39m[37m[2m | [22m               [36m12.12 kB[39m[37m[39m
+[37m[39m
+[37m[1m [22m                    [2m | [22m[1mInitial total[22m[2m | [22m  [1m4.49 MB[22m[2m | [22m              [1m982.90 kB[22m[39m
+[37m[39m
+[37m[1mLazy chunk files[22m     [2m | [22m[1mNames[22m        [2m | [22m [1mRaw size[22m[2m | [22m[1mEstimated transfer size[22m[39m
+[37m[32mchunk-EIDQQGJD.js[39m[37m    [2m | [22m[2mbrowser[22m      [2m | [22m [36m64.11 kB[39m[37m[2m | [22m               [36m17.17 kB[39m[37m[39m
+[37m[39m
+[37mApplication bundle generation complete. [29.654 seconds][39m
+[37m[39m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mNo translation found for "response.message.forbidden" ("Bạn không có quyền thực hiện thao tác này!").[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mNo translation found for "response.message.tooManyRequests" ("Bạn thao tác quá nhiều lần. Vui lòng thử lại sau ít phút!").[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mNo translation found for "permission.message.denied" ("Bạn không có quyền truy cập trang này!").[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mNo translation found for "validation.message.digitsOnly" ("chỉ được gồm chữ số (0-9).").[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mNo translation found for "validation.message.max" ("vượt quá giá trị cho phép!").[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[37mOutput location: C:\Users\Acer\Desktop\NEXT.CLIENT-master\dist\apps\NEXT.Retail[39m
+[37m[39m

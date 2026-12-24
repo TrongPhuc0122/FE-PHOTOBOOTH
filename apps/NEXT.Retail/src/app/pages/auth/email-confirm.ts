@@ -1,4 +1,4 @@
-import { Component, effect, inject, PLATFORM_ID, signal } from '@angular/core';
+import { Component, effect, inject, LOCALE_ID, PLATFORM_ID, signal } from '@angular/core';
 import { AuthService } from '../../services/auth.service';
 import { ActivatedRoute } from '@angular/router';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
@@ -7,7 +7,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { interval, map, Subject, takeWhile, tap } from 'rxjs';
 import { addMinutes, formatDistanceStrict } from 'date-fns';
-import { vi } from 'date-fns/locale';
+import { enUS, vi } from 'date-fns/locale';
 import { isPlatformBrowser } from '@angular/common';
 import { SKIP_LOADING } from '@next/d-mat-component';
 import {
@@ -107,6 +107,7 @@ export class EmailConfirm {
   private readonly _route = inject(ActivatedRoute);
   private readonly _notification = inject(DNotification);
   private readonly _platformId = inject(PLATFORM_ID);
+  private readonly _localeId = inject(LOCALE_ID);
 
   token = this._route.snapshot.queryParams['token'] || null;
   email = this._route.snapshot.queryParams['email'] || null;
@@ -132,7 +133,7 @@ export class EmailConfirm {
             tap((shouldContinue) =>
               this.resendTimer.set(
                 shouldContinue
-                  ? formatDistanceStrict(due, new Date(), { locale: vi })
+                  ? formatDistanceStrict(due, new Date(), { locale: this._localeId === 'vi' ? vi : enUS })
                   : null
               )
             ),

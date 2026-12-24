@@ -52,7 +52,7 @@ BoothsInBranchTable,
         <section class="flex flex-col gap-2 mb-2">
             <div class="flex flex-wrap-reverse justify-end gap-2">
                 <table-search-bar
-                    placeholder="Tìm kiếm chi nhánh..."
+                    i18n-placeholder="@@photobooth.searchBranches" placeholder="Tìm kiếm chi nhánh..."
                     (search)="onSearchInput($event)"
                 ></table-search-bar>
 
@@ -66,7 +66,7 @@ BoothsInBranchTable,
 
                         <button *authBy="P.BranchWrite" mat-flat-button (click)="openBranchDialog()" aria-label="Add branch">
                             <mat-icon>add</mat-icon>
-                            <span class="hidden sm:inline-block">Thêm chi nhánh</span>
+                            <span i18n="@@photobooth.addBranch" class="hidden sm:inline-block">Thêm chi nhánh</span>
                         </button>
                     </div>
 
@@ -84,7 +84,7 @@ BoothsInBranchTable,
             >
                 <tr *matNoDataRow>
                     <td [attr.colspan]="column().length" class="text-center">
-                        <p class="my-10 text-[var(--mat-sys-outline-variant)]">Không tìm thấy dữ liệu</p>
+                        <p i18n="@@photobooth.noDataFound" class="my-10 text-[var(--mat-sys-outline-variant)]">Không tìm thấy dữ liệu</p>
                     </td>
                 </tr>
 
@@ -119,13 +119,13 @@ BoothsInBranchTable,
 
                 <ng-container *dHeaderCellDef="'status'">
                     <div class="flex items-center gap-1">
-                        <span>Trạng thái</span>
+                        <span i18n="@@photobooth.status">Trạng thái</span>
                         <button
                             mat-icon-button
                             class="!h-6 !w-6 !min-w-0 !p-0 !leading-6 flex items-center justify-center"
                             [matMenuTriggerFor]="statusMenu"
                             (click)="$event.stopPropagation()"
-                            aria-label="Lọc trạng thái"
+                            i18n-aria-label="@@photobooth.filterByStatus" aria-label="Lọc trạng thái"
                         >
                             <mat-icon
                                 class="!text-base"
@@ -135,10 +135,10 @@ BoothsInBranchTable,
                             </mat-icon>
                         </button>
                         <mat-menu #statusMenu="matMenu">
-                            <button mat-menu-item (click)="selectStatusFilter(undefined)">Tất cả</button>
-                            <button mat-menu-item (click)="selectStatusFilter(Status.ONLINE)">Hoạt động</button>
-                            <button mat-menu-item (click)="selectStatusFilter(Status.OFFLINE)">Tạm ngưng</button>
-                            <button mat-menu-item (click)="selectStatusFilter(Status.ERROR)">Lỗi</button>
+                            <button i18n="@@photobooth.all" mat-menu-item (click)="selectStatusFilter(undefined)">Tất cả</button>
+                            <button i18n="@@photobooth.active" mat-menu-item (click)="selectStatusFilter(Status.ONLINE)">Hoạt động</button>
+                            <button i18n="@@photobooth.inactive" mat-menu-item (click)="selectStatusFilter(Status.OFFLINE)">Tạm ngưng</button>
+                            <button i18n="@@photobooth.error" mat-menu-item (click)="selectStatusFilter(Status.ERROR)">Lỗi</button>
                         </mat-menu>
                     </div>
                 </ng-container>
@@ -146,7 +146,7 @@ BoothsInBranchTable,
                 <ng-container *dExpandableRowDef="let branch">
                     <article class="m-3 border border-[var(--mat-sys-outline-variant)] rounded-xl overflow-hidden bg-[var(--mat-sys-surface-container-lowest)]">
                         <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="start">
-                            <mat-tab label="Thông tin chi nhánh">
+                            <mat-tab i18n-label="@@photobooth.branchInformation" label="Thông tin chi nhánh">
                                 <div class="px-6 py-5">
                                     <p class="mb-4 text-base font-semibold text-[#003EBE]">
                                         {{ branch.infor?.branchName ?? '-' }}
@@ -169,27 +169,21 @@ BoothsInBranchTable,
                                         <!-- Cột trái -->
                                         <div class="flex-1 divide-y divide-[#E5E5E5] text-sm">
                                             <div class="flex py-2.5">
-                                                <span class="w-36 shrink-0 text-[var(--mat-sys-outline)]">
-                                                    Mã CN:
-                                                </span>
+                                                <span i18n="@@photobooth.branchCode4" class="w-36 shrink-0 text-[var(--mat-sys-outline)]">Mã CN:</span>
                                                 <span class="font-medium text-[#003EBE]">
                                                     {{ branch.branchCode ?? '-' }}
                                                 </span>
                                             </div>
 
                                             <div class="flex py-2.5">
-                                                <span class="w-36 shrink-0 text-[var(--mat-sys-outline)]">
-                                                    Quản lý:
-                                                </span>
+                                                <span i18n="@@photobooth.manager2" class="w-36 shrink-0 text-[var(--mat-sys-outline)]">Quản lý:</span>
                                                 <span class="font-medium">
                                                     {{ branch.managerName ?? '-' }}
                                                 </span>
                                             </div>
 
                                             <div class="flex py-2.5">
-                                                <span class="w-36 shrink-0 text-[var(--mat-sys-outline)]">
-                                                    Số điện thoại:
-                                                </span>
+                                                <span i18n="@@photobooth.phoneNumber2" class="w-36 shrink-0 text-[var(--mat-sys-outline)]">Số điện thoại:</span>
                                                 <span class="font-medium">
                                                     {{ branch.phoneNumber ?? '-' }}
                                                 </span>
@@ -199,18 +193,14 @@ BoothsInBranchTable,
                                         <!-- Cột phải -->
                                         <div class="flex-1 divide-y divide-[#E5E5E5] text-sm">
                                             <div class="flex py-2.5">
-                                                <span class="w-32 shrink-0 text-[var(--mat-sys-outline)]">
-                                                    Người tạo:
-                                                </span>
+                                                <span i18n="@@photobooth.createdBy2" class="w-32 shrink-0 text-[var(--mat-sys-outline)]">Người tạo:</span>
                                                 <span class="font-medium">
                                                     {{ branch.creator ?? '-' }}
                                                 </span>
                                             </div>
 
                                             <div class="flex py-2.5">
-                                                <span class="w-32 shrink-0 text-[var(--mat-sys-outline)]">
-                                                    Ngày tạo:
-                                                </span>
+                                                <span i18n="@@photobooth.createdAt2" class="w-32 shrink-0 text-[var(--mat-sys-outline)]">Ngày tạo:</span>
                                                 <span class="font-medium">
                                                     {{ branch.createAt | serverDate: 'dd/MM/yyyy' }}
                                                 </span>
@@ -227,7 +217,7 @@ BoothsInBranchTable,
                                             (click)="openBranchDialog(branch)"
                                         >
                                             <mat-icon>edit</mat-icon>
-                                            Sửa
+                                            <ng-container i18n="@@photobooth.edit">Sửa</ng-container>
                                         </button>
 
                                         <button *authBy="P.BranchDelete"
@@ -236,7 +226,7 @@ BoothsInBranchTable,
                                             (click)="deleteBranch(branch.infor.id, $event)"
                                         >
                                             <mat-icon>delete</mat-icon>
-                                            Xóa
+                                            <ng-container i18n="@@photobooth.delete">Xóa</ng-container>
                                         </button>
                                     </div>
                                 </div>
@@ -290,12 +280,12 @@ export class BranchTable implements AfterViewInit {
     readonly selectedStatus = signal<Status | undefined>(undefined);
 
     readonly _allColumns: DColumn<PhototakBranch>[] = [
-        { name: 'branchName', header: 'Tên chi nhánh', dataAccessor: (row) => row.infor?.branchName ?? '' },
-        { name: 'address', header: 'Địa chỉ', dataAccessor: (row) => row.address ?? '' },
-        { name: 'monthlyRevenue', header: 'Doanh thu tháng', dataAccessor: (row) => `${row.monthlyRevenue ?? 0}` },
-        { name: 'totalBooth', header: 'Số booth', dataAccessor: (row) => `${row.totalBooths}` },
-        { name: 'activeBooths', header: 'Booth hoạt động', dataAccessor: (row) => `${row.activeBooths}` },
-        { name: 'status', header: 'Trạng thái', dataAccessor: (row) => this.statusToText(row.status ?? Status.OFFLINE) },
+        { name: 'branchName', header: $localize`:@@photobooth.branchName:Tên chi nhánh`, dataAccessor: (row) => row.infor?.branchName ?? '' },
+        { name: 'address', header: $localize`:@@photobooth.address:Địa chỉ`, dataAccessor: (row) => row.address ?? '' },
+        { name: 'monthlyRevenue', header: $localize`:@@photobooth.monthlyRevenue:Doanh thu tháng`, dataAccessor: (row) => `${row.monthlyRevenue ?? 0}` },
+        { name: 'totalBooth', header: $localize`:@@photobooth.booths:Số booth`, dataAccessor: (row) => `${row.totalBooths}` },
+        { name: 'activeBooths', header: $localize`:@@photobooth.activeBooths:Booth hoạt động`, dataAccessor: (row) => `${row.activeBooths}` },
+        { name: 'status', header: $localize`:@@photobooth.status:Trạng thái`, dataAccessor: (row) => this.statusToText(row.status ?? Status.OFFLINE) },
         { name: 'actions', header: '', dataAccessor: () => '' },
     ];
 
@@ -444,9 +434,9 @@ export class BranchTable implements AfterViewInit {
 
     statusToText(status: Status): string {
         switch (status) {
-            case Status.ERROR: return 'Lỗi';
-            case Status.OFFLINE: return 'Tạm ngưng';
-            case Status.ONLINE: return 'Hoạt động';
+            case Status.ERROR: return $localize`:@@photobooth.error:Lỗi`;
+            case Status.OFFLINE: return $localize`:@@photobooth.inactive:Tạm ngưng`;
+            case Status.ONLINE: return $localize`:@@photobooth.active:Hoạt động`;
             default: return 'Undefined';
         }
     }

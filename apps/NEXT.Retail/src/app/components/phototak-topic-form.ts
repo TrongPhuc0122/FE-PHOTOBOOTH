@@ -45,34 +45,34 @@ import { PhototakFrameService } from "../services/phototak-frame.service";
             >
 
                 <mat-form-field>
-                    <mat-label>Chi nhánh</mat-label>
+                    <mat-label i18n="@@photobooth.branch">Chi nhánh</mat-label>
                     <mat-select formControlName="branchCode">
                         @for (option of branchOptions(); track option.value) {
                             <mat-option [value]="option">{{ option.text }}</mat-option>
                         }
                     </mat-select>
-                    <mat-error d-validation-messages label="Chi nhánh"></mat-error>
+                    <mat-error d-validation-messages i18n-label="@@photobooth.branch" label="Chi nhánh"></mat-error>
                 </mat-form-field>
 
                 <mat-form-field>
-                    <mat-label>Bố cục</mat-label>
+                    <mat-label i18n="@@photobooth.layout">Bố cục</mat-label>
                     <mat-select formControlName="layoutType">
-                        <mat-option [value]="layout.FourCut">4 tấm (4-cut)</mat-option>
-                        <mat-option [value]="layout.EightCut">8 tấm (8-cut)</mat-option>
-                        <mat-option [value]="layout.MultiCut">Nhiều tấm (multi-cut)</mat-option>
+                        <mat-option i18n="@@photobooth.4Photos4cut" [value]="layout.FourCut">4 tấm (4-cut)</mat-option>
+                        <mat-option i18n="@@photobooth.8Photos8cut" [value]="layout.EightCut">8 tấm (8-cut)</mat-option>
+                        <mat-option i18n="@@photobooth.multiplePhotosMulticut" [value]="layout.MultiCut">Nhiều tấm (multi-cut)</mat-option>
                     </mat-select>
                     <mat-error
                         d-validation-messages
-                        label="Bố cục"
+                        i18n-label="@@photobooth.layout" label="Bố cục"
                     ></mat-error>
                 </mat-form-field>
 
                 <mat-form-field>
-                    <mat-label>Chủ đề</mat-label>
+                    <mat-label i18n="@@photobooth.topic">Chủ đề</mat-label>
                     <input matInput formControlName="topicName" />
                     <mat-error
                         d-validation-messages
-                        label="Chủ đề"
+                        i18n-label="@@photobooth.topic" label="Chủ đề"
                     ></mat-error>
                 </mat-form-field>
 
@@ -87,13 +87,13 @@ import { PhototakFrameService } from "../services/phototak-frame.service";
                 </mat-form-field>
 
                 <div class="flex flex-col gap-1">
-                    <label class="text-sm font-medium">Ảnh đại diện (bắt buộc)</label>
+                    <label i18n="@@photobooth.coverImageRequired" class="text-sm font-medium">Ảnh đại diện (bắt buộc)</label>
                     <input type="file" accept="image/png,image/jpeg" (change)="onAvatarSelected($event)" />
                     @if (avatarError()) {
                         <p class="m-0 text-xs text-[var(--mat-sys-error)]">{{ avatarError() }}</p>
                     }
                     @if (avatarPreview()) {
-                        <img [src]="avatarPreview()" alt="Ảnh đại diện" class="max-h-32 max-w-32 rounded border object-contain" />
+                        <img [src]="avatarPreview()" i18n-alt="@@photobooth.coverImage" alt="Ảnh đại diện" class="max-h-32 max-w-32 rounded border object-contain" />
                     }
                 </div>
 
@@ -101,7 +101,7 @@ import { PhototakFrameService } from "../services/phototak-frame.service";
         </mat-dialog-content>
 
         <mat-dialog-actions>
-            <button mat-button mat-dialog-close>Đóng</button>
+            <button i18n="@@photobooth.close" mat-button mat-dialog-close>Đóng</button>
 
             <button
                 mat-button
@@ -110,7 +110,7 @@ import { PhototakFrameService } from "../services/phototak-frame.service";
                 (click)="submit()"
             >
                 <mat-icon>save</mat-icon>
-                <span>Lưu</span>
+                <span i18n="@@photobooth.save">Lưu</span>
             </button>
         </mat-dialog-actions>
         
@@ -131,7 +131,7 @@ export class PhototakTopicForm {
     }
 
     get title(){
-        return this.isEditing ? 'Chỉnh sửa chủ đề' : 'Thêm chủ đề';
+        return this.isEditing ? $localize`:@@photobooth.editTopic:Chỉnh sửa chủ đề` : $localize`:@@photobooth.addTopic:Thêm chủ đề`;
     }
 
     formGroup = new FormGroup({
@@ -157,7 +157,7 @@ export class PhototakTopicForm {
         const file = (event.target as HTMLInputElement).files?.[0];
         if (!file) return;
         if (!/^image\/(png|jpeg)$/.test(file.type)) {
-            this.avatarError.set('Chỉ nhận ảnh PNG hoặc JPEG.');
+            this.avatarError.set($localize`:@@photobooth.onlyPngOrJpegImagesAre:Chỉ nhận ảnh PNG hoặc JPEG.`);
             return;
         }
         const reader = new FileReader();
@@ -167,7 +167,7 @@ export class PhototakTopicForm {
             this.avatarError.set(null);
             this.formGroup.controls.avatar.setValue(dataUrl.split(',')[1] ?? '');
         };
-        reader.onerror = () => this.avatarError.set('Không đọc được file ảnh.');
+        reader.onerror = () => this.avatarError.set($localize`:@@photobooth.couldNotReadTheImageFile:Không đọc được file ảnh.`);
         reader.readAsDataURL(file);
     }
 
@@ -186,7 +186,7 @@ export class PhototakTopicForm {
     }
 
     submit(): void{
-        if (this.formGroup.controls.avatar.invalid) this.avatarError.set('Vui lòng chọn ảnh đại diện.');
+        if (this.formGroup.controls.avatar.invalid) this.avatarError.set($localize`:@@photobooth.pleaseSelectACoverImage:Vui lòng chọn ảnh đại diện.`);
         if(this.formGroup.invalid) return this.formGroup.markAllAsTouched();
 
         const formValue = this.formGroup.getRawValue();

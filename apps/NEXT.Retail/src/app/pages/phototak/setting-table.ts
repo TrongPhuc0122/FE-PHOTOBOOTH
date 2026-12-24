@@ -39,8 +39,8 @@ interface BranchGroup {
         <section class="page">
             <header class="page-head">
                 <div>
-                    <h2 class="page-title">Cấu hình Booth</h2>
-                    <p class="page-sub">Chọn booth cần áp dụng, chỉnh thông số rồi lưu. Booth sẽ nhận cấu hình vào giờ áp dụng.</p>
+                    <h2 class="page-title" i18n="@@nav.label.setting">Cấu hình booth</h2>
+                    <p i18n="@@photobooth.selectTheBoothsToConfigureAdjust" class="page-sub">Chọn booth cần áp dụng, chỉnh thông số rồi lưu. Booth sẽ nhận cấu hình vào giờ áp dụng.</p>
                 </div>
             </header>
 
@@ -50,8 +50,8 @@ interface BranchGroup {
                     <div class="card-head">
                         <mat-icon class="card-icon">storefront</mat-icon>
                         <div class="min-w-0">
-                            <h3 class="card-title">Áp dụng cho</h3>
-                            <p class="card-sub">{{ selectedBoothIds().length }} / {{ allBoothIds().length }} booth đã chọn</p>
+                            <h3 i18n="@@photobooth.applyTo" class="card-title">Áp dụng cho</h3>
+                            <p i18n="@@photobooth.boothsSelected" class="card-sub">{{ selectedBoothIds().length }} / {{ allBoothIds().length }} booth đã chọn</p>
                         </div>
                     </div>
 
@@ -60,22 +60,20 @@ interface BranchGroup {
                         <mat-icon class="field-icon">search</mat-icon>
                         <input
                             type="search"
-                            placeholder="Tìm chi nhánh hoặc booth"
+                            i18n-placeholder="@@photobooth.searchBranchesOrBooths" placeholder="Tìm chi nhánh hoặc booth"
                             [value]="search()"
                             (input)="search.set($any($event.target).value)"
-                            aria-label="Tìm chi nhánh hoặc booth"
+                            i18n-aria-label="@@photobooth.searchBranchesOrBooths" aria-label="Tìm chi nhánh hoặc booth"
                         />
                     </div>
 
                     <div class="all-row">
-                        <mat-checkbox
+                        <mat-checkbox i18n="@@photobooth.allBooths"
                             [checked]="isAllChecked()"
                             [indeterminate]="isAllIndeterminate()"
-                            (change)="toggleAll($event.checked)">
-                            Tất cả booth
-                        </mat-checkbox>
+                            (change)="toggleAll($event.checked)">Tất cả booth</mat-checkbox>
                         @if (selectedBoothIds().length) {
-                            <button mat-button type="button" class="link-btn" (click)="toggleAll(false)">Bỏ chọn</button>
+                            <button i18n="@@photobooth.clearSelection" mat-button type="button" class="link-btn" (click)="toggleAll(false)">Bỏ chọn</button>
                         }
                     </div>
 
@@ -95,7 +93,7 @@ interface BranchGroup {
                                         class="branch-toggle"
                                         (click)="toggleExpanded(group)"
                                         [attr.aria-expanded]="isExpanded(group)"
-                                        [attr.aria-label]="(isExpanded(group) ? 'Thu gọn ' : 'Mở rộng ') + group.branch.branchName">
+                                        [attr.aria-label]="expandLabel(group)">
                                         <span class="count" [class.active]="selectedCount(group) > 0">
                                             {{ selectedCount(group) }}/{{ group.booths.length }}
                                         </span>
@@ -116,7 +114,7 @@ interface BranchGroup {
                                 }
                             </div>
                         } @empty {
-                            <p class="empty">Không tìm thấy chi nhánh hoặc booth phù hợp.</p>
+                            <p i18n="@@photobooth.noMatchingBranchesOrBooths" class="empty">Không tìm thấy chi nhánh hoặc booth phù hợp.</p>
                         }
                     </div>
                 </aside>
@@ -127,8 +125,8 @@ interface BranchGroup {
                         <div class="card-head">
                             <mat-icon class="card-icon">photo_camera</mat-icon>
                             <div>
-                                <h3 class="card-title">Máy ảnh</h3>
-                                <p class="card-sub">Thông số chụp mặc định của máy ảnh</p>
+                                <h3 i18n="@@photobooth.camera" class="card-title">Máy ảnh</h3>
+                                <p i18n="@@photobooth.defaultCameraCaptureSettings" class="card-sub">Thông số chụp mặc định của máy ảnh</p>
                             </div>
                         </div>
                         <div class="fields">
@@ -145,12 +143,12 @@ interface BranchGroup {
                         <div class="card-head">
                             <mat-icon class="card-icon">print</mat-icon>
                             <div>
-                                <h3 class="card-title">Máy in</h3>
-                                <p class="card-sub">Driver và tuỳ chọn khi in ảnh</p>
+                                <h3 i18n="@@photobooth.printer" class="card-title">Máy in</h3>
+                                <p i18n="@@photobooth.driverAndPhotoPrintingOptions" class="card-sub">Driver và tuỳ chọn khi in ảnh</p>
                             </div>
                         </div>
                         <mat-form-field appearance="outline" subscriptSizing="dynamic" class="w-full">
-                            <mat-label>Tên driver máy in</mat-label>
+                            <mat-label i18n="@@photobooth.printerDriverName">Tên driver máy in</mat-label>
                             <input matInput formControlName="printerDriverName" />
                         </mat-form-field>
                         <div class="toggles">
@@ -164,13 +162,13 @@ interface BranchGroup {
                         <div class="card-head">
                             <mat-icon class="card-icon">tune</mat-icon>
                             <div>
-                                <h3 class="card-title">Hệ thống</h3>
-                                <p class="card-sub">Ngôn ngữ, máy chủ, thời gian chờ, chụp ảnh và âm thanh</p>
+                                <h3 i18n="@@photobooth.system" class="card-title">Hệ thống</h3>
+                                <p i18n="@@photobooth.languageServerTimeoutsPhotoCaptureAnd" class="card-sub">Ngôn ngữ, máy chủ, thời gian chờ, chụp ảnh và âm thanh</p>
                             </div>
                         </div>
 
                         <div class="sub" formGroupName="default">
-                            <h4 class="sub-title">Mặc định</h4>
+                            <h4 i18n="@@photobooth.defaults" class="sub-title">Mặc định</h4>
                             <div class="fields">
                                 @for (f of defaultFields; track f.key) {
                                     <mat-form-field appearance="outline" subscriptSizing="dynamic">
@@ -182,20 +180,20 @@ interface BranchGroup {
                         </div>
 
                         <div class="sub" formGroupName="timer">
-                            <h4 class="sub-title">Thời gian chờ</h4>
+                            <h4 i18n="@@photobooth.timeouts" class="sub-title">Thời gian chờ</h4>
                             <div class="fields">
                                 @for (f of timerFields; track f.key) {
                                     <mat-form-field appearance="outline" subscriptSizing="dynamic">
                                         <mat-label>{{ f.label }}</mat-label>
                                         <input matInput type="number" min="0" [formControlName]="f.key" />
-                                        <span matTextSuffix class="suffix">giây</span>
+                                        <span i18n="@@photobooth.seconds" matTextSuffix class="suffix">giây</span>
                                     </mat-form-field>
                                 }
                             </div>
                         </div>
 
                         <div class="sub" formGroupName="capture">
-                            <h4 class="sub-title">Chụp ảnh</h4>
+                            <h4 i18n="@@photobooth.photoCapture" class="sub-title">Chụp ảnh</h4>
                             <div class="fields">
                                 @for (f of captureFields; track f.key) {
                                     <mat-form-field appearance="outline" subscriptSizing="dynamic">
@@ -210,10 +208,10 @@ interface BranchGroup {
                         </div>
 
                         <div class="sub" formGroupName="audio">
-                            <h4 class="sub-title">Âm thanh</h4>
+                            <h4 i18n="@@photobooth.audio" class="sub-title">Âm thanh</h4>
                             <div class="fields">
                                 <mat-form-field appearance="outline" subscriptSizing="dynamic">
-                                    <mat-label>Âm lượng</mat-label>
+                                    <mat-label i18n="@@photobooth.volume">Âm lượng</mat-label>
                                     <input matInput type="number" min="0" formControlName="volume" />
                                 </mat-form-field>
                             </div>
@@ -231,9 +229,9 @@ interface BranchGroup {
             <footer class="actions">
                 <span class="actions-info">
                     @if (selectedBoothIds().length) {
-                        Áp dụng cho <b>{{ selectedBoothIds().length }}</b> booth
+                        <span i18n="@@photobooth.appliesToBooths">Áp dụng cho <b>{{ selectedBoothIds().length }}</b> booth</span>
                     } @else {
-                        Chưa chọn booth nào
+                        <ng-container i18n="@@photobooth.noBoothsSelected">Chưa chọn booth nào</ng-container>
                     }
                 </span>
                 <button
@@ -243,7 +241,13 @@ interface BranchGroup {
                     [disabled]="!selectedBoothIds().length || saving()"
                     (click)="submit()">
                     <mat-icon>save</mat-icon>
-                    <span>{{ saving() ? 'Đang lưu…' : 'Lưu và áp dụng' }}</span>
+                    <span>
+                        @if (saving()) {
+                          <ng-container i18n="@@photobooth.saving">Đang lưu…</ng-container>
+                        } @else {
+                          <ng-container i18n="@@photobooth.saveAndApply">Lưu và áp dụng</ng-container>
+                        }
+                    </span>
                 </button>
             </footer>
         </section>
@@ -403,10 +407,10 @@ export class SettingTable implements OnInit {
     readonly cameraFields = [
         { key: 'ae', label: 'AE' },
         { key: 'iso', label: 'ISO' },
-        { key: 'tv', label: 'Tv (tốc độ màn trập)' },
-        { key: 'av', label: 'Av (khẩu độ)' },
+        { key: 'tv', label: $localize`:@@photobooth.tvShutterSpeed:Tv (tốc độ màn trập)` },
+        { key: 'av', label: $localize`:@@photobooth.avAperture:Av (khẩu độ)` },
         { key: 'exposure', label: 'Exposure' },
-        { key: 'wb', label: 'WB (cân bằng trắng)' },
+        { key: 'wb', label: $localize`:@@photobooth.wbWhiteBalance:WB (cân bằng trắng)` },
         { key: 'metering', label: 'Metering' },
         { key: 'quality', label: 'Quality' },
         { key: 'flash', label: 'Flash' },
@@ -415,43 +419,43 @@ export class SettingTable implements OnInit {
         { key: 'driveMode', label: 'Drive Mode' },
     ];
     readonly printerToggles = [
-        { key: 'colorCorrection', label: 'Hiệu chỉnh màu' },
-        { key: 'autoRotate', label: 'Tự động xoay' },
-        { key: 'borderless', label: 'In không viền' },
-        { key: 'halfCut', label: 'Cắt nửa' },
+        { key: 'colorCorrection', label: $localize`:@@photobooth.colorCorrection:Hiệu chỉnh màu` },
+        { key: 'autoRotate', label: $localize`:@@photobooth.autoRotate2:Tự động xoay` },
+        { key: 'borderless', label: $localize`:@@photobooth.borderlessPrinting2:In không viền` },
+        { key: 'halfCut', label: $localize`:@@photobooth.cutInHalf2:Cắt nửa` },
     ];
     readonly defaultFields = [
-        { key: 'language', label: 'Ngôn ngữ' },
-        { key: 'country', label: 'Quốc gia' },
-        { key: 'runMode', label: 'Chế độ chạy' },
-        { key: 'server', label: 'Máy chủ' },
-        { key: 'serverAddress', label: 'Địa chỉ máy chủ' },
+        { key: 'language', label: $localize`:@@photobooth.language:Ngôn ngữ` },
+        { key: 'country', label: $localize`:@@photobooth.country:Quốc gia` },
+        { key: 'runMode', label: $localize`:@@photobooth.runMode:Chế độ chạy` },
+        { key: 'server', label: $localize`:@@photobooth.server:Máy chủ` },
+        { key: 'serverAddress', label: $localize`:@@photobooth.serverAddress2:Địa chỉ máy chủ` },
     ];
     readonly timerFields = [
-        { key: 'previewSeconds', label: 'Xem trước' },
-        { key: 'selectScreenSeconds', label: 'Màn hình chọn' },
-        { key: 'selectPhotoSeconds', label: 'Chọn ảnh' },
-        { key: 'paymentWaitSeconds', label: 'Chờ thanh toán' },
-        { key: 'errorScreenSeconds', label: 'Màn hình lỗi' },
-        { key: 'selectFilterSeconds', label: 'Chọn bộ lọc' },
-        { key: 'paymentMethodSeconds', label: 'Phương thức thanh toán' },
-        { key: 'unitPricePaymentSeconds', label: 'Thanh toán đơn giá' },
-        { key: 'selectVoucherSeconds', label: 'Chọn mã giảm giá' },
-        { key: 'printWaitSeconds', label: 'Chờ in' },
+        { key: 'previewSeconds', label: $localize`:@@photobooth.preview:Xem trước` },
+        { key: 'selectScreenSeconds', label: $localize`:@@photobooth.selectionScreen:Màn hình chọn` },
+        { key: 'selectPhotoSeconds', label: $localize`:@@photobooth.photoSelection:Chọn ảnh` },
+        { key: 'paymentWaitSeconds', label: $localize`:@@photobooth.awaitingPayment:Chờ thanh toán` },
+        { key: 'errorScreenSeconds', label: $localize`:@@photobooth.errorScreen:Màn hình lỗi` },
+        { key: 'selectFilterSeconds', label: $localize`:@@photobooth.filterSelection2:Chọn bộ lọc` },
+        { key: 'paymentMethodSeconds', label: $localize`:@@photobooth.paymentMethod2:Phương thức thanh toán` },
+        { key: 'unitPricePaymentSeconds', label: $localize`:@@photobooth.unitPricePayment:Thanh toán đơn giá` },
+        { key: 'selectVoucherSeconds', label: $localize`:@@photobooth.discountCodeSelection:Chọn mã giảm giá` },
+        { key: 'printWaitSeconds', label: $localize`:@@photobooth.waitingForPrint:Chờ in` },
     ];
     readonly captureFields: { key: string; label: string; suffix?: string }[] = [
-        { key: 'totalShots', label: 'Tổng số lượt chụp' },
-        { key: 'autoCaptureCountdown', label: 'Đếm ngược chụp tự động', suffix: 'giây' },
-        { key: 'shotsFor4Cut', label: 'Số ảnh chụp (4 cut)' },
-        { key: 'shotsFor8Cut', label: 'Số ảnh chụp (8 cut)' },
-        { key: 'maxThumbnails', label: 'Số ảnh thu nhỏ tối đa' },
-        { key: 'evfGcIntervalSeconds', label: 'Chu kỳ EVF GC', suffix: 'giây' },
-        { key: 'evfOffMs', label: 'Khoảng tắt EVF', suffix: 'ms' },
+        { key: 'totalShots', label: $localize`:@@photobooth.totalShots2:Tổng số lượt chụp` },
+        { key: 'autoCaptureCountdown', label: $localize`:@@photobooth.autoCaptureCountdown:Đếm ngược chụp tự động`, suffix: $localize`:@@photobooth.seconds:giây` },
+        { key: 'shotsFor4Cut', label: $localize`:@@photobooth.photosTaken4cut:Số ảnh chụp (4 cut)` },
+        { key: 'shotsFor8Cut', label: $localize`:@@photobooth.photosTaken8cut:Số ảnh chụp (8 cut)` },
+        { key: 'maxThumbnails', label: $localize`:@@photobooth.maxThumbnails2:Số ảnh thu nhỏ tối đa` },
+        { key: 'evfGcIntervalSeconds', label: $localize`:@@photobooth.evfGcInterval2:Chu kỳ EVF GC`, suffix: $localize`:@@photobooth.seconds:giây` },
+        { key: 'evfOffMs', label: $localize`:@@photobooth.evfOffInterval:Khoảng tắt EVF`, suffix: 'ms' },
     ];
     readonly audioToggles = [
-        { key: 'voiceGuide', label: 'Hướng dẫn giọng' },
-        { key: 'backgroundMusic', label: 'Nhạc nền' },
-        { key: 'printBackgroundMusic', label: 'Nhạc nền khi in' },
+        { key: 'voiceGuide', label: $localize`:@@photobooth.voiceGuide2:Hướng dẫn giọng` },
+        { key: 'backgroundMusic', label: $localize`:@@photobooth.backgroundMusic:Nhạc nền` },
+        { key: 'printBackgroundMusic', label: $localize`:@@photobooth.printingBackgroundMusic:Nhạc nền khi in` },
     ];
 
     branchGroups = computed<BranchGroup[]>(() => {
@@ -468,7 +472,7 @@ export class SettingTable implements OnInit {
         const orphans = this.booths().filter((b) => !known.has(b.branchCode));
         if (orphans.length) {
             groups.push({
-                branch: { branchCode: '', branchName: 'Chưa có chi nhánh' } as BranchOptionDto,
+                branch: { branchCode: '', branchName: $localize`:@@photobooth.noBranch:Chưa có chi nhánh` } as BranchOptionDto,
                 booths: orphans,
             });
         }
@@ -552,6 +556,13 @@ export class SettingTable implements OnInit {
     }
 
     // ===== Chọn booth: một nguồn duy nhất là selectedBoothIds (đồng bộ sang formGroup.boothIds) =====
+
+    expandLabel(group: BranchGroup): string {
+        const name = group.branch.branchName;
+        return this.isExpanded(group)
+            ? $localize`:@@photobooth.collapse:Thu gọn ${name}:name:`
+            : $localize`:@@photobooth.expand:Mở rộng ${name}:name:`;
+    }
 
     private readonly selectedSet = computed(() => new Set(this.selectedBoothIds()));
 
@@ -644,8 +655,8 @@ export class SettingTable implements OnInit {
                     this.saving.set(false);
                     this._notification.notify({
                         type: DNotificationType.Success,
-                        title: 'Thông báo',
-                        message: `Đã lưu cấu hình #${result.settingId} và đẩy xuống ${result.boothIds?.length ?? boothIds.length} booth.`,
+                        title: $localize`:@@shared.label.notif:Thông báo`,
+                        message: $localize`:@@photobooth.configurationSavedAndPushedToBooths:Đã lưu cấu hình #${result.settingId}:settingId: và đẩy xuống ${result.boothIds?.length ?? boothIds.length}:count: booth.`,
                     });
                 },
                 // Lỗi HTTP đã được response interceptor hiển thị.

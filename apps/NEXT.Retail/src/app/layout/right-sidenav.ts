@@ -164,9 +164,7 @@ class DisplayNotif {
 
     <section class="flex-1 flex flex-col" #sectionNotifications>
       @if (status() === 'error') {
-      <p class="text-[var(--mat-sys-error)] text-center mt-10">
-        Lỗi khi truy xuất dữ liệu thông báo
-      </p>
+      <p i18n="@@photobooth.couldNotLoadNotifications" class="text-[var(--mat-sys-error)] text-center mt-10">Lỗi khi truy xuất dữ liệu thông báo</p>
       }
       <!--prettier-ignore-->
       @else if (status() === 'loaded' && !notifications().length) {
@@ -174,7 +172,7 @@ class DisplayNotif {
         class="text-[var(--mat-sys-outline)] flex flex-col gap-3 items-center justify-center mt-10"
       >
         <img src="images/empty.png" class="max-w-11" />
-        <p>Không có thông báo mới</p>
+        <p i18n="@@photobooth.noNewNotifications">Không có thông báo mới</p>
       </div>
       }
       <!--prettier-ignore-->

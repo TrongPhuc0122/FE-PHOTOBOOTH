@@ -6963,5 +6963,1500 @@
         <source>Trước</source>
       </segment>
     </unit>
+    <unit id="nav.label.branch">
+      <segment>
+        <source>Chi nhánh</source>
+      </segment>
+    </unit>
+    <unit id="nav.label.booth">
+      <segment>
+        <source>Booth</source>
+      </segment>
+    </unit>
+    <unit id="nav.label.voucher">
+      <segment>
+        <source>Voucher</source>
+      </segment>
+    </unit>
+    <unit id="nav.label.invoice">
+      <segment>
+        <source>Hóa đơn</source>
+      </segment>
+    </unit>
+    <unit id="nav.label.phototakDashboard">
+      <segment>
+        <source>Trang chủ</source>
+      </segment>
+    </unit>
+    <unit id="shared.label.setting">
+      <segment>
+        <source>Cài đặt</source>
+      </segment>
+    </unit>
+    <unit id="nav.label.topic">
+      <segment>
+        <source>Chủ đề</source>
+      </segment>
+    </unit>
+    <unit id="nav.label.frame">
+      <segment>
+        <source>Khung ảnh</source>
+      </segment>
+    </unit>
+    <unit id="nav.label.setting">
+      <segment>
+        <source>Cấu hình booth</source>
+      </segment>
+    </unit>
+    <unit id="nav.label.settingHistory">
+      <segment>
+        <source>Lịch sử cấu hình</source>
+      </segment>
+    </unit>
+    <unit id="nav.label.payment">
+      <segment>
+        <source>Thanh toán</source>
+      </segment>
+    </unit>
+    <unit id="response.message.forbidden">
+      <segment>
+        <source>Bạn không có quyền thực hiện thao tác này!</source>
+      </segment>
+    </unit>
+    <unit id="response.message.tooManyRequests">
+      <segment>
+        <source>Bạn thao tác quá nhiều lần. Vui lòng thử lại sau ít phút!</source>
+      </segment>
+    </unit>
+    <unit id="permission.message.denied">
+      <segment>
+        <source>Bạn không có quyền truy cập trang này!</source>
+      </segment>
+    </unit>
+    <unit id="validation.message.digitsOnly">
+      <segment>
+        <source>chỉ được gồm chữ số (0-9).</source>
+      </segment>
+    </unit>
+    <unit id="validation.message.max">
+      <segment>
+        <source>vượt quá giá trị cho phép!</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.addAccount">
+      <segment>
+        <source>Thêm tài khoản</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.username">
+      <segment>
+        <source>Tên đăng nhập</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.fullName">
+      <segment>
+        <source>Họ và tên</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.password">
+      <segment>
+        <source>Mật khẩu</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.atLeast6CharactersIncludingUppercase">
+      <segment>
+        <source>Ít nhất 6 ký tự, gồm chữ hoa, chữ thường, số và ký tự đặc biệt</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.role">
+      <segment>
+        <source>Vai trò</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.cancel">
+      <segment>
+        <source>Hủy</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.saving">
+      <segment>
+        <source>Đang lưu…</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.createAccount">
+      <segment>
+        <source>Tạo tài khoản</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.hidePassword">
+      <segment>
+        <source>Ẩn mật khẩu</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.showPassword">
+      <segment>
+        <source>Hiện mật khẩu</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.selectAtLeastOneRole">
+      <segment>
+        <source>Chọn ít nhất một vai trò.</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.youDoNotHavePermissionTo">
+      <segment>
+        <source>Tài khoản của bạn không có quyền tạo tài khoản.</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.couldNotCreateTheAccount">
+      <segment>
+        <source>Không tạo được tài khoản.</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.branch">
+      <segment>
+        <source>Chi nhánh</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.boothName">
+      <segment>
+        <source>Tên booth</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.ipAddress">
+      <segment>
+        <source>Địa chỉ IP</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.manufacturer">
+      <segment>
+        <source>Hãng</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.createdBy">
+      <segment>
+        <source>Người tạo</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.close">
+      <segment>
+        <source>Đóng</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.save">
+      <segment>
+        <source>Lưu</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.editBooth">
+      <segment>
+        <source>Chỉnh sửa booth</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.addBooth">
+      <segment>
+        <source>Thêm booth</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.loading">
+      <segment>
+        <source>Đang tải...</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.noDataFound">
+      <segment>
+        <source>Không tìm thấy dữ liệu</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.monthlyRevenue">
+      <segment>
+        <source>Doanh thu tháng</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.status">
+      <segment>
+        <source>Trạng thái</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.error">
+      <segment>
+        <source>Lỗi</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.inactive">
+      <segment>
+        <source>Tạm ngưng</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.active">
+      <segment>
+        <source>Hoạt động</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.branchName">
+      <segment>
+        <source>Tên chi nhánh</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.branchCode">
+      <segment>
+        <source>Mã chi nhánh</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.manager">
+      <segment>
+        <source>Quản lý</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.address">
+      <segment>
+        <source>Địa chỉ</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.phoneNumber">
+      <segment>
+        <source>Số điện thoại</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.editBranch">
+      <segment>
+        <source>Chỉnh sửa chi nhánh</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.addBranch">
+      <segment>
+        <source>Thêm chi nhánh</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.topic">
+      <segment>
+        <source>Chủ đề</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.frameName">
+      <segment>
+        <source>Tên frame</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.mustBeX">
+      <segment>
+        <source><ph id="0" equiv="INTERPOLATION" disp="{{ imageLabels[field] }}"/> (bắt buộc <ph id="1" equiv="INTERPOLATION_1" disp="{{ requiredWidth }}"/>x<ph id="2" equiv="INTERPOLATION_2" disp="{{ requiredHeight }}"/>)</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.subjectImage">
+      <segment>
+        <source>Ảnh chủ thể (Subject)</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.backgroundImage">
+      <segment>
+        <source>Ảnh nền (Background)</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.overlayImage">
+      <segment>
+        <source>Ảnh phủ (Overlay)</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.editFrame">
+      <segment>
+        <source>Chỉnh sửa frame</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.addFrame">
+      <segment>
+        <source>Thêm frame</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.theImageMustBeXThe">
+      <segment>
+        <source>Ảnh phải có kích thước <ph id="0" equiv="requiredWidth" disp="REQUIRED_WIDTH"/>x<ph id="1" equiv="requiredHeight" disp="REQUIRED_HEIGHT"/>, ảnh hiện tại là <ph id="2" equiv="width" disp="img.width"/>x<ph id="3" equiv="height" disp="img.height"/></source>
+      </segment>
+    </unit>
+    <unit id="photobooth.theFileIsNotAValid">
+      <segment>
+        <source>File không phải là ảnh hợp lệ</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.couldNotReadTheFile">
+      <segment>
+        <source>Không thể đọc file</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.image">
+      <segment>
+        <source>Ảnh</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.createdAt">
+      <segment>
+        <source>Ngày tạo</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.layout">
+      <segment>
+        <source>Bố cục</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.4Photos4cut">
+      <segment>
+        <source>4 tấm (4-cut)</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.8Photos8cut">
+      <segment>
+        <source>8 tấm (8-cut)</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.multiplePhotosMulticut">
+      <segment>
+        <source>Nhiều tấm (multi-cut)</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.coverImageRequired">
+      <segment>
+        <source>Ảnh đại diện (bắt buộc)</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.coverImage">
+      <segment>
+        <source>Ảnh đại diện</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.editTopic">
+      <segment>
+        <source>Chỉnh sửa chủ đề</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.addTopic">
+      <segment>
+        <source>Thêm chủ đề</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.onlyPngOrJpegImagesAre">
+      <segment>
+        <source>Chỉ nhận ảnh PNG hoặc JPEG.</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.couldNotReadTheImageFile">
+      <segment>
+        <source>Không đọc được file ảnh.</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.pleaseSelectACoverImage">
+      <segment>
+        <source>Vui lòng chọn ảnh đại diện.</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.applyTo">
+      <segment>
+        <source>Áp dụng cho</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.allBranches">
+      <segment>
+        <source>Tất cả chi nhánh</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.specificBranches">
+      <segment>
+        <source>Chi nhánh cụ thể</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.branchesSelected">
+      <segment>
+        <source>Đã chọn <ph id="0" equiv="INTERPOLATION" disp="{{ formGroup.controls.branchCodes.value.length }}"/> / <ph id="1" equiv="INTERPOLATION_1" disp="{{ branchOptions().length }}"/> chi nhánh</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.voucherCode">
+      <segment>
+        <source>Mã voucher</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.digitsOnlyUpToCharacters">
+      <segment>
+        <source>Chỉ gồm chữ số, tối đa <ph id="0" equiv="INTERPOLATION" disp="{{ voucherCodeMaxLength }}"/> ký tự</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.discount">
+      <segment>
+        <source>Giảm giá (%)</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.discount2">
+      <segment>
+        <source>Giảm giá</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.purpose">
+      <segment>
+        <source>Mục đích</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.startDate">
+      <segment>
+        <source>Ngày bắt đầu</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.endDate">
+      <segment>
+        <source>Ngày kết thúc</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.limit">
+      <segment>
+        <source>Giới hạn</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.editVoucher">
+      <segment>
+        <source>Chỉnh sửa voucher</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.addVoucher">
+      <segment>
+        <source>Thêm voucher</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.couldNotLoadNotifications">
+      <segment>
+        <source>Lỗi khi truy xuất dữ liệu thông báo</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.noNewNotifications">
+      <segment>
+        <source>Không có thông báo mới</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.fullSystemAccess">
+      <segment>
+        <source>Toàn quyền hệ thống</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.boothOperatorViewDataResolveBooth">
+      <segment>
+        <source>Nhân viên vận hành booth: xem dữ liệu, xử lý lỗi booth</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.created">
+      <segment>
+        <source>Mới tạo</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.awaitingPayment">
+      <segment>
+        <source>Chờ thanh toán</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.paid">
+      <segment>
+        <source>Đã thanh toán</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.failed">
+      <segment>
+        <source>Thất bại</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.expired">
+      <segment>
+        <source>Hết hạn</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.cancelled">
+      <segment>
+        <source>Đã huỷ</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.you">
+      <segment>
+        <source>(bạn)</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.emailConfirmed">
+      <segment>
+        <source>Đã xác nhận email</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.deleteAccount">
+      <segment>
+        <source>Xóa tài khoản</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.deleteAccountThisCannotBeUndone">
+      <segment>
+        <source>Xóa tài khoản &quot;<ph id="0" equiv="userName" disp="account.userName"/>&quot;? Thao tác này không hoàn tác được.</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.couldNotDeleteTheAccount">
+      <segment>
+        <source>Không xóa được tài khoản.</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.couldNotLoadTheAccountList">
+      <segment>
+        <source>Không tải được danh sách tài khoản.</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.couldNotConnectToTheServer">
+      <segment>
+        <source>Không kết nối được máy chủ.</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.youDoNotHavePermissionTo2">
+      <segment>
+        <source>Tài khoản của bạn không có quyền quản lý tài khoản (cần vai trò Admin).</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.resolved">
+      <segment>
+        <source>Đã xử lý</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.unresolved">
+      <segment>
+        <source>Chưa xử lý</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.markAsResolved">
+      <segment>
+        <source>Đánh dấu đã xử lý</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.errorCode">
+      <segment>
+        <source>Mã lỗi</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.cause">
+      <segment>
+        <source>Nguyên nhân</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.solution">
+      <segment>
+        <source>Giải pháp</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.resolvedBy">
+      <segment>
+        <source>Người xử lý</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.time">
+      <segment>
+        <source>Thời gian</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.markErrorAsResolved">
+      <segment>
+        <source>Đánh dấu lỗi &quot;<ph id="0" equiv="cause" disp="error.cause"/>&quot; là đã xử lý?</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.invoiceCode">
+      <segment>
+        <source>Mã hóa đơn</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.price">
+      <segment>
+        <source>Giá</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.total">
+      <segment>
+        <source>Thành tiền</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.camera">
+      <segment>
+        <source>Máy ảnh</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.aeMode">
+      <segment>
+        <source>Chế độ AE</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.shutterSpeedTv">
+      <segment>
+        <source>Tốc độ (Tv)</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.apertureAv">
+      <segment>
+        <source>Khẩu độ (Av)</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.exposureCompensation">
+      <segment>
+        <source>Bù sáng</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.whiteBalance">
+      <segment>
+        <source>Cân bằng trắng</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.metering">
+      <segment>
+        <source>Đo sáng</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.quality">
+      <segment>
+        <source>Chất lượng</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.focus">
+      <segment>
+        <source>Lấy nét</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.printer">
+      <segment>
+        <source>Máy in</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.colorCorrection">
+      <segment>
+        <source>Hiệu chỉnh màu</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.autoRotate">
+      <segment>
+        <source>Tự xoay</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.borderlessPrinting">
+      <segment>
+        <source>In tràn viền</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.cutInHalf">
+      <segment>
+        <source>Cắt đôi</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.system">
+      <segment>
+        <source>Hệ thống</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.language">
+      <segment>
+        <source>Ngôn ngữ</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.country">
+      <segment>
+        <source>Quốc gia</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.runMode">
+      <segment>
+        <source>Chế độ chạy</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.serverAddress">
+      <segment>
+        <source>Địa chỉ server</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.timeouts">
+      <segment>
+        <source>Thời gian chờ</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.preview">
+      <segment>
+        <source>Xem trước</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.seconds">
+      <segment>
+        <source>giây</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.screenSelection">
+      <segment>
+        <source>Chọn màn hình</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.photoSelection">
+      <segment>
+        <source>Chọn ảnh</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.filterSelection">
+      <segment>
+        <source>Chọn filter</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.voucherSelection">
+      <segment>
+        <source>Chọn voucher</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.paymentSelection">
+      <segment>
+        <source>Chọn thanh toán</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.unitPricePayment">
+      <segment>
+        <source>Thanh toán đơn giá</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.waitingForPrint">
+      <segment>
+        <source>Chờ in</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.errorScreen">
+      <segment>
+        <source>Màn hình lỗi</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.photoCapture">
+      <segment>
+        <source>Chụp ảnh</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.totalShots">
+      <segment>
+        <source>Tổng số kiểu</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.shots4cut">
+      <segment>
+        <source>Số kiểu (4 cut)</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.shots8cut">
+      <segment>
+        <source>Số kiểu (8 cut)</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.countdown">
+      <segment>
+        <source>Đếm ngược</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.maxThumbnails">
+      <segment>
+        <source>Thumbnail tối đa</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.evfGcInterval">
+      <segment>
+        <source>Chu kỳ GC EVF</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.evfOff">
+      <segment>
+        <source>Tắt EVF</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.audio">
+      <segment>
+        <source>Âm thanh</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.voiceGuide">
+      <segment>
+        <source>Hướng dẫn giọng nói</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.backgroundMusic">
+      <segment>
+        <source>Nhạc nền</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.printingMusic">
+      <segment>
+        <source>Nhạc khi in</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.volume">
+      <segment>
+        <source>Âm lượng</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.on">
+      <segment>
+        <source>Bật</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.off">
+      <segment>
+        <source>Tắt</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.searchBooths">
+      <segment>
+        <source>Tìm kiếm booth...</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.filterByStatus">
+      <segment>
+        <source>Lọc trạng thái</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.all">
+      <segment>
+        <source>Tất cả</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.boothInformation">
+      <segment>
+        <source>Thông tin booth</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.ipAddress2">
+      <segment>
+        <source>Địa chỉ IP:</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.branch2">
+      <segment>
+        <source>Chi nhánh:</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.branchCode2">
+      <segment>
+        <source>Mã chi nhánh:</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.paper">
+      <segment>
+        <source>Giấy:</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.editCapacity">
+      <segment>
+        <source>Chỉnh sửa sức chứa</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.ink">
+      <segment>
+        <source>Mực:</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.paperCapacity">
+      <segment>
+        <source>Giấy tối đa</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.inkCapacity">
+      <segment>
+        <source>Mực tối đa</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.edit">
+      <segment>
+        <source>Sửa</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.delete">
+      <segment>
+        <source>Xóa</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.errorHistory">
+      <segment>
+        <source>Lịch sử lỗi</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.orders">
+      <segment>
+        <source>Đơn hàng</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.branchCode3">
+      <segment>
+        <source>Mã CN</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.paper2">
+      <segment>
+        <source>Giấy</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.ink2">
+      <segment>
+        <source>Mực</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.searchBranches">
+      <segment>
+        <source>Tìm kiếm chi nhánh...</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.branchInformation">
+      <segment>
+        <source>Thông tin chi nhánh</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.branchCode4">
+      <segment>
+        <source>Mã CN:</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.manager2">
+      <segment>
+        <source>Quản lý:</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.phoneNumber2">
+      <segment>
+        <source>Số điện thoại:</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.createdBy2">
+      <segment>
+        <source>Người tạo:</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.createdAt2">
+      <segment>
+        <source>Ngày tạo:</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.booths">
+      <segment>
+        <source>Số booth</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.activeBooths">
+      <segment>
+        <source>Booth hoạt động</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.todaysSales">
+      <segment>
+        <source>KẾT QUẢ BÁN HÀNG HÔM NAY</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.allBranches2">
+      <segment>
+        <source>TẤT CẢ CHI NHÁNH</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.transactions">
+      <segment>
+        <source>Số giao dịch</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.yesterdaysRevenue">
+      <segment>
+        <source>Doanh thu hôm qua</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.growth">
+      <segment>
+        <source>Tăng trưởng</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.netRevenueFromAllBranches">
+      <segment>
+        <source>DOANH THU THUẦN TỪ TẤT CẢ CHI NHÁNH</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.paymentMethods">
+      <segment>
+        <source>PHƯƠNG THỨC THANH TOÁN</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.selectADateRange">
+      <segment>
+        <source>Chọn khoảng thời gian</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.today">
+      <segment>
+        <source>Hôm nay</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.7Days">
+      <segment>
+        <source>7 ngày</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.30Days">
+      <segment>
+        <source>30 ngày</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.thisMonth">
+      <segment>
+        <source>Tháng này</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.6Months">
+      <segment>
+        <source>6 tháng</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.thisYear">
+      <segment>
+        <source>Năm nay</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.custom">
+      <segment>
+        <source>Tùy chỉnh</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.cash">
+      <segment>
+        <source>Tiền mặt</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.bankTransfer">
+      <segment>
+        <source>Chuyển khoản</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.searchFrames">
+      <segment>
+        <source>Tìm kiếm frame...</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.topic2">
+      <segment>
+        <source>Chủ đề:</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.layout2">
+      <segment>
+        <source>Bố cục:</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.invoiceCode2">
+      <segment>
+        <source>Mã hóa đơn:</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.voucherCode2">
+      <segment>
+        <source>Mã voucher:</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.price2">
+      <segment>
+        <source>Giá:</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.discount3">
+      <segment>
+        <source>Giảm giá:</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.total2">
+      <segment>
+        <source>Thành tiền:</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.paymentMethod">
+      <segment>
+        <source>Phương thức TT</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.searchInvoices">
+      <segment>
+        <source>Tìm kiếm hóa đơn...</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.exportExcel">
+      <segment>
+        <source>Xuất Excel</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.invoiceInformation">
+      <segment>
+        <source>Thông tin hóa đơn</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.details">
+      <segment>
+        <source>Chi tiết</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.allBooths">
+      <segment>
+        <source>Tất cả booth</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.allStatuses">
+      <segment>
+        <source>Mọi trạng thái</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.reload">
+      <segment>
+        <source>Tải lại</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.transactionId">
+      <segment>
+        <source>Mã GD</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.amount">
+      <segment>
+        <source>Số tiền</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.note">
+      <segment>
+        <source>Ghi chú</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.createdAt3">
+      <segment>
+        <source>Tạo lúc</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.receivedAt">
+      <segment>
+        <source>Nhận tiền lúc</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.couldNotLoadThePaymentList">
+      <segment>
+        <source>Không tải được danh sách thanh toán.</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.configurationVersionsNewestFirst">
+      <segment>
+        <source><ph id="0" equiv="INTERPOLATION" disp="{{ records().length }}"/> bản cấu hình · mới nhất ở trên</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.noConfigurationVersionsYet">
+      <segment>
+        <source>Chưa có bản cấu hình nào</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.latest">
+      <segment>
+        <source>Mới nhất</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.changed">
+      <segment>
+        <source><ph id="0" equiv="INTERPOLATION" disp="{{ item.changedCount }}"/> thay đổi</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.firstVersion">
+      <segment>
+        <source>Bản đầu tiên</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.couldNotLoadTheConfigurationHistory">
+      <segment>
+        <source>Không tải được lịch sử cấu hình.</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.selectTheBoothsToConfigureAdjust">
+      <segment>
+        <source>Chọn booth cần áp dụng, chỉnh thông số rồi lưu. Booth sẽ nhận cấu hình vào giờ áp dụng.</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.boothsSelected">
+      <segment>
+        <source><ph id="0" equiv="INTERPOLATION" disp="{{ selectedBoothIds().length }}"/> / <ph id="1" equiv="INTERPOLATION_1" disp="{{ allBoothIds().length }}"/> booth đã chọn</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.searchBranchesOrBooths">
+      <segment>
+        <source>Tìm chi nhánh hoặc booth</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.clearSelection">
+      <segment>
+        <source>Bỏ chọn</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.noMatchingBranchesOrBooths">
+      <segment>
+        <source>Không tìm thấy chi nhánh hoặc booth phù hợp.</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.defaultCameraCaptureSettings">
+      <segment>
+        <source>Thông số chụp mặc định của máy ảnh</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.driverAndPhotoPrintingOptions">
+      <segment>
+        <source>Driver và tuỳ chọn khi in ảnh</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.printerDriverName">
+      <segment>
+        <source>Tên driver máy in</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.languageServerTimeoutsPhotoCaptureAnd">
+      <segment>
+        <source>Ngôn ngữ, máy chủ, thời gian chờ, chụp ảnh và âm thanh</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.defaults">
+      <segment>
+        <source>Mặc định</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.appliesToBooths">
+      <segment>
+        <source>Áp dụng cho <pc id="0" equivStart="START_BOLD_TEXT" equivEnd="CLOSE_BOLD_TEXT" type="fmt" dispStart="&lt;b&gt;" dispEnd="&lt;/b&gt;"><ph id="1" equiv="INTERPOLATION" disp="{{ selectedBoothIds().length }}"/></pc> booth</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.noBoothsSelected">
+      <segment>
+        <source>Chưa chọn booth nào</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.saveAndApply">
+      <segment>
+        <source>Lưu và áp dụng</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.tvShutterSpeed">
+      <segment>
+        <source>Tv (tốc độ màn trập)</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.avAperture">
+      <segment>
+        <source>Av (khẩu độ)</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.wbWhiteBalance">
+      <segment>
+        <source>WB (cân bằng trắng)</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.autoRotate2">
+      <segment>
+        <source>Tự động xoay</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.borderlessPrinting2">
+      <segment>
+        <source>In không viền</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.cutInHalf2">
+      <segment>
+        <source>Cắt nửa</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.server">
+      <segment>
+        <source>Máy chủ</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.serverAddress2">
+      <segment>
+        <source>Địa chỉ máy chủ</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.selectionScreen">
+      <segment>
+        <source>Màn hình chọn</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.filterSelection2">
+      <segment>
+        <source>Chọn bộ lọc</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.paymentMethod2">
+      <segment>
+        <source>Phương thức thanh toán</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.discountCodeSelection">
+      <segment>
+        <source>Chọn mã giảm giá</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.totalShots2">
+      <segment>
+        <source>Tổng số lượt chụp</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.autoCaptureCountdown">
+      <segment>
+        <source>Đếm ngược chụp tự động</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.photosTaken4cut">
+      <segment>
+        <source>Số ảnh chụp (4 cut)</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.photosTaken8cut">
+      <segment>
+        <source>Số ảnh chụp (8 cut)</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.maxThumbnails2">
+      <segment>
+        <source>Số ảnh thu nhỏ tối đa</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.evfGcInterval2">
+      <segment>
+        <source>Chu kỳ EVF GC</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.evfOffInterval">
+      <segment>
+        <source>Khoảng tắt EVF</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.voiceGuide2">
+      <segment>
+        <source>Hướng dẫn giọng</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.printingBackgroundMusic">
+      <segment>
+        <source>Nhạc nền khi in</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.noBranch">
+      <segment>
+        <source>Chưa có chi nhánh</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.collapse">
+      <segment>
+        <source>Thu gọn <ph id="0" equiv="name" disp="name"/></source>
+      </segment>
+    </unit>
+    <unit id="photobooth.expand">
+      <segment>
+        <source>Mở rộng <ph id="0" equiv="name" disp="name"/></source>
+      </segment>
+    </unit>
+    <unit id="photobooth.configurationSavedAndPushedToBooths">
+      <segment>
+        <source>Đã lưu cấu hình #<ph id="0" equiv="settingId" disp="result.settingId"/> và đẩy xuống <ph id="1" equiv="count" disp="result.boothIds?.length ?? boothIds.length"/> booth.</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.searchTopics">
+      <segment>
+        <source>Tìm kiếm chủ đề...</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.framesInThisTopic">
+      <segment>
+        <source>Các Frame thuộc chủ đề</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.frames">
+      <segment>
+        <source>Số lượng frame</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.searchVouchers">
+      <segment>
+        <source>Tìm kiếm voucher...</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.voucherInformation">
+      <segment>
+        <source>Thông tin voucher</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.purpose2">
+      <segment>
+        <source>Mục đích:</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.startDate2">
+      <segment>
+        <source>Ngày bắt đầu:</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.endDate2">
+      <segment>
+        <source>Ngày kết thúc:</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.timesUsed">
+      <segment>
+        <source>Số lần sử dụng:</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.invoices">
+      <segment>
+        <source>Hóa đơn</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.discount4">
+      <segment>
+        <source>Giảm</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.validity">
+      <segment>
+        <source>Thời hạn</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.uses">
+      <segment>
+        <source>Lượt dùng</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.from">
+      <segment>
+        <source>Từ <ph id="0" equiv="date" disp="full(start)"/></source>
+      </segment>
+    </unit>
+    <unit id="photobooth.starts">
+      <segment>
+        <source>Bắt đầu: <ph id="0" equiv="date" disp="voucher.startDate ?? &apos;-&apos;"/></source>
+      </segment>
+    </unit>
+    <unit id="photobooth.noLimit">
+      <segment>
+        <source>không giới hạn</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.ends">
+      <segment>
+        <source>Kết thúc: <ph id="0" equiv="date" disp="endDate"/></source>
+      </segment>
+    </unit>
+    <unit id="photobooth.upcoming">
+      <segment>
+        <source>Sắp diễn ra</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.active2">
+      <segment>
+        <source>Đang hoạt động</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.expired2">
+      <segment>
+        <source>Đã hết hạn</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.noVoucher">
+      <segment>
+        <source>Không có voucher</source>
+      </segment>
+    </unit>
+    <unit id="photobooth.revenue">
+      <segment>
+        <source>Doanh thu</source>
+      </segment>
+    </unit>
   </file>
 </xliff>

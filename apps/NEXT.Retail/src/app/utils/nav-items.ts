@@ -48,7 +48,7 @@ export const navItems: NavItem[] = [
     authOptions: { permissions: [Permissions.VoucherRead] },
   },
   {
-    label: $localize`:@@nav.label.invoice:Invoice`,
+    label: $localize`:@@nav.label.invoice:Hóa đơn`,
     icon: 'receipt_long',
     routerLink: '/invoice',
     authOptions: { permissions: [Permissions.InvoiceRead] },
@@ -60,24 +60,24 @@ export const navItems: NavItem[] = [
     authOptions: { permissions: [Permissions.DashboardRead] },
   },
   {
-    label: $localize`:@@shared.label.setting:Setting`,
+    label: $localize`:@@shared.label.setting:Cài đặt`,
     icon: 'settings',
     authOptions: { permissions: [Permissions.TopicRead, Permissions.FrameRead, Permissions.SettingRead], isRequiredAll: false },
     children: [
       {
-        label: $localize`:@@nav.label.topic:Topic`,
+        label: $localize`:@@nav.label.topic:Chủ đề`,
         icon: 'topic',
         routerLink: '/setting/topic',
         authOptions: { permissions: [Permissions.TopicRead] },
       },
       {
-        label: $localize`:@@nav.label.frame:Frame`,
+        label: $localize`:@@nav.label.frame:Khung ảnh`,
         icon: 'image',
         routerLink: '/setting/frame',
         authOptions: { permissions: [Permissions.FrameRead] },
       },
       {
-        label: $localize`:@@nav.label.setting:Setting`,
+        label: $localize`:@@nav.label.setting:Cấu hình booth`,
         icon: 'tune',
         routerLink: '/setting/setting',
         authOptions: { permissions: [Permissions.SettingRead] },

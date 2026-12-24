@@ -1,29 +1,29 @@
 {
   "run": {
-    "command": "nx build NEXT.Retail --configuration=development --skip-nx-cache",
-    "startTime": "2026-12-11T04:23:10.466Z",
-    "endTime": "2026-12-11T04:23:46.113Z",
+    "command": "nx build NEXT.Retail --skip-nx-cache",
+    "startTime": "2026-12-24T07:21:52.804Z",
+    "endTime": "2026-12-24T07:22:32.282Z",
     "inner": false
   },
   "tasks": [
     {
-      "taskId": "d-mat-component:build:development",
+      "taskId": "d-mat-component:build:production",
       "target": "build",
       "projectName": "d-mat-component",
-      "hash": "5596416027168647898",
-      "startTime": "2026-12-11T04:23:10.478Z",
-      "endTime": "2026-12-11T04:23:15.604Z",
+      "hash": "10176131616057877427",
+      "startTime": "2026-12-24T07:21:52.818Z",
+      "endTime": "2026-12-24T07:21:58.582Z",
       "params": "",
       "cacheStatus": "cache-miss",
       "status": 0
     },
     {
-      "taskId": "NEXT.Retail:build:development",
+      "taskId": "NEXT.Retail:build:production",
       "target": "build",
       "projectName": "NEXT.Retail",
-      "hash": "14341243817465651163",
-      "startTime": "2026-12-11T04:23:15.615Z",
-      "endTime": "2026-12-11T04:23:46.099Z",
+      "hash": "3350212915910432944",
+      "startTime": "2026-12-24T07:21:58.595Z",
+      "endTime": "2026-12-24T07:22:32.266Z",
       "params": "",
       "cacheStatus": "cache-miss",
       "status": 0

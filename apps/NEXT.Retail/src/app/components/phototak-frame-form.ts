@@ -46,34 +46,34 @@ type ImageField = 'subject' | 'background' | 'overlay';
                 [formGroup]="formGroup"
             >
                 <mat-form-field>
-                    <mat-label>Chi nhánh</mat-label>
+                    <mat-label i18n="@@photobooth.branch">Chi nhánh</mat-label>
                     <mat-select formControlName="branchCode">
                         @for (option of branchOptions(); track option.value) {
                             <mat-option [value]="option">{{ option.text }}</mat-option>
                         }
                     </mat-select>
-                    <mat-error d-validation-messages label="Chi nhánh"></mat-error>
+                    <mat-error d-validation-messages i18n-label="@@photobooth.branch" label="Chi nhánh"></mat-error>
                 </mat-form-field>
 
                 <mat-form-field>
-                    <mat-label>Chủ đề</mat-label>
+                    <mat-label i18n="@@photobooth.topic">Chủ đề</mat-label>
                         <mat-select formControlName="topicIds" multiple>
                             @for (option of topicOptions(); track option.value) {
                                 <mat-option [value]="option.value">{{ option.text }}</mat-option>
                             }
                         </mat-select>
-                    <mat-error d-validation-messages label="Chủ đề"></mat-error>
+                    <mat-error d-validation-messages i18n-label="@@photobooth.topic" label="Chủ đề"></mat-error>
                 </mat-form-field>
 
                 <mat-form-field>
-                    <mat-label>Tên frame</mat-label>
+                    <mat-label i18n="@@photobooth.frameName">Tên frame</mat-label>
                     <input matInput formControlName="frameName" />
-                    <mat-error d-validation-messages label="Tên frame"></mat-error>
+                    <mat-error d-validation-messages i18n-label="@@photobooth.frameName" label="Tên frame"></mat-error>
                 </mat-form-field>
 
                 @for (field of imageFields; track field) {
                     <div class="flex flex-col gap-1">
-                        <label class="text-sm font-medium">{{ imageLabels[field] }} (bắt buộc {{ requiredWidth }}x{{ requiredHeight }})</label>
+                        <label i18n="@@photobooth.mustBeX" class="text-sm font-medium">{{ imageLabels[field] }} (bắt buộc {{ requiredWidth }}x{{ requiredHeight }})</label>
                         <input type="file" accept="image/png,image/jpeg" (change)="onFileSelected($event, field)" />
 
                         @if (imageErrors()[field]) {
@@ -89,7 +89,7 @@ type ImageField = 'subject' | 'background' | 'overlay';
         </mat-dialog-content>
 
         <mat-dialog-actions>
-            <button mat-button mat-dialog-close>Đóng</button>
+            <button i18n="@@photobooth.close" mat-button mat-dialog-close>Đóng</button>
 
             <button
                 mat-button
@@ -98,7 +98,7 @@ type ImageField = 'subject' | 'background' | 'overlay';
                 (click)="submit()"
             >
                 <mat-icon>save</mat-icon>
-                <span>Lưu</span>
+                <span i18n="@@photobooth.save">Lưu</span>
             </button>
         </mat-dialog-actions>
     `,
@@ -117,9 +117,9 @@ export class PhototakFrameForm {
     readonly requiredHeight = REQUIRED_HEIGHT;
     readonly imageFields: ImageField[] = ['subject', 'background', 'overlay'];
     readonly imageLabels: Record<ImageField, string> = {
-        subject: 'Ảnh chủ thể (Subject)',
-        background: 'Ảnh nền (Background)',
-        overlay: 'Ảnh phủ (Overlay)',
+        subject: $localize`:@@photobooth.subjectImage:Ảnh chủ thể (Subject)`,
+        background: $localize`:@@photobooth.backgroundImage:Ảnh nền (Background)`,
+        overlay: $localize`:@@photobooth.overlayImage:Ảnh phủ (Overlay)`,
     };
 
     readonly previewUrls = signal<Record<ImageField, string | null>>({
@@ -139,7 +139,7 @@ export class PhototakFrameForm {
     }
 
     get title() {
-        return this.isEditing ? 'Chỉnh sửa frame' : 'Thêm frame';
+        return this.isEditing ? $localize`:@@photobooth.editFrame:Chỉnh sửa frame` : $localize`:@@photobooth.addFrame:Thêm frame`;
     }
 
     formGroup = new FormGroup({
@@ -196,7 +196,7 @@ export class PhototakFrameForm {
                 if (img.width !== REQUIRED_WIDTH || img.height !== REQUIRED_HEIGHT) {
                     this.imageErrors.update(current => ({
                         ...current,
-                        [field]: `Ảnh phải có kích thước ${REQUIRED_WIDTH}x${REQUIRED_HEIGHT}, ảnh hiện tại là ${img.width}x${img.height}`,
+                        [field]: $localize`:@@photobooth.theImageMustBeXThe:Ảnh phải có kích thước ${REQUIRED_WIDTH}:requiredWidth:x${REQUIRED_HEIGHT}:requiredHeight:, ảnh hiện tại là ${img.width}:width:x${img.height}:height:`,
                     }));
                     this.formGroup.get(field)?.setValue('');
                     this.previewUrls.update(current => ({ ...current, [field]: null }));
@@ -213,7 +213,7 @@ export class PhototakFrameForm {
             img.onerror = () => {
                 this.imageErrors.update(current => ({
                     ...current,
-                    [field]: 'File không phải là ảnh hợp lệ',
+                    [field]: $localize`:@@photobooth.theFileIsNotAValid:File không phải là ảnh hợp lệ`,
                 }));
                 this.formGroup.get(field)?.setValue('');
                 this.previewUrls.update(current => ({ ...current, [field]: null }));
@@ -226,7 +226,7 @@ export class PhototakFrameForm {
         reader.onerror = () => {
             this.imageErrors.update(current => ({
                 ...current,
-                [field]: 'Không thể đọc file',
+                [field]: $localize`:@@photobooth.couldNotReadTheFile:Không thể đọc file`,
             }));
             input.value = '';
         };

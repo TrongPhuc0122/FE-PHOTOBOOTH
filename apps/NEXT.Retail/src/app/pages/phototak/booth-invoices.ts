@@ -24,7 +24,7 @@ import { CommonModule } from "@angular/common";
         >
             <tr *matNoDataRow>
                 <td [attr.colspan]="columns.length" class="text-center">
-                    <p class="my-10 text-[var(--mat-sys-outline-variant)]">Không tìm thấy dữ liệu</p>
+                    <p i18n="@@photobooth.noDataFound" class="my-10 text-[var(--mat-sys-outline-variant)]">Không tìm thấy dữ liệu</p>
                 </td>
             </tr>
 
@@ -75,12 +75,12 @@ export class BoothInvoicesTab implements AfterViewInit{
     private _currentSortDirection?: string;
 
     readonly columns: DColumn<PhototakInvoice>[] = [
-        { name: 'invoiceCode', header: 'Mã hóa đơn', dataAccessor: (row) => row.invoiceCode },
-        { name: 'voucherCode', header: 'Mã voucher', dataAccessor: (row) => row.voucherCode ?? '-' },
-        { name: 'price', header: 'Giá', dataAccessor: (row) => `${row.infor.price}` },
-        { name: 'discountPercent', header: 'Giảm giá', dataAccessor: (row) => `${row.infor.discountPercent}%` },
-        { name: 'finalPrice', header: 'Thành tiền', dataAccessor: (row) => `${row.infor.finalPrice}` },
-        { name: 'createdAt', header: 'Ngày tạo', dataAccessor: (row) => row.createdAt },
+        { name: 'invoiceCode', header: $localize`:@@photobooth.invoiceCode:Mã hóa đơn`, dataAccessor: (row) => row.invoiceCode },
+        { name: 'voucherCode', header: $localize`:@@photobooth.voucherCode:Mã voucher`, dataAccessor: (row) => row.voucherCode ?? '-' },
+        { name: 'price', header: $localize`:@@photobooth.price:Giá`, dataAccessor: (row) => `${row.infor.price}` },
+        { name: 'discountPercent', header: $localize`:@@photobooth.discount2:Giảm giá`, dataAccessor: (row) => `${row.infor.discountPercent}%` },
+        { name: 'finalPrice', header: $localize`:@@photobooth.total:Thành tiền`, dataAccessor: (row) => `${row.infor.finalPrice}` },
+        { name: 'createdAt', header: $localize`:@@photobooth.createdAt:Ngày tạo`, dataAccessor: (row) => row.createdAt },
     ];
 
     ngAfterViewInit(): void {

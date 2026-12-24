@@ -46,16 +46,16 @@ import { AuthService } from "../services/auth.service";
                 [formGroup]="formGroup"
             >
                 <div class="flex flex-col gap-1">
-                    <span class="text-sm font-medium">Áp dụng cho</span>
+                    <span i18n="@@photobooth.applyTo" class="text-sm font-medium">Áp dụng cho</span>
                     <mat-radio-group formControlName="branchScope" class="flex flex-wrap gap-x-4">
-                        <mat-radio-button value="all">Tất cả chi nhánh</mat-radio-button>
-                        <mat-radio-button value="selected">Chi nhánh cụ thể</mat-radio-button>
+                        <mat-radio-button i18n="@@photobooth.allBranches" value="all">Tất cả chi nhánh</mat-radio-button>
+                        <mat-radio-button i18n="@@photobooth.specificBranches" value="selected">Chi nhánh cụ thể</mat-radio-button>
                     </mat-radio-group>
                 </div>
 
                 @if (formGroup.controls.branchScope.value === 'selected') {
                     <mat-form-field>
-                        <mat-label>Chi nhánh</mat-label>
+                        <mat-label i18n="@@photobooth.branch">Chi nhánh</mat-label>
                         <mat-select formControlName="branchCodes" multiple>
                             <mat-select-trigger>{{ selectedBranchSummary() }}</mat-select-trigger>
                             @for (option of branchOptions(); track option.value) {
@@ -65,68 +65,68 @@ import { AuthService } from "../services/auth.service";
                                 </mat-option>
                             }
                         </mat-select>
-                        <mat-hint>Đã chọn {{ formGroup.controls.branchCodes.value.length }} / {{ branchOptions().length }} chi nhánh</mat-hint>
-                        <mat-error d-validation-messages label="Chi nhánh"></mat-error>
+                        <mat-hint i18n="@@photobooth.branchesSelected">Đã chọn {{ formGroup.controls.branchCodes.value.length }} / {{ branchOptions().length }} chi nhánh</mat-hint>
+                        <mat-error d-validation-messages i18n-label="@@photobooth.branch" label="Chi nhánh"></mat-error>
                     </mat-form-field>
                 }
 
                 <mat-form-field>
-                    <mat-label>Mã voucher</mat-label>
+                    <mat-label i18n="@@photobooth.voucherCode">Mã voucher</mat-label>
                     <input
                         matInput
                         formControlName="voucherCode"
                         inputmode="numeric"
                         [attr.maxlength]="voucherCodeMaxLength"
                     />
-                    <mat-hint align="end">Chỉ gồm chữ số, tối đa {{ voucherCodeMaxLength }} ký tự</mat-hint>
+                    <mat-hint i18n="@@photobooth.digitsOnlyUpToCharacters" align="end">Chỉ gồm chữ số, tối đa {{ voucherCodeMaxLength }} ký tự</mat-hint>
                     <mat-error
                         d-validation-messages
-                        label="Mã voucher"
+                        i18n-label="@@photobooth.voucherCode" label="Mã voucher"
                     ></mat-error>
                 </mat-form-field>
 
                 <mat-form-field>
-                    <mat-label>Giảm giá (%)</mat-label>
+                    <mat-label i18n="@@photobooth.discount">Giảm giá (%)</mat-label>
                     <input matInput type="number" min="0" max="100" formControlName="discountPercent" />
                     <mat-error
                         d-validation-messages
-                        label="Giảm giá"
+                        i18n-label="@@photobooth.discount2" label="Giảm giá"
                     ></mat-error>
                 </mat-form-field>
 
                 <mat-form-field>
-                    <mat-label>Mục đích</mat-label>
+                    <mat-label i18n="@@photobooth.purpose">Mục đích</mat-label>
                     <input matInput formControlName="purpose" />
                     <mat-error
                         d-validation-messages
-                        label="Mục đích"
+                        i18n-label="@@photobooth.purpose" label="Mục đích"
                     ></mat-error>
                 </mat-form-field>
 
                 <mat-form-field>
-                    <mat-label>Ngày bắt đầu</mat-label>
+                    <mat-label i18n="@@photobooth.startDate">Ngày bắt đầu</mat-label>
                     <input matInput type="datetime-local" formControlName="startDate" />
                     <mat-error
                         d-validation-messages
-                        label="Ngày bắt đầu"
+                        i18n-label="@@photobooth.startDate" label="Ngày bắt đầu"
                     ></mat-error>
                 </mat-form-field>
 
                 <mat-form-field>
-                    <mat-label>Ngày kết thúc</mat-label>
+                    <mat-label i18n="@@photobooth.endDate">Ngày kết thúc</mat-label>
                     <input matInput type="datetime-local" formControlName="endDate" />
                     <mat-error
                         d-validation-messages
-                        label="Ngày kết thúc"
+                        i18n-label="@@photobooth.endDate" label="Ngày kết thúc"
                     ></mat-error>
                 </mat-form-field>
 
                 <mat-form-field>
-                    <mat-label>Giới hạn</mat-label>
+                    <mat-label i18n="@@photobooth.limit">Giới hạn</mat-label>
                     <input matInput type="number" min="0" formControlName="usageLimit" />
                     <mat-error
                         d-validation-messages
-                        label="Giới hạn"
+                        i18n-label="@@photobooth.limit" label="Giới hạn"
                     ></mat-error>
                 </mat-form-field>
 
@@ -134,7 +134,7 @@ import { AuthService } from "../services/auth.service";
         </mat-dialog-content>
 
         <mat-dialog-actions>
-            <button mat-button mat-dialog-close>Đóng</button>
+            <button i18n="@@photobooth.close" mat-button mat-dialog-close>Đóng</button>
 
             <button
                 mat-button
@@ -143,7 +143,7 @@ import { AuthService } from "../services/auth.service";
                 (click)="submit()"
             >
                 <mat-icon>save</mat-icon>
-                <span>Lưu</span>
+                <span i18n="@@photobooth.save">Lưu</span>
             </button>
         </mat-dialog-actions>
     `,
@@ -162,7 +162,7 @@ export class PhototakVoucherForm {
     }
 
     get title(){
-        return this.isEditing ? 'Chỉnh sửa voucher' : 'Thêm voucher';
+        return this.isEditing ? $localize`:@@photobooth.editVoucher:Chỉnh sửa voucher` : $localize`:@@photobooth.addVoucher:Thêm voucher`;
     }
 
     formGroup = new FormGroup({

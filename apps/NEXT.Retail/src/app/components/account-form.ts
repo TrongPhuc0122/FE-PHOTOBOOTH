@@ -32,19 +32,19 @@ import { Account, KNOWN_ROLES } from '../models/account/account';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <h2 mat-dialog-title>Thêm tài khoản</h2>
+    <h2 i18n="@@photobooth.addAccount" mat-dialog-title>Thêm tài khoản</h2>
 
     <form mat-dialog-content [formGroup]="form" (ngSubmit)="submit()" class="flex flex-col gap-1 !pt-2">
       <mat-form-field>
-        <mat-label>Tên đăng nhập</mat-label>
+        <mat-label i18n="@@photobooth.username">Tên đăng nhập</mat-label>
         <input matInput formControlName="userName" autocomplete="off" />
-        <mat-error d-validation-messages label="Tên đăng nhập"></mat-error>
+        <mat-error d-validation-messages i18n-label="@@photobooth.username" label="Tên đăng nhập"></mat-error>
       </mat-form-field>
 
       <mat-form-field>
-        <mat-label>Họ và tên</mat-label>
+        <mat-label i18n="@@photobooth.fullName">Họ và tên</mat-label>
         <input matInput formControlName="fullName" autocomplete="off" />
-        <mat-error d-validation-messages label="Họ và tên"></mat-error>
+        <mat-error d-validation-messages i18n-label="@@photobooth.fullName" label="Họ và tên"></mat-error>
       </mat-form-field>
 
       <mat-form-field>
@@ -54,7 +54,7 @@ import { Account, KNOWN_ROLES } from '../models/account/account';
       </mat-form-field>
 
       <mat-form-field>
-        <mat-label>Mật khẩu</mat-label>
+        <mat-label i18n="@@photobooth.password">Mật khẩu</mat-label>
         <input
           matInput
           [type]="passwordVisible() ? 'text' : 'password'"
@@ -66,16 +66,16 @@ import { Account, KNOWN_ROLES } from '../models/account/account';
           matSuffix
           type="button"
           (click)="passwordVisible.set(!passwordVisible())"
-          [attr.aria-label]="passwordVisible() ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'"
+          [attr.aria-label]="passwordVisible() ? hidePasswordLabel : showPasswordLabel"
         >
           <mat-icon>{{ passwordVisible() ? 'visibility' : 'visibility_off' }}</mat-icon>
         </button>
-        <mat-hint>Ít nhất 6 ký tự, gồm chữ hoa, chữ thường, số và ký tự đặc biệt</mat-hint>
-        <mat-error d-validation-messages label="Mật khẩu"></mat-error>
+        <mat-hint i18n="@@photobooth.atLeast6CharactersIncludingUppercase">Ít nhất 6 ký tự, gồm chữ hoa, chữ thường, số và ký tự đặc biệt</mat-hint>
+        <mat-error d-validation-messages i18n-label="@@photobooth.password" label="Mật khẩu"></mat-error>
       </mat-form-field>
 
       <fieldset class="mt-3 rounded-lg border border-[var(--mat-sys-outline-variant)] px-3 pb-2">
-        <legend class="px-1 text-sm text-[var(--mat-sys-on-surface-variant)]">Vai trò</legend>
+        <legend i18n="@@photobooth.role" class="px-1 text-sm text-[var(--mat-sys-on-surface-variant)]">Vai trò</legend>
         @for (role of roles; track role.id) {
           <mat-checkbox
             [checked]="selectedRoleIds().includes(role.id)"
@@ -95,9 +95,13 @@ import { Account, KNOWN_ROLES } from '../models/account/account';
     </form>
 
     <div mat-dialog-actions align="end">
-      <button mat-button type="button" mat-dialog-close>Hủy</button>
+      <button i18n="@@photobooth.cancel" mat-button type="button" mat-dialog-close>Hủy</button>
       <button mat-flat-button type="button" (click)="submit()" [disabled]="saving()">
-        {{ saving() ? 'Đang lưu…' : 'Tạo tài khoản' }}
+        @if (saving()) {
+          <ng-container i18n="@@photobooth.saving">Đang lưu…</ng-container>
+        } @else {
+          <ng-container i18n="@@photobooth.createAccount">Tạo tài khoản</ng-container>
+        }
       </button>
     </div>
   `,
@@ -109,6 +113,8 @@ export class AccountForm {
   readonly roles = KNOWN_ROLES;
   readonly selectedRoleIds = signal<string[]>([]);
   readonly passwordVisible = signal(false);
+  readonly hidePasswordLabel = $localize`:@@photobooth.hidePassword:Ẩn mật khẩu`;
+  readonly showPasswordLabel = $localize`:@@photobooth.showPassword:Hiện mật khẩu`;
   readonly saving = signal(false);
   readonly errorMessage = signal<string | null>(null);
 
@@ -133,7 +139,7 @@ export class AccountForm {
     if (this.form.invalid) return this.form.markAllAsTouched();
     if (!this.selectedRoleIds().length) {
       // Tài khoản không có vai trò thì không có quyền gì ở backend
-      this.errorMessage.set('Chọn ít nhất một vai trò.');
+      this.errorMessage.set($localize`:@@photobooth.selectAtLeastOneRole:Chọn ít nhất một vai trò.`);
       return;
     }
 
@@ -158,8 +164,8 @@ export class AccountForm {
           this.saving.set(false);
           this.errorMessage.set(
             error.status === 403
-              ? 'Tài khoản của bạn không có quyền tạo tài khoản.'
-              : error.error?.message || 'Không tạo được tài khoản.'
+              ? $localize`:@@photobooth.youDoNotHavePermissionTo:Tài khoản của bạn không có quyền tạo tài khoản.`
+              : error.error?.message || $localize`:@@photobooth.couldNotCreateTheAccount:Không tạo được tài khoản.`
           );
         },
       });
